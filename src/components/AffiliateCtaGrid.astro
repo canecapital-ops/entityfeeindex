@@ -60,6 +60,9 @@ const selected = vendorIds
             rel="noopener noreferrer nofollow sponsored"
             data-subid={link.subId}
             data-vendor={vendor.id}
+            data-partner={vendor.id}
+            data-cta-slot="cta-card"
+            data-page={page}
             class={vendor.id === 'northwest' ? 'btn btn-primary' : 'btn btn-navy'}
           >
             {vendor.ctaLabel} &rarr;

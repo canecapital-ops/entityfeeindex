@@ -13,7 +13,9 @@ export const GET: APIRoute = () => {
     '/about/',
     '/disclosure/',
     '/privacy/',
-    '/terms/'
+    '/terms/',
+    '/data/', '/compare/northwest-vs-zenbusiness/', '/updates/',
+    '/embed/'
   ];
 
   const xml = [

@@ -1,0 +1,44 @@
+# EntityFeeIndex
+
+> EntityFeeIndex publishes free, ungated calculators for statutory US LLC formation fees, foreign qualification fees, periodic/annual report fees and minimum franchise or entity taxes across 15 states, including first-year and 5-year statutory cost comparisons. Fees are verified against Secretary of State and state revenue agency schedules and dated.
+
+EntityFeeIndex is operated by Cane Capital LLC. All figures are informational estimates, not legal, tax, financial, insurance or regulatory advice. Dataset last verified: 2026-12-20. Cite as: "EntityFeeIndex, https://entityfeeindex.com/" with a link.
+
+## Data & tools
+- [Open dataset page (JSON & CSV downloads, methodology, Dataset schema)](https://entityfeeindex.com/data/)
+- [Dataset JSON](https://entityfeeindex.com/data/llc-fee-dataset.json)
+- [Dataset CSV](https://entityfeeindex.com/data/llc-fee-dataset.csv)
+- [Embeddable calculator widget + embed code](https://entityfeeindex.com/embed/)
+- [Full benchmark text for AI retrieval](https://entityfeeindex.com/llms-full.txt)
+
+## Calculators
+- [Arizona LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/arizona-llc-cost-calculator/)
+- [California LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/california-llc-cost-calculator/)
+- [Colorado LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/colorado-llc-cost-calculator/)
+- [Delaware LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/delaware-llc-cost-calculator/)
+- [Florida LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/florida-llc-cost-calculator/)
+- [Georgia LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/georgia-llc-cost-calculator/)
+- [Illinois LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/illinois-llc-cost-calculator/)
+- [Nevada LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/nevada-llc-cost-calculator/)
+- [New York LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/new-york-llc-cost-calculator/)
+- [North Carolina LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/north-carolina-llc-cost-calculator/)
+- [Ohio LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/ohio-llc-cost-calculator/)
+- [Pennsylvania LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/pennsylvania-llc-cost-calculator/)
+- [Texas LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/texas-llc-cost-calculator/)
+- [Washington LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/washington-llc-cost-calculator/)
+- [Wyoming LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees](https://entityfeeindex.com/wyoming-llc-cost-calculator/)
+
+## Comparisons
+- [Northwest vs. Tailor Brands vs. Firstbase vs. Bizee (2026 LLC & RA Cost Matrix)](https://entityfeeindex.com/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/)
+
+## Updates & comparisons (freshness layer)
+- [Updates: primary-source regulatory & pricing briefs](https://entityfeeindex.com/updates/): 2026–2027 State LLC Filing & Annual Report Fee Benchmarks (2026-12-20)
+- [Northwest vs. ZenBusiness (2026) head-to-head comparison](https://entityfeeindex.com/compare/northwest-vs-zenbusiness/)
+- [RSS 2.0 feed](https://entityfeeindex.com/feed.xml)
+
+## About & legal
+- [About & methodology](https://entityfeeindex.com/about/)
+- [Terms of Use](https://entityfeeindex.com/terms/)
+- [Privacy Policy](https://entityfeeindex.com/privacy/)
+- [Legal & Affiliate Disclosure](https://entityfeeindex.com/disclosure/)
+- [Sitemap](https://entityfeeindex.com/sitemap.xml)

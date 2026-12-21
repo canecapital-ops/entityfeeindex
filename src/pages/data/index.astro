@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import dataset from '../../../public/data/llc-fee-dataset.json';
+const rows = (dataset.records as any[]).filter((r) => true);
+const fmt = (v: any) => (v === undefined || v === null || v === '' ? '—' : typeof v === 'number' ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: v % 1 ? 2 : 0 }).format(v) : String(v));
+const datasetLd = {"@context": "https://schema.org", "@type": "Dataset", "name": "EntityFeeIndex State LLC Fee Dataset", "description": "Statutory LLC formation, foreign qualification, periodic report and minimum franchise/entity tax fees for 15 US states, with computed first-year and 5-year domestic statutory cost, official source URLs and last-verified dates.", "url": "https://entityfeeindex.com/data/", "creator": {"@type": "Organization", "name": "Cane Capital LLC"}, "publisher": {"@type": "Organization", "name": "Cane Capital LLC", "url": "https://entityfeeindex.com/"}, "license": "https://entityfeeindex.com/terms/", "usageInfo": "https://entityfeeindex.com/terms/", "isAccessibleForFree": true, "dateModified": "2026-12-20", "keywords": ["LLC fees", "state LLC cost", "annual report fees", "franchise tax"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://entityfeeindex.com/data/llc-fee-dataset.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://entityfeeindex.com/data/llc-fee-dataset.csv"}]};
+---
+<BaseLayout title="State LLC Fee Dataset (JSON & CSV) | EntityFeeIndex" description="Download the EntityFeeIndex open dataset: statutory LLC formation, foreign qualification, report and minimum tax fees for 15 US states, with official source URLs and last-verified dates. Free JSON and CSV from Cane Capital LLC." canonicalPath="/data/" jsonLd={[datasetLd]}>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Open Data · Primary-Source Dataset</div>
+      <h1>EntityFeeIndex Open Dataset</h1>
+      <p class="lead">Machine-readable statutory LLC formation, foreign qualification, report and minimum tax fees for 15 US states. Every record carries its official source URL and the date it was last verified. Free to download as JSON or CSV and free to cite with attribution.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+  <div class="od-meta">
+    <div><span>Records</span><b>15</b></div>
+    <div><span>Last verified</span><b>December 20, 2026</b></div>
+    <div><span>Publisher</span><b>Cane Capital LLC</b></div>
+    <div><span>Formats</span><b>JSON · CSV</b></div>
+  </div>
+
+  <h2 id="downloads">Download the dataset</h2>
+  <div class="od-dl">
+    <div class="od-card">
+      <span class="od-fmt">JSON</span>
+      <h3>llc-fee-dataset.json</h3>
+      <p>Full dataset with metadata, methodology, license note and nested source lists. Best for apps, notebooks and AI tools.</p>
+      <div class="od-actions"><a class="od-btn" href="/data/llc-fee-dataset.json" download>Download JSON</a><a class="od-btn alt" href="/data/llc-fee-dataset.json">View in browser</a></div>
+    </div>
+    <div class="od-card">
+      <span class="od-fmt">CSV</span>
+      <h3>llc-fee-dataset.csv</h3>
+      <p>Flat table with one row per record and source URLs in a single column. Opens in Excel, Google Sheets or any data tool.</p>
+      <div class="od-actions"><a class="od-btn" href="/data/llc-fee-dataset.csv" download>Download CSV</a><a class="od-btn alt" href="/data/llc-fee-dataset.csv">View in browser</a></div>
+    </div>
+  </div>
+
+  <h2 id="preview">Dataset preview</h2>
+  <p class="small">Download the files above for every field, note and source list.</p>
+  <div class="od-table-wrap">
+    <table class="od-table">
+      <thead><tr><th scope="col">State</th><th scope="col">Domestic formation</th><th scope="col">Foreign qualification</th><th scope="col">Periodic report</th><th scope="col">Annual franchise / min. tax</th><th scope="col">Year-1 statutory</th><th scope="col">5-year statutory</th><th scope="col">Last verified</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (<tr><td>{r.state ?? ""}</td><td>{fmt(r.domesticFormationFeeUsd)}</td><td>{fmt(r.foreignQualificationFeeUsd)}</td><td>{fmt(r.periodicReportFeeUsd)}</td><td>{fmt(r.annualFranchiseOrMinTaxUsd)}</td><td>{fmt(r.statutoryYear1DomesticUsd)}</td><td>{fmt(r.statutory5YearDomesticUsd)}</td><td>{r.lastVerifiedDate ?? ""}</td></tr>))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="methodology">Methodology &amp; verification</h2>
+  <p>Fees are statutory Secretary of State / revenue agency fees as recorded in the EntityFeeIndex calculator data files. statutoryYear1DomesticUsd = domestic formation fee + initial report fee + annual franchise/minimum tax. statutory5YearDomesticUsd adds periodic report fees over years 2-5 (annual or biennial per state) and franchise/minimum tax for 5 years, using the same formula as the site calculator. Registered agent service fees, expedite fees and card convenience fees are excluded. Where a franchise/minimum tax depends on revenue, the value reflects the rule described in franchiseTaxNotes in the JSON.</p>
+  <ul>
+    <li><strong>Primary sources only:</strong> figures are compiled from official government, agency or vendor pricing pages, listed below.</li>
+    <li><strong>Verification date:</strong> every record shows <code>lastVerifiedDate</code>; this release was last verified December 20, 2026. Rates change, so confirm with the cited source before relying on a figure.</li>
+    <li><strong>Update cadence:</strong> the dataset is regenerated from the same verified data files that power the EntityFeeIndex calculators whenever those figures are re-verified.</li>
+    <li><strong>Corrections:</strong> see <a href="/about/">About &amp; Methodology</a> and our <a href="/terms/">Terms of Use</a>.</li>
+  </ul>
+
+  <h2 id="license">License &amp; citation</h2>
+  <p>Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.</p>
+  <p>Suggested citation: <em>EntityFeeIndex (2026). EntityFeeIndex State LLC Fee Dataset. Cane Capital LLC. https://entityfeeindex.com/data/</em></p>
+
+  <h2 id="sources">Primary sources cited in this dataset</h2>
+  <ul class="od-src">
+        <li><a href="https://azcc.gov/corporations" target="_blank" rel="noopener">Arizona Corporation Commission — LLC Fee Schedule & Formation Portal</a></li>
+        <li><a href="https://www.azleg.gov/ars/29/03201.htm" target="_blank" rel="noopener">Arizona Revised Statutes § 29-3201 — LLC Formation</a></li>
+        <li><a href="https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html" target="_blank" rel="noopener">California Franchise Tax Board — LLC $800 Annual Tax & Gross Receipts Fee</a></li>
+        <li><a href="https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-foreign-out-state-or-out-country" target="_blank" rel="noopener">California Secretary of State — Domestic & Foreign LLC Forms</a></li>
+        <li><a href="https://www.sos.state.co.us/pubs/info_center/fees/business.html" target="_blank" rel="noopener">Colorado Secretary of State — Business Organizations Fee Schedule ($50 / $100 / $25)</a></li>
+        <li><a href="https://corp.delaware.gov/howtoform/" target="_blank" rel="noopener">Delaware Division of Corporations — How to Form a New Business Entity</a></li>
+        <li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener">Delaware Division of Corporations — LLC/LP/GP Annual Tax Instructions ($400)</a></li>
+        <li><a href="https://efile.sunbiz.org/llc_ar_help.html" target="_blank" rel="noopener">Florida Division of Corporations (Sunbiz) — LLC Annual Report ($138.75) & $400 Late Fee</a></li>
+        <li><a href="https://efile.sunbiz.org/llc_filing_help.html" target="_blank" rel="noopener">Florida Division of Corporations (Sunbiz) — LLC Articles of Organization Fees</a></li>
+        <li><a href="https://ecorp.sos.ga.gov/" target="_blank" rel="noopener">Georgia Secretary of State — Corporations Division eCorp Portal</a></li>
+        <li><a href="https://georgia.gov/renew-llc" target="_blank" rel="noopener">Georgia.gov — Renew an LLC (April 1 Deadline & $25 Late Fee)</a></li>
+        <li><a href="https://law.justia.com/codes/illinois/chapter-805/act-805-ilcs-180/article-50/" target="_blank" rel="noopener">Illinois Compiled Statutes — 805 ILCS 180/50-10 LLC Statutory Fee Schedule</a></li>
+        <li><a href="https://www.ilsos.gov/departments/business_services/annual_reports/llc_instructions.html" target="_blank" rel="noopener">Illinois Secretary of State — LLC Online Formation & Annual Report Portal</a></li>
+        <li><a href="https://www.nvsos.gov/sos/businesses/commercial-recordings/forms-fees" target="_blank" rel="noopener">Nevada Secretary of State — Business Entity Fee Schedule</a></li>
+        <li><a href="https://www.nvsos.gov/sos/businesses/start-a-business/limited-liability-company" target="_blank" rel="noopener">Nevada Secretary of State — Limited Liability Company Filing & Fee Portal</a></li>
+        <li><a href="https://dos.ny.gov/application-authority-foreign-limited-liability-company" target="_blank" rel="noopener">New York Department of State — Foreign LLC Application for Authority</a></li>
+        <li><a href="https://dos.ny.gov/fee-schedules" target="_blank" rel="noopener">New York Department of State — Official LLC Fee Schedule</a></li>
+        <li><a href="https://www.sosnc.gov/divisions/Business_Registration/annual_report_due_dates" target="_blank" rel="noopener">North Carolina Secretary of State — Annual Report Due Dates</a></li>
+        <li><a href="https://www.sosnc.gov/fees/by_title/_Business_Registration_Limited_liability_companies" target="_blank" rel="noopener">North Carolina Secretary of State — LLC Statutory Fee Schedule ($125 / $250 / $200)</a></li>
+        <li><a href="https://www.ohiosos.gov/business/business-filing-forms" target="_blank" rel="noopener">Ohio Secretary of State — Business Filing Forms & Fee Schedule ($99 Domestic & Foreign)</a></li>
+        <li><a href="https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports.html" target="_blank" rel="noopener">Pennsylvania Department of State — Annual Reports ($7 Fee & Sept 30 LLC Deadline)</a></li>
+        <li><a href="https://www.pa.gov/agencies/dos/resources/business-resources/fees-and-payments.html" target="_blank" rel="noopener">Pennsylvania Department of State — Business Fees & Payments</a></li>
+        <li><a href="https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php" target="_blank" rel="noopener">Texas Comptroller — 2026 Franchise Tax Report Forms & $2.65M Threshold</a></li>
+        <li><a href="https://www.sos.state.tx.us/corp/instructions/205.shtml" target="_blank" rel="noopener">Texas Secretary of State — Form 205 LLC Certificate of Formation Instructions</a></li>
+        <li><a href="https://www.sos.wa.gov/corporations-charities/frequently-asked-questions-faqs/fee-scheduleexpedited-service" target="_blank" rel="noopener">Washington Secretary of State — Official Fee Schedule ($180/$200 Formation, $70 Annual Report)</a></li>
+        <li><a href="https://www.sos.wa.gov/corporations-charities/business-entities" target="_blank" rel="noopener">Washington Secretary of State — Online Annual Report Filing</a></li>
+        <li><a href="https://sos.wyo.gov/Business/Default.aspx" target="_blank" rel="noopener">Wyoming Secretary of State — Business Division Portal</a></li>
+        <li><a href="https://sos.wyo.gov/Business/docs/BusinessFees-Effective-07.01.2021.pdf" target="_blank" rel="noopener">Wyoming Secretary of State — Business Filing Fee Schedule</a></li>
+  </ul>
+
+  <h2 id="embed">Want the calculator on your site?</h2>
+  <p>The EntityFeeIndex mini-calculator is free to embed. Get the copy-paste iframe code on the <a href="/embed/">embed page</a>.</p>
+    </div>
+  </section>
+<style is:global>
+.od-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+.od-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:var(--p-radius,14px);background:#fff;border:1px solid var(--p-line,#e3e8ef);box-shadow:var(--p-shadow)}
+.od-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--p-accent)}
+.od-fmt{display:inline-flex;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.08em;background:var(--p-accent-soft);color:var(--p-accent-ink,var(--p-accent))}
+.od-card h3{margin:0;font-size:1.1rem}
+.od-card p{margin:0;color:var(--p-muted);font-size:.9rem;line-height:1.5}
+.od-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.od-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none!important;background:var(--p-cta);color:var(--p-on-cta,#fff)!important;border:1px solid transparent}
+.od-btn.alt{background:#fff;color:var(--p-ink)!important;border-color:var(--p-line2,#cbd5e1)}
+.od-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.od-meta div{padding:14px 16px;border-radius:12px;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;border:1px solid rgba(255,255,255,.08)}
+.od-meta span{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;margin-bottom:4px}
+.od-meta b{color:#fff;font-family:var(--p-display);font-size:1.05rem}
+.od-table-wrap{overflow-x:auto;border-radius:var(--p-radius,14px);border:1px solid var(--p-line,#e3e8ef);background:#fff;box-shadow:var(--p-shadow)}
+.od-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.od-table th{background:var(--p-hero1);color:#e6edf6;text-align:left;padding:11px 12px;font-weight:700;white-space:nowrap}
+.od-table td{padding:10px 12px;border-top:1px solid var(--p-line,#e3e8ef);vertical-align:top}
+.od-table tr:nth-child(even) td{background:#f8fafc}
+.od-src{columns:2;column-gap:28px;padding-left:18px;font-size:.88rem}
+.od-src li{break-inside:avoid;margin:0 0 6px}
+.od-embed{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.od-code{position:relative;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;border-radius:12px;padding:16px 16px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.55;white-space:pre-wrap;word-break:break-all;border:1px solid rgba(255,255,255,.08)}
+.od-copy{margin-top:10px;cursor:pointer}
+@media (max-width:860px){.od-dl,.od-embed{grid-template-columns:1fr}.od-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.od-src{columns:1}}
+</style>
+</BaseLayout>

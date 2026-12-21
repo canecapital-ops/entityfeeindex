@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadAffiliates, formatUsd } from '../../lib/data';
 import { buildOutboundUrl } from '../../lib/affiliate';
+import NextSteps from '../../components/NextSteps.astro';
 
 const affiliates = loadAffiliates();
 const vendors = affiliates.vendors;
@@ -104,6 +105,9 @@ const jsonLd = [
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer nofollow sponsored"
+                      data-partner={v.id}
+                      data-cta-slot="matrix-row"
+                      data-page="compare"
                       data-subid={link.subId}
                       data-vendor={v.id}
                       class={v.id === 'northwest' ? 'btn btn-primary' : 'btn btn-outline'}
@@ -161,4 +165,5 @@ const jsonLd = [
       </div>
     </div>
   </section>
+  <NextSteps />
 </BaseLayout>

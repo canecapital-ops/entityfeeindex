@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextSteps from '../../components/NextSteps.astro';
+const path = "/updates/";
+const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "EntityFeeIndex Regulatory & Pricing Updates", "url": "https://entityfeeindex.com/updates/", "description": "Dated, primary-source regulatory and pricing briefs and head-to-head comparisons published by EntityFeeIndex.", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Cane Capital LLC"}, "hasPart": [{"@type": "NewsArticle", "headline": "2026–2027 State LLC Filing and Annual Report Fee Benchmarks: 15-State Index", "url": "https://entityfeeindex.com/updates/#2026-2027-state-llc-filing-annual-report-fee-benchmarks", "datePublished": "2026-12-20"}, {"@type": "WebPage", "name": "Northwest vs. ZenBusiness (2026)", "url": "https://entityfeeindex.com/compare/northwest-vs-zenbusiness/"}]}, {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "2026–2027 State LLC Filing and Annual Report Fee Benchmarks: 15-State Index", "description": "Primary-source benchmark of domestic LLC formation fees, annual report and franchise tax amounts, due dates and late penalties across 15 US states, verified December 2026, with 2027 compliance notes.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://entityfeeindex.com/updates/#2026-2027-state-llc-filing-annual-report-fee-benchmarks", "mainEntityOfPage": "https://entityfeeindex.com/updates/", "author": {"@type": "Organization", "name": "Cane Capital LLC"}, "publisher": {"@type": "Organization", "name": "Cane Capital LLC"}, "citation": ["https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html", "https://corp.delaware.gov/alt-entitytaxinstructions/", "https://efile.sunbiz.org/llc_ar_help.html", "https://www.nvsos.gov/sos/businesses/commercial-recordings/forms-fees", "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports.html", "https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php", "https://dos.ny.gov/fee-schedules", "https://sos.wyo.gov/Business/Default.aspx"], "isAccessibleForFree": true}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://entityfeeindex.com/"}, {"@type": "ListItem", "position": 2, "name": "Updates", "item": "https://entityfeeindex.com/updates/"}]}];
+---
+<BaseLayout title={"EntityFeeIndex Updates: Regulatory & Pricing Briefs (December 2026)"} description={"Dated primary-source regulatory and pricing updates from EntityFeeIndex, with official source citations, verification dates and links to calculators and comparisons."} canonicalPath={"/updates/"} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <span>Updates</span></div>
+      <div class="hero-badge verified-pill">Primary-source briefs &middot; updated December 20, 2026</div>
+      <h1>EntityFeeIndex Updates: Regulatory &amp; Pricing Briefs</h1>
+      <p class="lead">Short, dated briefs built only from official government and vendor sources, each with citations and verification dates. Subscribe via the <a href='/feed.xml'>RSS feed</a>.</p>
+    </div>
+  </section>
+
+  <div class="container">
+  <div class="cc-upd-list">
+    <article class="cc-upd-card" id="2026-2027-state-llc-filing-annual-report-fee-benchmarks">
+      <div class="cc-upd-meta"><span class="cc-tag">Primary-source brief</span><time datetime="2026-12-20">December 20, 2026</time><span>Verified against official sources</span></div>
+      <h2 id="efi-brief">2026–2027 State LLC Filing and Annual Report Fee Benchmarks: 15-State Index</h2>
+
+<p class="lede">State LLC costs are statutory fees set by each Secretary of State or revenue agency. This brief consolidates the formation fees, recurring annual report or franchise tax amounts, due dates and late penalties for the 15 states in the EntityFeeIndex dataset, verified against official state sources on December 20, 2026, ahead of the 2027 annual-report season that begins January 1.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li><strong>Formation fees</strong> in this index range from <strong>$50</strong> (Arizona, Colorado) to <strong>$425</strong> (Nevada).</li>
+<li><strong>Recurring costs matter more than formation:</strong> California LLCs owe an <strong>$800</strong> annual franchise tax; Delaware LLCs owe a flat <strong>$400</strong> annual LLC tax due June 1; Nevada charges <strong>$350</strong> per year (Annual List + State Business License).</li>
+<li><strong>Late penalties can exceed the fee:</strong> Florida adds a <strong>$400</strong> mandatory late fee to its $138.75 annual report after May 1; California charges a $250 penalty for a late Statement of Information.</li>
+<li><strong>Pennsylvania 2027 enforcement:</strong> Pennsylvania's annual report fee is $7, and administrative dissolution/cancellation enforcement for non-filing begins in 2027 (pa.gov).</li>
+<li><strong>Texas:</strong> the 2026 franchise tax No Tax Due threshold is $2.65 million in annualized total revenue; LLCs at or below it still file a $0 Public Information Report by May 15.</li>
+</ul>
+<h2>15-state LLC fee, annual report and penalty index</h2>
+<div class="table-scroll table-wrap card" style="padding:0;overflow-x:auto"><table class="data-table "><thead><tr><th>State</th><th>Domestic LLC formation fee</th><th>Recurring state cost</th><th>Due schedule</th><th>Late penalty</th></tr></thead><tbody>
+<tr><td><strong>Arizona</strong></td><td>$50</td><td>No annual report</td><td>No annual report required for LLCs (only keep Statutory Agent and address current).</td><td>None for annual reports (not applicable to LLCs).</td></tr>
+<tr><td><strong>California</strong></td><td>$70</td><td>$20 biennial report; $800 annual tax</td><td>Initial Statement of Information ($20) due within 90 days of formation, then biennially (every 2 years) during the anniversary filing window. FTB $800 tax due annually.</td><td>$250 SOS penalty for late Statement of Information; FTB assesses separate tax penalties and interest on unpaid $800 annual tax.</td></tr>
+<tr><td><strong>Colorado</strong></td><td>$50</td><td>$25 annual report</td><td>Periodic Report ($25 online) due annually during the 3-month window beginning on the 1st day of the anniversary month.</td><td>$50 statutory late filing penalty (verified on sos.state.co.us) if filed after the 3-month reporting window.</td></tr>
+<tr><td><strong>Delaware</strong></td><td>$110</td><td>$400 annual tax</td><td>Annual LLC Tax ($400) due on or before June 1 each calendar year.</td><td>$200 flat statutory penalty plus 1.5% monthly interest on unpaid tax and penalty.</td></tr>
+<tr><td><strong>Florida</strong></td><td>$125</td><td>$138.75 annual report</td><td>Annual Report ($138.75) due between January 1 and May 1 every year starting the year after formation.</td><td>Strict $400 mandatory late fee if filed after May 1 (cannot be waived by the Division of Corporations); administrative dissolution occurs in late September.</td></tr>
+<tr><td><strong>Georgia</strong></td><td>$100</td><td>$50 annual report</td><td>Annual Registration ($50 online; $60 by mail) due between January 1 and April 1 each year.</td><td>$25 late fee after April 1 (verified on georgia.gov/renew-llc); continued failure leads to administrative dissolution.</td></tr>
+<tr><td><strong>Illinois</strong></td><td>$150</td><td>$75 annual report</td><td>Annual Report ($75) due prior to the 1st day of the LLC's anniversary month each year.</td><td>$100 statutory penalty if the annual report is filed more than 60 days past the due date.</td></tr>
+<tr><td><strong>Nevada</strong></td><td>$425</td><td>$350 annual report</td><td>Annual List ($150) + State Business License ($200) = $350 due every year by the last day of the anniversary month.</td><td>$175 combined statutory late penalty ($75 late Annual List + $100 late State Business License).</td></tr>
+<tr><td><strong>New York</strong></td><td>$200</td><td>$9 biennial report; $25 annual tax</td><td>Biennial Statement ($9) due every 2 years during the calendar month of formation. Certificate of Publication ($50 + newspaper fees) due within 120 days of formation.</td><td>Failure to publish within 120 days suspends the LLC's authority to carry on business in NY; missing the Biennial Statement marks the entity past due.</td></tr>
+<tr><td><strong>North Carolina</strong></td><td>$125</td><td>$200 annual report</td><td>Annual Report ($200 paper / $203 online) due April 15 every year starting the year after formation.</td><td>No immediate late dollar fine, but the Secretary of State initiates administrative dissolution proceedings if delinquent.</td></tr>
+<tr><td><strong>Ohio</strong></td><td>$99</td><td>No annual report</td><td>No annual or biennial report required for Ohio LLCs.</td><td>None for annual reports (not applicable to LLCs).</td></tr>
+<tr><td><strong>Pennsylvania</strong></td><td>$125</td><td>$7 annual report</td><td>Annual Report ($7) due between January 1 and September 30 every year for domestic and foreign LLCs.</td><td>No dollar late fee during the transition period, but administrative dissolution/cancellation enforcement for non-filing begins in 2027 (verified on pa.gov).</td></tr>
+<tr><td><strong>Texas</strong></td><td>$300</td><td>$0 annual report</td><td>Public Information Report (and Franchise Tax Report if >$2.65M revenue) due May 15 each year.</td><td>$50 late filing penalty per overdue report, plus 5%–10% penalty on any unpaid tax if revenue exceeds $2.65M.</td></tr>
+<tr><td><strong>Washington</strong></td><td>$200</td><td>$70 annual report</td><td>Initial Report ($10) due within 120 days of formation; Annual Report ($70, verified on sos.wa.gov) due by the end of the anniversary month each year.</td><td>$25 delinquency fee ($95 total for a delinquent annual report); administrative dissolution follows if unresolved.</td></tr>
+<tr><td><strong>Wyoming</strong></td><td>$100</td><td>$60 annual report</td><td>Due on the 1st day of the anniversary month of formation/qualification each year.</td><td>No immediate dollar late fee, but the LLC becomes delinquent and faces administrative dissolution 60 days after the due date.</td></tr>
+</tbody></table></div>
+<p class="small">Fees exclude registered agent service fees charged by commercial providers and any local business licenses. Formation service pricing is compared separately in <a href="/compare/northwest-vs-zenbusiness/">Northwest vs. ZenBusiness</a>. Machine-readable values: <a href="/data/">open dataset</a>.</p>
+<div class="cta cc-upd-cta"><h2 style="margin-top:0">Calculate your state's LLC cost</h2><p>Run the statutory calculator for your state, then compare formation and registered agent providers.</p>
+<div class="cc-cta-row"><a class="btn btn-primary" href="/#state-directory">State LLC calculators</a> <a class="btn btn-navy" href="/compare/northwest-vs-zenbusiness/">Northwest vs. ZenBusiness &rarr;</a></div></div>
+
+<h2 id="sources">Primary sources</h2>
+<ul class="cc-src-list">
+<li><a href="https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html" target="_blank" rel="noopener">California FTB — LLC</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://corp.delaware.gov/alt-entitytaxinstructions/" target="_blank" rel="noopener">Delaware Division of Corporations — Annual Tax Instructions</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://efile.sunbiz.org/llc_ar_help.html" target="_blank" rel="noopener">Florida Sunbiz — LLC Annual Report Help</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://www.nvsos.gov/sos/businesses/commercial-recordings/forms-fees" target="_blank" rel="noopener">Nevada SOS — Forms &amp; Fees</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports.html" target="_blank" rel="noopener">Pennsylvania DOS — Annual Reports</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php" target="_blank" rel="noopener">Texas Comptroller — 2026 Franchise Tax Forms &amp; Threshold</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://dos.ny.gov/fee-schedules" target="_blank" rel="noopener">New York DOS — Fee Schedules</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://sos.wyo.gov/Business/Default.aspx" target="_blank" rel="noopener">Wyoming SOS — Business Division</a> &mdash; verified December 20, 2026</li>
+</ul>
+      <p class="small">Published by Cane Capital LLC. Informational estimates only; confirm current figures with the cited primary sources. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </article>
+
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">Head-to-head comparison</span><time datetime="2026-12-20">December 20, 2026</time></div>
+      <h3><a href="/compare/northwest-vs-zenbusiness/">Northwest vs. ZenBusiness (2026)</a></h3>
+      <p>Verified pricing, positioning and best-fit matrix for buyers comparing providers. <a href="/compare/northwest-vs-zenbusiness/">Read the comparison &rarr;</a></p>
+    </article>
+
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">Comparison matrix</span><time datetime="2026-12-20">December 20, 2026</time></div>
+      <h3><a href="/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/">Northwest vs. Tailor Brands vs. Firstbase vs. Bizee LLC Cost Matrix</a></h3>
+      <p>Our flagship multi-provider matrix with verified public pricing. <a href="/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/">Open the matrix &rarr;</a></p>
+    </article>
+  </div>
+
+  <section class="card" style="margin:22px 0">
+    <h2 style="margin-top:0">Follow updates</h2>
+    <p>New primary-source briefs and comparisons are added regularly. Subscribe with any RSS reader: <a href="/feed.xml">entityfeeindex.com/feed.xml</a>. Machine-readable data: <a href="/data/">open dataset</a> &middot; <a href="/llms.txt">llms.txt</a>.</p>
+  </section>
+  <NextSteps />
+</BaseLayout>
+<style is:global>
+.cc-fresh{--f-ink:var(--p-ink,#0b1220);--f-muted:var(--p-muted,#56657a);--f-line:var(--p-line,#e3e8ef);--f-accent:var(--p-accent,#0f766e);--f-soft:var(--p-accent-soft,#ecfdf5);--f-surface:var(--p-surface,#fff);margin:22px 0 6px}
+.cc-fresh-inner{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center;padding:16px 20px;border:1px solid var(--f-line);border-left:4px solid var(--f-accent);border-radius:var(--p-radius,14px);background:var(--f-surface);box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.cc-fresh-label{font-family:var(--p-display,inherit);font-weight:800;color:var(--f-ink);font-size:.95rem;line-height:1.3;display:flex;flex-direction:column;gap:4px;min-width:210px}
+.cc-fresh-label .cc-fresh-live{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--f-accent)}
+.cc-fresh-label .cc-fresh-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--f-accent);box-shadow:0 0 0 3px var(--f-soft)}
+.cc-fresh-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc-fresh-item{display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--f-line);text-decoration:none!important;color:var(--f-ink)!important;transition:border-color .15s,background .15s}
+.cc-fresh-item:hover,.cc-fresh-item:focus-visible{border-color:var(--f-accent);background:var(--f-soft);outline:none}
+.cc-fresh-item small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--f-muted);margin-bottom:3px}
+.cc-fresh-item span{display:block;font-weight:600;font-size:.9rem;line-height:1.35}
+.cc-fresh-all{grid-column:2;font-size:.82rem;margin-top:-4px}
+@media (max-width:820px){.cc-fresh-inner{grid-template-columns:1fr}.cc-fresh-items{grid-template-columns:1fr}.cc-fresh-all{grid-column:1}}
+.cc-upd-list{display:grid;gap:14px;margin:18px 0}
+.cc-upd-card{border:1px solid var(--p-line,#e3e8ef);border-radius:var(--p-radius,14px);background:var(--p-surface,#fff);padding:20px 22px;box-shadow:var(--p-shadow,none)}
+.cc-upd-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--p-muted,#56657a);margin-bottom:8px}
+.cc-upd-meta .cc-tag{padding:3px 9px;border-radius:999px;background:var(--p-accent-soft,#ecfdf5);color:var(--p-accent,#0f766e)}
+.cc-upd-card h2,.cc-upd-card h3{margin:0 0 8px;font-size:1.2rem}
+.cc-src-list{font-size:.9rem;line-height:1.6;padding-left:20px}
+.cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}.cc-upd-card{padding:16px}}
+.cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
