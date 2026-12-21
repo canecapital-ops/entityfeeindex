@@ -1,0 +1,410 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
+import NextSteps from '../components/NextSteps.astro';
+import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
+
+const states = loadAllStates().sort((a, b) => a.name.localeCompare(b.name));
+const canonicalPath = '/foreign-llc-qualification-cost-calculator/';
+const canonicalUrl = 'https://entityfeeindex.com' + canonicalPath;
+const title = 'Foreign LLC Qualification Cost Calculator (2026) — Home State + Foreign State Fees';
+const description = 'Calculate the cost of qualifying an LLC in a second state: home-state formation fee plus the foreign state qualification fee, initial filings, annual reports and minimum franchise taxes over 1–5 years. Verified Secretary of State fees for 15 states.';
+
+const bySlug = Object.fromEntries(states.map((s) => [s.slug, s]));
+// Illustrative default: LLC formed in Delaware, foreign-qualified in Texas
+const home = bySlug['delaware'];
+const foreign = bySlug['texas'];
+const years = 5;
+const h = calculateStatutoryCost(home, { mode: 'domestic', years });
+const f = calculateStatutoryCost(foreign, { mode: 'foreign', years });
+const h1 = calculateStatutoryCost(home, { mode: 'domestic', years: 1 });
+const f1 = calculateStatutoryCost(foreign, { mode: 'foreign', years: 1 });
+const directDefault = calculateStatutoryCost(foreign, { mode: 'domestic', years });
+
+const sortedForeign = [...states].sort((a, b) => a.foreignQualificationFee - b.foreignQualificationFee);
+const cheapest = sortedForeign[0];
+const priciest = sortedForeign[sortedForeign.length - 1];
+
+const faqs = [
+  { q: 'What is a foreign LLC qualification?', a: 'When an LLC formed in one state (its home or domestic state) starts "transacting business" in another state, that second state generally requires the LLC to register there as a foreign LLC by filing an application for authority, registration or certificate of authority. The LLC then owes that state\'s ongoing reports and minimum taxes too.' },
+  { q: 'How much does it cost to foreign-qualify an LLC?', a: 'It depends on the state. Across the 15 states in the EntityFeeIndex dataset (verified 2026-12-20), foreign qualification filing fees range from ' + formatUsd(cheapest.foreignQualificationFee) + ' (' + cheapest.name + ') to ' + formatUsd(priciest.foreignQualificationFee) + ' (' + priciest.name + '). On top of the filing fee you keep paying the home state\'s annual obligations and add the foreign state\'s annual reports, minimum taxes and a registered agent in each state.' },
+  { q: 'Is it cheaper to form my LLC in Delaware or Wyoming and then register in my home state?', a: 'Usually not for a business that operates only in its home state. You would pay the out-of-state formation fee, that state\'s annual costs, the foreign qualification fee in your home state, and your home state\'s annual costs. For example, a Delaware LLC (' + formatUsd(home.domesticFormationFee) + ' formation, ' + formatUsd(home.annualFranchiseOrMinTax) + '/yr annual tax) that must register in Texas adds the ' + formatUsd(foreign.foreignQualificationFee) + ' Texas foreign registration fee, versus ' + formatUsd(foreign.domesticFormationFee) + ' to form directly in Texas.' },
+  { q: 'Does foreign qualification require a registered agent in the new state?', a: 'Yes. States require a foreign LLC to maintain a registered agent with a physical address in that state, just like domestic LLCs. If you operate in two states you generally need an agent in each.' },
+  { q: 'What happens if I do business in another state without qualifying?', a: 'Consequences vary by state and can include fines, back fees and taxes, and limits on bringing lawsuits in that state\'s courts until the LLC qualifies. Check the foreign state\'s Secretary of State guidance or a qualified adviser for your situation.' }
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Foreign LLC Qualification Cost Calculator (Home State + Foreign State Fees)',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any (web browser)',
+    url: canonicalUrl,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@type': 'Organization', name: 'Cane Capital LLC' }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'EntityFeeIndex 2026 LLC Formation & Foreign Qualification Fee Dataset (15 states)',
+    description: 'Domestic LLC formation fees, foreign LLC qualification fees, initial and periodic report fees and minimum annual franchise/entity taxes for 15 US states, verified against official Secretary of State and state revenue agency schedules.',
+    url: 'https://entityfeeindex.com/data/',
+    dateModified: '2026-12-20',
+    creator: { '@type': 'Organization', name: 'Cane Capital LLC' },
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://entityfeeindex.com/data/llc-fee-dataset.json' },
+      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://entityfeeindex.com/data/llc-fee-dataset.csv' }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://entityfeeindex.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Foreign LLC Qualification Cost Calculator', item: canonicalUrl }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } }))
+  }
+];
+
+const clientStates = JSON.stringify(states.map((s) => ({
+  slug: s.slug, name: s.name, code: s.code,
+  domesticFormationFee: s.domesticFormationFee, foreignQualificationFee: s.foreignQualificationFee,
+  initialReportFee: s.initialReportFee, reportFrequency: s.reportFrequency, reportFee: s.reportFee,
+  annualFranchiseOrMinTax: s.annualFranchiseOrMinTax
+}))).split('<').join('\\u003c');
+---
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">EntityFeeIndex</a> &rsaquo; <span>Foreign LLC Qualification Cost Calculator</span>
+      </nav>
+      <div class="badge-row">
+        <span class="pill pill-verified">Verified 2026-12-20</span>
+        <span class="pill pill-neutral">15 States</span>
+        <span class="pill pill-neutral">Official SOS Fee Schedules</span>
+      </div>
+      <h1>Foreign LLC Qualification Cost Calculator: Home State + Foreign State Fees</h1>
+      <p class="lead">
+        Expanding an LLC into a second state? Add up the <strong>home-state formation cost</strong> plus the <strong>foreign state's qualification fee</strong>, initial filings, annual reports and minimum franchise taxes over 1–5 years, and compare it with simply forming in the state where you operate.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-elevated">
+        <h2 style="margin:0 0 1rem; color:var(--navy); font-size:1.35rem;">Interactive Multi-State LLC Cost Calculator (1–5 Years)</h2>
+
+        <div class="grid-4" style="margin-bottom:1.25rem;">
+          <div class="control-group">
+            <label for="home-select">Home (Domestic) State of Formation</label>
+            <select id="home-select">
+              {states.map((s) => <option value={s.slug} selected={s.slug === home.slug}>{s.name} ({formatUsd(s.domesticFormationFee)} formation)</option>)}
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="foreign-select">Foreign State to Qualify In</label>
+            <select id="foreign-select">
+              {states.map((s) => <option value={s.slug} selected={s.slug === foreign.slug}>{s.name} ({formatUsd(s.foreignQualificationFee)} foreign qual)</option>)}
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="horizon-select">Projection Horizon</label>
+            <select id="horizon-select">
+              <option value="1">1 Year (Startup Year)</option>
+              <option value="2">2 Years</option>
+              <option value="3">3 Years</option>
+              <option value="4">4 Years</option>
+              <option value="5" selected>5 Years (Standard TCO)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="ra-select">Registered Agent (per state)</label>
+            <select id="ra-select">
+              <option value="0|0" selected>Self-Served / Statutory Only ($0/yr)</option>
+              <option value="125|1">Northwest Registered Agent ($125/yr; 1st yr free w/ formation)</option>
+              <option value="149|1">Bizee Registered Agent ($149/yr; 1st yr free w/ formation)</option>
+              <option value="199|0">Tailor Brands / ZenBusiness RA ($199/yr)</option>
+              <option value="299|0">Firstbase Registered Agent ($299/yr)</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="same-state-note" class="callout-warn" style="display:none; font-size:0.9rem;">Pick two different states: an LLC is domestic in its formation state and only foreign-qualifies in other states.</p>
+
+        <div class="grid-4" style="margin-bottom:1.25rem;">
+          <div class="kpi-box">
+            <div class="kpi-label">Year 1 Statutory (Both States)</div>
+            <div class="kpi-value tabular" id="out-y1">{formatUsd(h1.statutoryYear1 + f1.statutoryYear1)}</div>
+            <div class="kpi-sub">Home formation + foreign qualification</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="lbl-home-n">5-Year Home State</div>
+            <div class="kpi-value tabular" id="out-home-n">{formatUsd(h.statutoryTotal)}</div>
+            <div class="kpi-sub" id="sub-home">{home.name} domestic LLC</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="lbl-for-n">5-Year Foreign State</div>
+            <div class="kpi-value tabular" id="out-for-n">{formatUsd(f.statutoryTotal)}</div>
+            <div class="kpi-sub" id="sub-for">{foreign.name} foreign registration</div>
+          </div>
+          <div class="kpi-box" style="border-left:4px solid var(--emerald); background:var(--emerald-soft);">
+            <div class="kpi-label" id="lbl-grand-n">5-Year Two-State Total</div>
+            <div class="kpi-value tabular" id="out-grand-n">{formatUsd(h.statutoryTotal + f.statutoryTotal)}</div>
+            <div class="kpi-sub">Statutory + registered agents</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cost Component</th>
+                <th>State</th>
+                <th class="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Home-State Domestic Formation Filing</strong></td>
+                <td id="row-home-filing-state">{home.name}</td>
+                <td class="num" id="row-home-filing">{formatUsd(h.filingFee)}</td>
+              </tr>
+              <tr>
+                <td><strong>Home-State Initial Filings, Reports &amp; Minimum Tax (<span id="row-home-yrs">5</span> yr)</strong></td>
+                <td id="row-home-ongoing-state">{home.name}</td>
+                <td class="num" id="row-home-ongoing">{formatUsd(h.statutoryTotal - h.filingFee)}</td>
+              </tr>
+              <tr>
+                <td><strong>Foreign State Qualification Filing</strong></td>
+                <td id="row-for-filing-state">{foreign.name}</td>
+                <td class="num" id="row-for-filing">{formatUsd(f.filingFee)}</td>
+              </tr>
+              <tr>
+                <td><strong>Foreign State Initial Filings, Reports &amp; Minimum Tax (<span id="row-for-yrs">5</span> yr)</strong></td>
+                <td id="row-for-ongoing-state">{foreign.name}</td>
+                <td class="num" id="row-for-ongoing">{formatUsd(f.statutoryTotal - f.filingFee)}</td>
+              </tr>
+              <tr>
+                <td><strong>Registered Agents (both states)</strong></td>
+                <td id="row-ra-note">Self-served ($0)</td>
+                <td class="num" id="row-ra-val">$0</td>
+              </tr>
+              <tr>
+                <td><strong id="row-total-label">5-Year Two-State Total</strong></td>
+                <td>Home + foreign state</td>
+                <td class="num" id="row-total-val">{formatUsd(h.statutoryTotal + f.statutoryTotal)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cb" data-cb="efi-foreign">
+          <div class="cb-head"><span>Where the total cost goes</span><span data-cb-total></span></div>
+          <div class="cb-stack" aria-hidden="true"></div>
+          <div class="cb-legend"></div>
+          <div class="cb-note">Share of the two-state total for the selected states, horizon and registered agent option.</div>
+        </div>
+
+        <h3 style="margin:1.4rem 0 0.6rem; color:var(--navy); font-size:1.1rem;">Compare: form out of state vs. form directly in the foreign state</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Scenario</th><th>What you pay</th><th class="num" id="cmp-horizon">5-Year Statutory</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong id="cmp-a-label">Form in {home.name}, qualify in {foreign.name}</strong></td>
+                <td>Home formation + home annual costs + foreign qualification + foreign annual costs</td>
+                <td class="num" id="cmp-a">{formatUsd(h.statutoryTotal + f.statutoryTotal)}</td>
+              </tr>
+              <tr>
+                <td><strong id="cmp-b-label">Form directly in {foreign.name}</strong></td>
+                <td>Domestic formation + annual costs in that one state only</td>
+                <td class="num" id="cmp-b">{formatUsd(directDefault.statutoryTotal)}</td>
+              </tr>
+              <tr>
+                <td><strong>Extra statutory cost of the out-of-state route</strong></td>
+                <td>Excludes registered agents and any income or gross-receipts taxes</td>
+                <td class="num" id="cmp-diff">{formatUsd(h.statutoryTotal + f.statutoryTotal - directDefault.statutoryTotal)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="card">
+        <h2 style="margin:0 0 0.75rem; color:var(--navy); font-size:1.25rem;">Foreign LLC Qualification Fees by State (2026)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>State</th><th class="num">Domestic Formation</th><th class="num">Foreign Qualification</th><th>Foreign Filing Notes</th></tr>
+            </thead>
+            <tbody>
+              {states.map((s) => (
+                <tr>
+                  <td><a href={`/${s.slug}-llc-cost-calculator/`}><strong>{s.name}</strong></a></td>
+                  <td class="num">{formatUsd(s.domesticFormationFee)}</td>
+                  <td class="num">{formatUsd(s.foreignQualificationFee)}</td>
+                  <td style="font-size:0.86rem;">{s.foreignNotes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 0.75rem; color:var(--navy); font-size:1.2rem;">How This Calculator Works</h2>
+          <ul style="margin:0; padding-left:1.15rem; color:var(--slate-700); display:flex; flex-direction:column; gap:0.55rem; font-size:0.93rem;">
+            <li><strong>Home state:</strong> domestic formation fee + initial report/publication fee + recurring annual or biennial reports in years 2–N + minimum annual franchise/entity tax each year.</li>
+            <li><strong>Foreign state:</strong> foreign qualification fee + the same initial filing, recurring report and minimum tax schedule the state applies to LLCs, using the site's existing state-calculator method.</li>
+            <li><strong>Registered agents:</strong> optional commercial agent priced per state per year, using published provider prices from the vendor data (verified 2026-12-20).</li>
+            <li><strong>Excluded:</strong> certificates of good standing some states require from the home state, expedite fees, newspaper publication ad costs (NY, AZ), county fees, state income or gross-receipts taxes, and local licenses.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 0.75rem; color:var(--navy); font-size:1.2rem;">Primary Sources</h2>
+          <p style="margin:0 0 0.6rem; font-size:0.92rem; color:var(--slate-700);">Every fee comes from the EntityFeeIndex state dataset, verified against official Secretary of State / Corporations Division schedules on 2026-12-20. State-by-state citations:</p>
+          <ul style="margin:0; padding-left:1.1rem; font-size:0.88rem; columns:2; column-gap:1.2rem;">
+            {states.map((s) => (
+              <li style="break-inside:avoid;"><a href={`/${s.slug}-llc-cost-calculator/`}>{s.name} sources</a></li>
+            ))}
+          </ul>
+          <p style="margin:0.7rem 0 0; font-size:0.88rem;"><a href="/data/">Download the open dataset (JSON/CSV)</a> &middot; <a href="/about/">Methodology</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <AffiliateCtaGrid page="foreign_llc_qualification" vendorIds={['northwest', 'tailor-brands', 'zenbusiness']} />
+  </div>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="card">
+        <h2 style="margin:0 0 0.5rem; color:var(--navy); font-size:1.3rem;">Foreign LLC Qualification FAQs</h2>
+        {faqs.map((faq) => (
+          <div class="faq-item">
+            <h3>{faq.q}</h3>
+            <p>{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2 style="margin:0 0 0.8rem; color:var(--navy); font-size:1.15rem;">Related Calculators</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+        <a href="/llc-vs-s-corp-cost-calculator/" class="btn btn-outline" style="font-size:0.85rem; padding:0.45rem 0.75rem;">LLC vs S-Corp Tax Savings Calculator</a>
+        <a href="/compare/northwest-vs-zenbusiness/" class="btn btn-outline" style="font-size:0.85rem; padding:0.45rem 0.75rem;">Northwest vs ZenBusiness</a>
+        <a href="/#state-directory" class="btn btn-navy" style="font-size:0.85rem; padding:0.45rem 0.75rem;">All 15 State Calculators &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="fq-states" set:html={clientStates}></script>
+  <script is:inline>
+    (function () {
+      var states = JSON.parse(document.getElementById('fq-states').textContent);
+      var by = {}; states.forEach(function (s) { by[s.slug] = s; });
+      var homeSel = document.getElementById('home-select');
+      var forSel = document.getElementById('foreign-select');
+      var horSel = document.getElementById('horizon-select');
+      var raSel = document.getElementById('ra-select');
+      function fmt(n) {
+        var c = Math.abs(n - Math.round(n)) > 0.001;
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: c ? 2 : 0, maximumFractionDigits: c ? 2 : 0 }).format(n);
+      }
+      function stat(s, mode, years) {
+        var filing = mode === 'foreign' ? s.foreignQualificationFee : s.domesticFormationFee;
+        var reps = s.reportFrequency === 'annual' ? Math.max(0, years - 1) : s.reportFrequency === 'biennial' ? Math.floor(years / 2) : 0;
+        var total = filing + s.initialReportFee + reps * s.reportFee + years * s.annualFranchiseOrMinTax;
+        var y1 = filing + s.initialReportFee + s.annualFranchiseOrMinTax;
+        return { filing: filing, total: Math.round(total * 100) / 100, y1: Math.round(y1 * 100) / 100 };
+      }
+      function set(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+      function render() {
+        var hs = by[homeSel.value], fs = by[forSel.value];
+        var years = parseInt(horSel.value, 10) || 5;
+        var ra = raSel.value.split('|'); var raAnnual = parseFloat(ra[0]) || 0; var firstFree = ra[1] === '1';
+        var h = stat(hs, 'domestic', years), f = stat(fs, 'foreign', years);
+        var h1 = stat(hs, 'domestic', 1), f1 = stat(fs, 'foreign', 1);
+        var raYears = firstFree ? Math.max(0, years - 1) : years;
+        var raTotal = raAnnual * raYears * 2;
+        var statTotal = h.total + f.total;
+        var grand = statTotal + raTotal;
+        var yl = years + '-Year';
+        document.getElementById('same-state-note').style.display = hs.slug === fs.slug ? '' : 'none';
+        set('out-y1', fmt(h1.y1 + f1.y1));
+        set('lbl-home-n', yl + ' Home State'); set('out-home-n', fmt(h.total)); set('sub-home', hs.name + ' domestic LLC');
+        set('lbl-for-n', yl + ' Foreign State'); set('out-for-n', fmt(f.total)); set('sub-for', fs.name + ' foreign registration');
+        set('lbl-grand-n', yl + ' Two-State Total'); set('out-grand-n', fmt(grand));
+        set('row-home-filing-state', hs.name); set('row-home-filing', fmt(h.filing));
+        set('row-home-ongoing-state', hs.name); set('row-home-ongoing', fmt(h.total - h.filing)); set('row-home-yrs', String(years));
+        set('row-for-filing-state', fs.name); set('row-for-filing', fmt(f.filing));
+        set('row-for-ongoing-state', fs.name); set('row-for-ongoing', fmt(f.total - f.filing)); set('row-for-yrs', String(years));
+        set('row-ra-val', fmt(raTotal));
+        set('row-ra-note', raAnnual === 0 ? 'Self-served ($0)' : fmt(raAnnual) + '/yr × ' + raYears + ' billed yr × 2 states' + (firstFree ? ' (Year 1 included)' : ''));
+        set('row-total-label', yl + ' Two-State Total'); set('row-total-val', fmt(grand));
+        var direct = stat(fs, 'domestic', years).total;
+        set('cmp-horizon', yl + ' Statutory');
+        set('cmp-a-label', 'Form in ' + hs.name + ', qualify in ' + fs.name); set('cmp-a', fmt(statTotal));
+        set('cmp-b-label', 'Form directly in ' + fs.name); set('cmp-b', fmt(direct));
+        set('cmp-diff', fmt(statTotal - direct));
+      }
+      [homeSel, forSel, horSel, raSel].forEach(function (el) { el.addEventListener('change', render); });
+      render();
+    })();
+  </script>
+
+  <script is:inline define:vars={{ cbCfg: {"id": "efi-foreign", "type": "stack", "money": true, "items": [{"label": "Home-state formation filing", "sel": "#row-home-filing", "color": "#0b1f33"}, {"label": "Home-state ongoing fees & tax", "sel": "#row-home-ongoing", "color": "#4338ca"}, {"label": "Foreign qualification filing", "sel": "#row-for-filing", "color": "#6366f1"}, {"label": "Foreign state ongoing fees & tax", "sel": "#row-for-ongoing", "color": "#a5b4fc"}, {"label": "Registered agents", "sel": "#row-ra-val", "color": "#94a3b8"}]} }}>
+  document.addEventListener('DOMContentLoaded', function(){
+    var root=document.querySelector('[data-cb="'+cbCfg.id+'"]'); if(!root) return;
+    function nums(t){ var m=(t||'').match(/\d[\d,]*(\.\d+)?/g)||[]; return m.map(function(s){return parseFloat(s.replace(/,/g,''));}).filter(function(n){return isFinite(n);}); }
+    function val(sel){ var el=document.querySelector(sel); if(!el) return 0; var n=nums(el.textContent); return n.length?n[0]:0; }
+    function fmt(v){ return '$'+Math.round(v).toLocaleString('en-US'); }
+    function draw(){
+      var items=cbCfg.items.map(function(it){ return {label:it.label, color:it.color, v: val(it.sel)} ; });
+      var tot=items.reduce(function(s,i){return s+Math.max(0,i.v);},0);
+      var stack=root.querySelector('.cb-stack'), leg=root.querySelector('.cb-legend');
+      stack.innerHTML=''; leg.innerHTML='';
+      items.forEach(function(i){
+        var share=tot>0?Math.max(0,i.v)/tot:0;
+        if(i.v>0){ var s=document.createElement('div'); s.className='cb-seg'; s.style.width=(share*100).toFixed(2)+'%'; s.style.background=i.color; s.title=i.label; stack.appendChild(s); }
+        var li=document.createElement('div'); li.className='cb-item';
+        li.innerHTML='<i style="background:'+i.color+'"></i><span></span><b></b>';
+        li.querySelector('span').textContent=i.label; li.querySelector('b').textContent=fmt(i.v)+' · '+(share*100).toFixed(1)+'%';
+        leg.appendChild(li);
+      });
+      var t=root.querySelector('[data-cb-total]'); if(t) t.textContent=fmt(tot);
+      root.hidden = tot<=0;
+    }
+    draw();
+    var targets=cbCfg.items.map(function(it){return document.querySelector(it.sel);}).filter(Boolean);
+    var mo=new MutationObserver(draw);
+    targets.forEach(function(t){ mo.observe(t,{childList:true,characterData:true,subtree:true}); });
+    document.addEventListener('change', function(){ setTimeout(draw,0); });
+  });
+  </script>
+  <NextSteps />
+</BaseLayout>

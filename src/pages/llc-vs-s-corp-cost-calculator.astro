@@ -1,0 +1,320 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
+import NextSteps from '../components/NextSteps.astro';
+import { loadAllStates, formatUsd } from '../lib/data';
+
+const states = loadAllStates().sort((a, b) => a.name.localeCompare(b.name));
+const canonicalPath = '/llc-vs-s-corp-cost-calculator/';
+const canonicalUrl = 'https://entityfeeindex.com' + canonicalPath;
+const title = 'LLC vs S-Corp Tax Savings & Filing Cost Calculator (2026) — Self-Employment Tax vs Payroll';
+const description = 'Compare 2026 self-employment tax on a default-taxed LLC with payroll taxes on an S-corp owner salary, minus S-corp payroll and compliance costs, plus state LLC filing and annual fees for 15 states. IRS/SSA rates verified.';
+
+// 2026 federal payroll / self-employment figures (primary sources listed on page; re-checked 2026-12-21)
+const FED = { ssRate: 0.124, medRate: 0.029, ssWageBase: 184500, seBaseFactor: 0.9235, futaRate: 0.006, futaCap: 7000 };
+
+// Server-rendered default example: $120,000 net profit, $60,000 reasonable salary, Texas LLC, $1,500/yr extra S-corp costs
+const D = { profit: 120000, salary: 60000, extra: 1500 };
+const defState = states.find((s) => s.slug === 'texas')!;
+function seTax(profit: number) {
+  if (profit <= 0) return { base: 0, ss: 0, med: 0, total: 0 };
+  const base = profit * FED.seBaseFactor;
+  const ss = Math.min(base, FED.ssWageBase) * FED.ssRate;
+  const med = base * FED.medRate;
+  return { base, ss, med, total: ss + med };
+}
+function scorpTax(salary: number) {
+  const ss = Math.min(salary, FED.ssWageBase) * FED.ssRate;
+  const med = salary * FED.medRate;
+  const futa = Math.min(salary, FED.futaCap) * FED.futaRate;
+  return { ss, med, futa, total: ss + med + futa };
+}
+const dSe = seTax(D.profit);
+const dSc = scorpTax(D.salary);
+const dPayrollSavings = dSe.total - dSc.total;
+const dNet = dPayrollSavings - D.extra;
+const fmt2 = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+
+const faqs = [
+  { q: 'How does an S-corp election save self-employment tax?', a: 'A single-member LLC is taxed by default as a disregarded entity, so the owner\'s net profit is generally subject to self-employment tax of 15.3% (12.4% Social Security + 2.9% Medicare) on 92.35% of net earnings, with the 12.4% portion capped at the 2026 Social Security wage base of $184,500. If the LLC elects S-corp taxation, the owner who works in the business must be paid reasonable W-2 compensation, which is subject to Social Security and Medicare (half withheld from the owner, half paid by the S-corp). Profit paid out as distributions is generally not subject to self-employment or payroll tax.' },
+  { q: 'What is "reasonable compensation" for an S-corp owner?', a: 'The IRS says S corporations must pay reasonable compensation to a shareholder-employee for services before non-wage distributions are made. There is no fixed percentage; it depends on the work performed, the industry and comparable pay. Setting salary artificially low to avoid payroll tax is a known IRS audit issue, so use a defensible figure and consult a CPA.' },
+  { q: 'What extra costs come with an S-corp election?', a: 'An S-corp must run payroll (withholding, Forms 941 and W-2, unemployment filings) and file a separate Form 1120-S return, which usually means payroll software and added tax-preparation fees. Enter your own quotes for those costs in the calculator; the break-even point is where payroll-tax savings equal those extra costs.' },
+  { q: 'How do I elect S-corp status for my LLC?', a: 'The election is filed with the IRS on Form 2553. Per the IRS instructions, Form 2553 must be filed no more than 2 months and 15 days after the beginning of the tax year the election is to take effect, or at any time during the preceding tax year. Late-election relief may be available in some cases.' },
+  { q: 'Does this include income tax, the QBI deduction or state taxes?', a: 'No. This calculator compares federal self-employment/payroll taxes and the state LLC filing and minimum annual fees in the EntityFeeIndex dataset. Federal and state income tax, the qualified business income (QBI) deduction, state entity-level S-corp taxes, Additional Medicare Tax (0.9% above IRS thresholds) and state unemployment tax on the owner\'s salary are not modeled.' }
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'LLC vs S-Corp Tax Savings & Filing Cost Calculator (2026)',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any (web browser)',
+    url: canonicalUrl,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@type': 'Organization', name: 'Cane Capital LLC' }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'EntityFeeIndex 2026 LLC Formation & Annual Fee Dataset (15 states)',
+    description: 'Domestic LLC formation fees, initial and periodic report fees and minimum annual franchise/entity taxes for 15 US states, verified against official Secretary of State and state revenue agency schedules.',
+    url: 'https://entityfeeindex.com/data/',
+    dateModified: '2026-12-20',
+    creator: { '@type': 'Organization', name: 'Cane Capital LLC' },
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://entityfeeindex.com/data/llc-fee-dataset.json' },
+      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://entityfeeindex.com/data/llc-fee-dataset.csv' }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://entityfeeindex.com/' },
+      { '@type': 'ListItem', position: 2, name: 'LLC vs S-Corp Tax Savings Calculator', item: canonicalUrl }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } }))
+  }
+];
+
+const clientData = JSON.stringify({
+  fed: FED,
+  states: states.map((s) => ({ slug: s.slug, name: s.name, code: s.code, domesticFormationFee: s.domesticFormationFee, initialReportFee: s.initialReportFee, reportFrequency: s.reportFrequency, reportFee: s.reportFee, annualFranchiseOrMinTax: s.annualFranchiseOrMinTax }))
+}).split('<').join('\\u003c');
+---
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">EntityFeeIndex</a> &rsaquo; <span>LLC vs S-Corp Tax Savings Calculator</span>
+      </nav>
+      <div class="badge-row">
+        <span class="pill pill-verified">IRS/SSA rates checked 2026-12-21</span>
+        <span class="pill pill-neutral">State fees verified 2026-12-20</span>
+        <span class="pill pill-neutral">Tax Year 2026</span>
+      </div>
+      <h1>LLC vs S-Corp Tax Savings &amp; Filing Cost Calculator (2026)</h1>
+      <p class="lead">
+        See how much federal self-employment tax a default-taxed LLC owner pays versus payroll tax on a reasonable S-corp salary, subtract the extra payroll and compliance costs of running an S-corp, and add your state's LLC filing and annual fees.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-elevated">
+        <h2 style="margin:0 0 1rem; color:var(--navy); font-size:1.35rem;">Interactive LLC vs S-Corp Calculator</h2>
+
+        <div class="grid-3" style="margin-bottom:1.25rem;">
+          <div class="control-group">
+            <label for="profit-input">Annual Net Business Profit Before Owner Pay ($)</label>
+            <input type="number" id="profit-input" inputmode="decimal" min="0" step="1000" value={D.profit} />
+          </div>
+          <div class="control-group">
+            <label for="salary-input">Reasonable S-Corp Salary to Owner ($)</label>
+            <input type="number" id="salary-input" inputmode="decimal" min="0" step="1000" value={D.salary} />
+          </div>
+          <div class="control-group">
+            <label for="extra-input">Extra Annual S-Corp Costs: Payroll + Tax Prep ($)</label>
+            <input type="number" id="extra-input" inputmode="decimal" min="0" step="100" value={D.extra} />
+          </div>
+          <div class="control-group">
+            <label for="state-select">State Where the LLC Is Formed</label>
+            <select id="state-select">
+              {states.map((s) => <option value={s.slug} selected={s.slug === defState.slug}>{s.name} ({formatUsd(s.domesticFormationFee)} formation)</option>)}
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="formation-select">Formation Service Fee (one-time, excl. state fees)</label>
+            <select id="formation-select">
+              <option value="0" selected>File myself with the state ($0)</option>
+              <option value="39">Northwest Registered Agent ($39)</option>
+              <option value="0b">Bizee / Tailor Brands / ZenBusiness Basic ($0)</option>
+            </select>
+          </div>
+        </div>
+        <p style="margin:-0.5rem 0 1rem; font-size:0.84rem; color:var(--slate-600);">The $1,500 default for extra S-corp costs is an editable placeholder, not a quoted price. Enter your own payroll and tax-preparation quotes.</p>
+
+        <div class="grid-4" style="margin-bottom:1.25rem;">
+          <div class="kpi-box">
+            <div class="kpi-label">LLC: Self-Employment Tax</div>
+            <div class="kpi-value tabular" id="out-se">{formatUsd(Math.round(dSe.total))}</div>
+            <div class="kpi-sub">15.3% on 92.35% of net profit</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">S-Corp: Payroll Tax on Salary</div>
+            <div class="kpi-value tabular" id="out-sc">{formatUsd(Math.round(dSc.total))}</div>
+            <div class="kpi-sub">Employee + employer FICA, plus FUTA</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Payroll-Tax Difference</div>
+            <div class="kpi-value tabular" id="out-diff">{formatUsd(Math.round(dPayrollSavings))}</div>
+            <div class="kpi-sub">Before extra S-corp costs</div>
+          </div>
+          <div class="kpi-box" style="border-left:4px solid var(--emerald); background:var(--emerald-soft);">
+            <div class="kpi-label">Net Annual S-Corp Advantage</div>
+            <div class="kpi-value tabular" id="out-net">{formatUsd(Math.round(dNet))}</div>
+            <div class="kpi-sub" id="out-net-sub">Payroll-tax difference minus extra costs</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Item</th><th>Basis (2026)</th><th class="num">Amount</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>LLC: self-employment tax base</strong></td><td>Net profit × 92.35%</td><td class="num" id="row-se-base">{fmt2(dSe.base)}</td></tr>
+              <tr><td><strong>LLC: Social Security portion</strong></td><td>12.4% of base up to $184,500</td><td class="num" id="row-se-ss">{fmt2(dSe.ss)}</td></tr>
+              <tr><td><strong>LLC: Medicare portion</strong></td><td>2.9% of base, no limit</td><td class="num" id="row-se-med">{fmt2(dSe.med)}</td></tr>
+              <tr><td><strong>S-corp: Social Security on salary</strong></td><td>6.2% employee + 6.2% employer, up to $184,500</td><td class="num" id="row-sc-ss">{fmt2(dSc.ss)}</td></tr>
+              <tr><td><strong>S-corp: Medicare on salary</strong></td><td>1.45% employee + 1.45% employer</td><td class="num" id="row-sc-med">{fmt2(dSc.med)}</td></tr>
+              <tr><td><strong>S-corp: FUTA on salary</strong></td><td>0.6% net on first $7,000</td><td class="num" id="row-sc-futa">{fmt2(dSc.futa)}</td></tr>
+              <tr><td><strong>S-corp distributions</strong></td><td>Profit minus owner salary (generally not subject to SE/payroll tax)</td><td class="num" id="row-dist">{formatUsd(D.profit - D.salary)}</td></tr>
+              <tr><td><strong>Extra S-corp costs</strong></td><td>Your payroll + tax-prep estimate</td><td class="num" id="row-extra">{formatUsd(D.extra)}</td></tr>
+              <tr><td><strong>Break-even extra cost</strong></td><td>Extra annual cost at which the S-corp advantage reaches $0</td><td class="num" id="row-breakeven">{formatUsd(Math.round(Math.max(0, dPayrollSavings)))}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin:1.4rem 0 0.6rem; color:var(--navy); font-size:1.1rem;">State filing &amp; upkeep cost for the LLC (<span id="st-name">{defState.name}</span>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>State Cost</th><th>Rule</th><th class="num">Amount</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Year 1: formation + initial filings + minimum tax + service fee</strong></td><td id="st-y1-rule">Paid once at formation</td><td class="num" id="st-y1">{formatUsd(defState.domesticFormationFee + defState.initialReportFee + defState.annualFranchiseOrMinTax)}</td></tr>
+              <tr><td><strong>5-year statutory state cost</strong></td><td>Formation + initial filings + recurring reports + minimum annual tax</td><td class="num" id="st-y5">{formatUsd(defState.domesticFormationFee + defState.initialReportFee + 4 * (defState.reportFrequency === 'annual' ? defState.reportFee : 0) + 5 * defState.annualFranchiseOrMinTax)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:0.6rem 0 0; font-size:0.84rem; color:var(--slate-600);">An LLC keeps its state LLC status after an S-corp election; the election changes federal tax treatment. Some states impose separate entity-level taxes or fees on S corporations or require a state-level election. Those are not in the dataset and are excluded.</p>
+
+        <div class="cb" data-cb="efi-scorp">
+          <div class="cb-head"><span>LLC self-employment tax vs S-corp payroll tax</span></div>
+          <div class="cb-rows"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 0.75rem; color:var(--navy); font-size:1.2rem;">Method &amp; Assumptions</h2>
+          <ul style="margin:0; padding-left:1.15rem; color:var(--slate-700); display:flex; flex-direction:column; gap:0.55rem; font-size:0.93rem;">
+            <li><strong>Default LLC:</strong> one owner, taxed as a disregarded entity. Self-employment tax = 12.4% × min(92.35% × profit, $184,500) + 2.9% × 92.35% × profit. Profit at or below the $400 filing threshold is treated as $0.</li>
+            <li><strong>S-corp:</strong> owner salary is capped at profit. Payroll tax = 12.4% × min(salary, $184,500) + 2.9% × salary + 0.6% × min(salary, $7,000) FUTA.</li>
+            <li><strong>Excluded:</strong> income tax and the deduction for half of SE tax / employer payroll tax, QBI deduction, Additional Medicare Tax, state income and entity taxes, state unemployment tax on owner wages, retirement-plan effects, and multi-owner allocations.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 0.75rem; color:var(--navy); font-size:1.2rem;">Primary Sources</h2>
+          <ul style="margin:0; padding-left:1.1rem; font-size:0.9rem; color:var(--slate-700); display:flex; flex-direction:column; gap:0.4rem;">
+            <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" target="_blank" rel="noopener noreferrer">IRS — Self-employment tax</a>: 15.3% (12.4% + 2.9%); 2026 Social Security limit $184,500</li>
+            <li><a href="https://www.irs.gov/taxtopics/tc554" target="_blank" rel="noopener noreferrer">IRS — Tax Topic 554, Self-employment tax</a>: 92.35% of net earnings; single-member LLC owners</li>
+            <li><a href="https://www.ssa.gov/news/en/cola/factsheets/2026.html" target="_blank" rel="noopener noreferrer">SSA — 2026 COLA Fact Sheet</a>: wage base $184,500; rates</li>
+            <li><a href="https://www.irs.gov/taxtopics/tc759" target="_blank" rel="noopener noreferrer">IRS — Tax Topic 759, FUTA</a>: 6.0% on first $7,000 less up to 5.4% credit</li>
+            <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues" target="_blank" rel="noopener noreferrer">IRS — S corporation compensation</a>: reasonable compensation requirement</li>
+            <li><a href="https://www.irs.gov/instructions/i2553" target="_blank" rel="noopener noreferrer">IRS — Instructions for Form 2553</a>: election timing</li>
+            <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc" target="_blank" rel="noopener noreferrer">IRS — Limited liability company (LLC)</a>: default classifications</li>
+            <li><a href="/data/">EntityFeeIndex state fee dataset</a>: Secretary of State schedules, verified 2026-12-20</li>
+          </ul>
+          <p style="margin:0.6rem 0 0; font-size:0.84rem; color:var(--slate-600);">Federal figures checked 2026-12-21. Estimates only, not tax advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <AffiliateCtaGrid page="llc_vs_s_corp" vendorIds={['northwest', 'bizee', 'zenbusiness']} />
+  </div>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="card">
+        <h2 style="margin:0 0 0.5rem; color:var(--navy); font-size:1.3rem;">LLC vs S-Corp FAQs</h2>
+        {faqs.map((faq) => (
+          <div class="faq-item">
+            <h3>{faq.q}</h3>
+            <p>{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2 style="margin:0 0 0.8rem; color:var(--navy); font-size:1.15rem;">Related Calculators</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+        <a href="/foreign-llc-qualification-cost-calculator/" class="btn btn-outline" style="font-size:0.85rem; padding:0.45rem 0.75rem;">Foreign LLC Qualification Cost Calculator</a>
+        <a href="/texas-llc-cost-calculator/" class="btn btn-outline" style="font-size:0.85rem; padding:0.45rem 0.75rem;">Texas LLC Cost Calculator</a>
+        <a href="/#state-directory" class="btn btn-navy" style="font-size:0.85rem; padding:0.45rem 0.75rem;">All 15 State Calculators &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="sc-data" set:html={clientData}></script>
+  <script is:inline>
+    (function () {
+      var D = JSON.parse(document.getElementById('sc-data').textContent);
+      var F = D.fed; var by = {}; D.states.forEach(function (s) { by[s.slug] = s; });
+      var $ = function (id) { return document.getElementById(id); };
+      var num = function (id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
+      function fmt(n, cents) {
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 }).format(n);
+      }
+      function set(id, v) { var el = $(id); if (el) el.textContent = v; }
+      function render() {
+        var profit = num('profit-input');
+        var salary = Math.min(num('salary-input'), profit);
+        var extra = num('extra-input');
+        var st = by[$('state-select').value];
+        var svcRaw = $('formation-select').value; var svc = parseFloat(svcRaw) || 0;
+        var se = { base: 0, ss: 0, med: 0 };
+        if (profit >= 400) { se.base = profit * F.seBaseFactor; se.ss = Math.min(se.base, F.ssWageBase) * F.ssRate; se.med = se.base * F.medRate; }
+        var seTotal = se.ss + se.med;
+        var sc = { ss: Math.min(salary, F.ssWageBase) * F.ssRate, med: salary * F.medRate, futa: Math.min(salary, F.futaCap) * F.futaRate };
+        var scTotal = sc.ss + sc.med + sc.futa;
+        var diff = seTotal - scTotal;
+        var net = diff - extra;
+        set('out-se', fmt(Math.round(seTotal))); set('out-sc', fmt(Math.round(scTotal)));
+        set('out-diff', fmt(Math.round(diff))); set('out-net', fmt(Math.round(net)));
+        set('out-net-sub', net >= 0 ? 'S-corp ahead after extra costs' : 'Default LLC cheaper after extra costs');
+        set('row-se-base', fmt(se.base, true)); set('row-se-ss', fmt(se.ss, true)); set('row-se-med', fmt(se.med, true));
+        set('row-sc-ss', fmt(sc.ss, true)); set('row-sc-med', fmt(sc.med, true)); set('row-sc-futa', fmt(sc.futa, true));
+        set('row-dist', fmt(profit - salary)); set('row-extra', fmt(extra));
+        set('row-breakeven', fmt(Math.round(Math.max(0, diff))));
+        var reps5 = st.reportFrequency === 'annual' ? 4 : st.reportFrequency === 'biennial' ? 2 : 0;
+        var y1 = st.domesticFormationFee + st.initialReportFee + st.annualFranchiseOrMinTax + svc;
+        var y5 = st.domesticFormationFee + st.initialReportFee + reps5 * st.reportFee + 5 * st.annualFranchiseOrMinTax + svc;
+        set('st-name', st.name); set('st-y1', fmt(y1)); set('st-y5', fmt(y5));
+        // chart
+        var root = document.querySelector('[data-cb="efi-scorp"]');
+        if (root) {
+          var rows = root.querySelector('.cb-rows'); rows.innerHTML = '';
+          var items = [{ label: 'LLC (default taxation): self-employment tax', v: seTotal, alt: false }, { label: 'S-corp election: payroll tax on owner salary', v: scTotal, alt: true }];
+          var max = Math.max(seTotal, scTotal, 0);
+          items.forEach(function (i) {
+            var r = document.createElement('div'); r.className = 'cb-row' + (i.alt ? ' alt' : '');
+            r.innerHTML = '<div class="cb-meta"><span></span><b></b></div><div class="cb-track"><div class="cb-fill"></div></div>';
+            r.querySelector('.cb-meta span').textContent = i.label; r.querySelector('.cb-meta b').textContent = fmt(Math.round(i.v));
+            r.querySelector('.cb-fill').style.width = (max > 0 ? Math.max(2, i.v / max * 100) : 0).toFixed(2) + '%';
+            rows.appendChild(r);
+          });
+          root.hidden = max <= 0;
+        }
+      }
+      ['profit-input', 'salary-input', 'extra-input'].forEach(function (id) { $(id).addEventListener('input', render); });
+      ['state-select', 'formation-select'].forEach(function (id) { $(id).addEventListener('change', render); });
+      render();
+    })();
+  </script>
+  <NextSteps />
+</BaseLayout>

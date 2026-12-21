@@ -15,13 +15,16 @@ export const GET: APIRoute = () => {
     '/privacy/',
     '/terms/',
     '/data/', '/compare/northwest-vs-zenbusiness/', '/updates/',
-    '/embed/'
+    '/embed/',
+    '/llc-vs-s-corp-cost-calculator/',
+    '/foreign-llc-qualification-cost-calculator/'
   ];
+  const changed = ['/llc-vs-s-corp-cost-calculator/', '/foreign-llc-qualification-cost-calculator/'];
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map((u) => `  <url><loc>${baseUrl}${u}</loc><lastmod>${lastmod}</lastmod></url>`),
+    ...urls.map((u) => `  <url><loc>${baseUrl}${u}</loc><lastmod>${changed.includes(u) ? '2026-12-21' : lastmod}</lastmod></url>`),
     '</urlset>'
   ].join('\n') + '\n';
 

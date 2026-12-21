@@ -48,6 +48,8 @@ Suggested citation: EntityFeeIndex (2026). EntityFeeIndex State LLC Fee Dataset.
 - Texas LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/texas-llc-cost-calculator/
 - Washington LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/washington-llc-cost-calculator/
 - Wyoming LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/wyoming-llc-cost-calculator/
+- LLC vs S-Corp Tax Savings & Filing Cost Calculator (2026) — Self-Employment Tax vs Payroll: https://entityfeeindex.com/llc-vs-s-corp-cost-calculator/
+- Foreign LLC Qualification Cost Calculator (2026) — Home State + Foreign State Fees: https://entityfeeindex.com/foreign-llc-qualification-cost-calculator/
 
 ## Comparisons
 - Northwest vs. Tailor Brands vs. Firstbase vs. Bizee (2026 LLC & RA Cost Matrix): https://entityfeeindex.com/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/
