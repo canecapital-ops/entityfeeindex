@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
+import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
+
+const states = loadAllStates();
+const stateRows = states.map((s) => {
+  const dom5 = calculateStatutoryCost(s, { mode: 'domestic', years: 5 });
+  const for5 = calculateStatutoryCost(s, { mode: 'foreign', years: 5 });
+  return { state: s, dom5, for5 };
+});
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'EntityFeeIndex',
+    url: 'https://entityfeeindex.com/',
+    description: 'Primary-source 2026 US Secretary of State LLC formation, foreign qualification, annual report, franchise tax, and registered agent fee index.'
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: '5-Year LLC Total Cost & Foreign Qualification Trap Calculator',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: 'https://entityfeeindex.com/',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+  }
+];
+---
+<BaseLayout
+  title="EntityFeeIndex — 2026 US LLC Formation, Foreign Qualification & Annual Fee Index"
+  description="Compare verified 2026 Secretary of State domestic LLC fees, foreign qualification fees, annual report costs, franchise taxes, and 5-year total cost of ownership across top US states."
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="pill pill-verified">Primary-Source Verified: Dec 20, 2026</span>
+        <span class="pill pill-neutral">15 High-Intent States Live</span>
+        <span class="pill pill-neutral">100% Ungated Calculators</span>
+      </div>
+      <h1>2026 US Business Entity, Foreign Qualification &amp; Registered Agent Fee Index</h1>
+      <p class="lead">
+        Exact statutory Secretary of State filing fees, annual/biennial report schedules, minimum franchise taxes, and 5-year Total Cost of Ownership (TCO) — verified directly against official state portals so you never fall into the out-of-state foreign qualification trap.
+      </p>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.35rem;">
+        <a href="#tco-comparator" class="btn btn-primary">Run 5-Year TCO Comparator</a>
+        <a href="#state-directory" class="btn btn-outline">Browse 15-State Fee Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 5-Year TCO Comparator -->
+  <section id="tco-comparator" class="section">
+    <div class="container">
+      <div class="card-elevated">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.15rem;">
+          <div>
+            <span class="pill pill-warn" style="margin-bottom:0.45rem;">Foreign Qualification Trap Calculator</span>
+            <h2 style="margin:0; color:var(--navy); font-size:1.4rem;">Home State vs. Delaware / Wyoming: 5-Year Statutory TCO</h2>
+            <p style="margin:0.3rem 0 0; color:var(--slate-600); font-size:0.92rem;">
+              Operating physically in your home state with a Delaware or Wyoming LLC usually requires foreign qualification — meaning double filings, double annual fees, and two registered agents.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:1.25rem;">
+          <div class="control-group">
+            <label for="home-state">Your Operating (Home) State</label>
+            <select id="home-state">
+              {states.map((s) => (
+                <option value={s.slug} selected={s.slug === 'texas'}>{s.name} ({s.code})</option>
+              ))}
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="out-state">Compare Against Out-of-State Formation</label>
+            <select id="out-state">
+              <option value="delaware" selected>Delaware (DE) — $110 form / $400/yr tax</option>
+              <option value="wyoming">Wyoming (WY) — $100 form / $60/yr report</option>
+              <option value="nevada">Nevada (NV) — $425 form / $350/yr renewal</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="ra-rate">Commercial Registered Agent Rate</label>
+            <select id="ra-rate">
+              <option value="125" selected>Northwest Registered Agent ($125/yr per state)</option>
+              <option value="149">Bizee Renewal ($149/yr per state)</option>
+              <option value="199">Tailor Brands / ZenBusiness ($199/yr per state)</option>
+              <option value="299">Firstbase Agent ($299/yr per state)</option>
+              <option value="0">Exclude RA (Statutory State Fees Only)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1.1rem;">
+          <div class="kpi-box" style="border-left:4px solid var(--emerald);">
+            <div class="kpi-label" id="opt-a-label">Option A: Domestic LLC in Texas</div>
+            <div class="kpi-value tabular" id="opt-a-total">$925</div>
+            <div class="kpi-sub tabular" id="opt-a-breakdown">Year 1 statutory: $300 &middot; 5-yr statutory: $300 &middot; 5-yr RA (1 state): $625</div>
+          </div>
+          <div class="kpi-box" style="border-left:4px solid var(--amber);">
+            <div class="kpi-label" id="opt-b-label">Option B: Delaware LLC + Foreign Qual in Texas</div>
+            <div class="kpi-value tabular" id="opt-b-total">$4,110</div>
+            <div class="kpi-sub tabular" id="opt-b-breakdown">DE 5-yr statutory: $2,110 + TX Foreign 5-yr: $750 + 2-state RA: $1,250</div>
+          </div>
+        </div>
+
+        <div id="tco-verdict" class="callout-warn" style="font-size:0.93rem;">
+          <strong>Foreign Qualification Trap Cost:</strong> Forming in Delaware while operating in Texas costs <strong class="tabular" id="trap-delta">$3,185 more</strong> over 5 years in statutory fees and dual registered agent costs.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15-State Verified Fee Directory -->
+  <section id="state-directory" class="section-tight">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+        <div>
+          <h2 style="margin:0; color:var(--navy); font-size:1.45rem;">2026 Verified State LLC &amp; Foreign Qualification Fee Index</h2>
+          <p style="margin:0.25rem 0 0; color:var(--slate-600); font-size:0.92rem;">
+            Click any state to open its interactive 1–5 year calculator, deadline calendar, and official Secretary of State citations.
+          </p>
+        </div>
+        <div style="min-width:260px; flex:0 1 320px;">
+          <label for="state-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Filter states</label>
+          <input id="state-search" type="search" placeholder="Search state (e.g., California, TX, Delaware)..." />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="state-table">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th class="num">Domestic LLC</th>
+              <th class="num">Foreign Qual</th>
+              <th class="num">Report Fee</th>
+              <th class="num">Min Annual Tax</th>
+              <th class="num">5-Yr Domestic Statutory</th>
+              <th>Calculator</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stateRows.map(({ state, dom5 }) => (
+              <tr data-search={`${state.name} ${state.code} ${state.region}`.toLowerCase()}>
+                <td>
+                  <a href={`/${state.slug}-llc-cost-calculator/`} style="font-weight:700; color:var(--navy); text-decoration:none;">
+                    {state.name} ({state.code})
+                  </a>
+                  <div style="font-size:0.78rem; color:var(--slate-500);">{state.reportFrequency === 'none' ? 'No annual report' : state.reportFrequency === 'biennial' ? 'Biennial report' : 'Annual report'}</div>
+                </td>
+                <td class="num">{formatUsd(state.domesticFormationFee)}</td>
+                <td class="num">{formatUsd(state.foreignQualificationFee)}</td>
+                <td class="num">
+                  {state.reportFrequency === 'none' ? '$0' : `${formatUsd(state.reportFee)} / ${state.reportFrequency === 'biennial' ? '2 yr' : 'yr'}`}
+                </td>
+                <td class="num">{state.annualFranchiseOrMinTax > 0 ? `${formatUsd(state.annualFranchiseOrMinTax)}/yr` : '$0'}</td>
+                <td class="num" style="font-weight:700; color:var(--navy);">{formatUsd(dom5.statutoryTotal)}</td>
+                <td>
+                  <a href={`/${state.slug}-llc-cost-calculator/`} class="btn btn-outline" style="padding:0.38rem 0.65rem; font-size:0.8rem;">
+                    Calculate &rarr;
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:0.65rem; font-size:0.82rem; color:var(--slate-500);">
+        * 5-Year Domestic Statutory column includes initial formation fee, mandatory initial reports (e.g., CA $20, WA $10, NY $50 Certificate of Publication), recurring annual/biennial SOS reports across years 2–5, and mandatory minimum annual LLC taxes (e.g., CA $800/yr, DE $400/yr, NY $25/yr). Excludes optional expedited fees, NY/AZ county newspaper ad fees, and commercial registered agent fees.
+      </p>
+    </div>
+  </section>
+
+  <!-- Primary-Source Highlights -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill pill-warn" style="margin-bottom:0.5rem;">2026 Statutory Update</span>
+          <h3 style="margin:0 0 0.4rem; color:var(--navy); font-size:1.05rem;">Delaware LLC Tax Is Now $400/yr</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--slate-700);">
+            Many outdated blogs still cite $300. Verified directly on <code>corp.delaware.gov</code>, Delaware LLCs now owe a flat <strong>$400/year</strong> tax due June 1.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-green" style="margin-bottom:0.5rem;">2026 Statutory Update</span>
+          <h3 style="margin:0 0 0.4rem; color:var(--navy); font-size:1.05rem;">Texas No-Tax-Due Threshold: $2.65M</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--slate-700);">
+            For 2026 reports, Texas LLCs at or below <strong>$2.65 million</strong> in annualized revenue owe $0 franchise tax (PIR due May 15 at $0 fee).
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-light" style="margin-bottom:0.5rem;">2025–2026 Rule Change</span>
+          <h3 style="margin:0 0 0.4rem; color:var(--navy); font-size:1.05rem;">Pennsylvania New $7 Annual Report</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--slate-700);">
+            Pennsylvania replaced its decennial report with a mandatory <strong>$7/year</strong> LLC Annual Report due Sept 30 (dissolution enforcement starts 2027).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Affiliate CTA Grid -->
+  <div class="container">
+    <AffiliateCtaGrid page="home" />
+  </div>
+
+  <script is:inline define:vars={{ states }}>
+    (function () {
+      const bySlug = Object.fromEntries(states.map((s) => [s.slug, s]));
+      const homeSel = document.getElementById('home-state');
+      const outSel = document.getElementById('out-state');
+      const raSel = document.getElementById('ra-rate');
+      const searchInput = document.getElementById('state-search');
+
+      function fmt(n) {
+        const hasCents = Math.abs(n - Math.round(n)) > 0.001;
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          minimumFractionDigits: hasCents ? 2 : 0,
+          maximumFractionDigits: hasCents ? 2 : 0
+        }).format(n);
+      }
+
+      function calcStatutory(s, mode, years) {
+        const filing = mode === 'foreign' ? s.foreignQualificationFee : s.domesticFormationFee;
+        let repCount = 0;
+        if (s.reportFrequency === 'annual') repCount = Math.max(0, years - 1);
+        else if (s.reportFrequency === 'biennial') repCount = Math.floor(years / 2);
+        const repTotal = repCount * s.reportFee;
+        const taxTotal = years * s.annualFranchiseOrMinTax;
+        return {
+          year1: filing + s.initialReportFee + s.annualFranchiseOrMinTax,
+          total: filing + s.initialReportFee + repTotal + taxTotal
+        };
+      }
+
+      function updateComparator() {
+        const home = bySlug[homeSel.value];
+        const out = bySlug[outSel.value];
+        const ra = Number(raSel.value || 0);
+        const years = 5;
+
+        const homeDom = calcStatutory(home, 'domestic', years);
+        const ra1 = ra * years;
+        const optATotal = homeDom.total + ra1;
+
+        document.getElementById('opt-a-label').textContent = 'Option A: Domestic LLC in ' + home.name;
+        document.getElementById('opt-a-total').textContent = fmt(optATotal);
+        document.getElementById('opt-a-breakdown').textContent =
+          'Year 1 statutory: ' + fmt(homeDom.year1) + ' · 5-yr statutory: ' + fmt(homeDom.total) + ' · 5-yr RA (1 state): ' + fmt(ra1);
+
+        const verdictEl = document.getElementById('tco-verdict');
+        if (home.slug === out.slug) {
+          document.getElementById('opt-b-label').textContent = 'Option B: Same State Selected (' + out.name + ')';
+          document.getElementById('opt-b-total').textContent = fmt(optATotal);
+          document.getElementById('opt-b-breakdown').textContent = 'No foreign qualification required when forming and operating in ' + home.name + '.';
+          verdictEl.className = 'callout-good';
+          verdictEl.innerHTML = '<strong>No Foreign Qualification Required:</strong> Because you operate directly in ' + home.name + ', forming a domestic ' + home.name + ' LLC avoids dual-state filings.';
+          return;
+        }
+
+        const outDom = calcStatutory(out, 'domestic', years);
+        const homeFor = calcStatutory(home, 'foreign', years);
+        const ra2 = ra * years * 2;
+        const optBTotal = outDom.total + homeFor.total + ra2;
+        const delta = optBTotal - optATotal;
+
+        document.getElementById('opt-b-label').textContent = 'Option B: ' + out.name + ' LLC + Foreign Qual in ' + home.name;
+        document.getElementById('opt-b-total').textContent = fmt(optBTotal);
+        document.getElementById('opt-b-breakdown').textContent =
+          out.code + ' 5-yr statutory: ' + fmt(outDom.total) + ' + ' + home.code + ' Foreign 5-yr: ' + fmt(homeFor.total) + ' + 2-state RA: ' + fmt(ra2);
+
+        verdictEl.className = 'callout-warn';
+        verdictEl.innerHTML =
+          '<strong>Foreign Qualification Trap Cost:</strong> Forming in ' + out.name + ' while operating in ' + home.name +
+          ' costs <strong class="tabular">' + fmt(delta) + ' more</strong> over 5 years in statutory SOS fees and dual registered agent renewals.';
+      }
+
+      homeSel.addEventListener('change', updateComparator);
+      outSel.addEventListener('change', updateComparator);
+      raSel.addEventListener('change', updateComparator);
+      updateComparator();
+
+      if (searchInput) {
+        const rows = Array.from(document.querySelectorAll('#state-table tbody tr'));
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          rows.forEach((r) => {
+            const hay = r.getAttribute('data-search') || '';
+            r.style.display = !q || hay.includes(q) ? '' : 'none';
+          });
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

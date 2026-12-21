@@ -1,0 +1,71 @@
+---
+import { loadAffiliates, formatUsd } from '../lib/data';
+import { buildOutboundUrl } from '../lib/affiliate';
+
+interface Props {
+  page: string;
+  stateSlug?: string;
+  stateName?: string;
+  vendorIds?: string[];
+}
+
+const { page, stateSlug, stateName, vendorIds = ['northwest', 'tailor-brands', 'firstbase'] } = Astro.props;
+const affiliates = loadAffiliates();
+const selected = vendorIds
+  .map((id) => affiliates.vendors.find((v) => v.id === id))
+  .filter((v): v is NonNullable<typeof v> => Boolean(v));
+---
+<section class="section-tight" aria-label="Formation and Registered Agent Providers">
+  <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+    <div>
+      <h2 style="margin:0; color:var(--navy); font-size:1.3rem;">
+        {stateName ? `Compare ${stateName} LLC Formation & Registered Agent Providers` : 'Compare Top LLC Formation & Registered Agent Providers'}
+      </h2>
+      <p style="margin:0.25rem 0 0; color:var(--slate-600); font-size:0.9rem;">
+        Verified 2026 service fees &amp; renewal rates (excluding statutory state fees). <a href="/disclosure/" style="color:var(--slate-600);">Affiliate disclosure</a>.
+      </p>
+    </div>
+    <a href="/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/" style="font-size:0.88rem; font-weight:600; color:var(--emerald-dark);">Full 5-vendor matrix &rarr;</a>
+  </div>
+
+  <div class="grid-3">
+    {selected.map((vendor) => {
+      const link = buildOutboundUrl(vendor, { page, placement: 'cta_card', state: stateSlug }, affiliates.subIdParam);
+      return (
+        <article class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.9rem;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+              <strong style="color:var(--navy); font-size:1.05rem;">{vendor.name}</strong>
+              {vendor.privacyByDefault && <span class="pill pill-green">Privacy by Default</span>}
+              {!vendor.privacyByDefault && vendor.firstYearRaIncluded && <span class="pill pill-light">1st Yr RA Free</span>}
+            </div>
+            <div style="font-size:0.86rem; color:var(--slate-600); margin-bottom:0.65rem;">
+              <strong>Best for:</strong> {vendor.bestFor}
+            </div>
+            <div class="tabular" style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:7px; padding:0.6rem 0.7rem; margin-bottom:0.65rem; font-size:0.84rem;">
+              <div>
+                <div style="color:var(--slate-500); font-size:0.74rem;">Formation Fee</div>
+                <strong>{formatUsd(vendor.formationFee)} + state</strong>
+              </div>
+              <div>
+                <div style="color:var(--slate-500); font-size:0.74rem;">RA Renewal</div>
+                <strong>{formatUsd(vendor.raRenewalAnnual)}/yr</strong>
+              </div>
+            </div>
+            <p style="margin:0; font-size:0.87rem; color:var(--slate-700);">{vendor.highlight}</p>
+          </div>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer nofollow sponsored"
+            data-subid={link.subId}
+            data-vendor={vendor.id}
+            class={vendor.id === 'northwest' ? 'btn btn-primary' : 'btn btn-navy'}
+          >
+            {vendor.ctaLabel} &rarr;
+          </a>
+        </article>
+      );
+    })}
+  </div>
+</section>

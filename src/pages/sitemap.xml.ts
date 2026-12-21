@@ -1,0 +1,29 @@
+import type { APIRoute } from 'astro';
+import { loadAllStates } from '../lib/data';
+
+export const GET: APIRoute = () => {
+  const baseUrl = 'https://entityfeeindex.com';
+  const states = loadAllStates();
+  const lastmod = '2026-12-20';
+
+  const urls = [
+    '/',
+    ...states.map((s) => `/${s.slug}-llc-cost-calculator/`),
+    '/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/',
+    '/about/',
+    '/disclosure/',
+    '/privacy/',
+    '/terms/'
+  ];
+
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls.map((u) => `  <url><loc>${baseUrl}${u}</loc><lastmod>${lastmod}</lastmod></url>`),
+    '</urlset>'
+  ].join('\n') + '\n';
+
+  return new Response(xml, {
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' }
+  });
+};

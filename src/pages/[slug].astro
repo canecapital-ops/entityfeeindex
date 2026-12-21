@@ -1,0 +1,338 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
+import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
+import type { StateRecord } from '../lib/data';
+
+export function getStaticPaths() {
+  const states = loadAllStates();
+  return states.map((state) => ({
+    params: { slug: `${state.slug}-llc-cost-calculator` },
+    props: { state, allStates: states }
+  }));
+}
+
+interface Props {
+  state: StateRecord;
+  allStates: StateRecord[];
+}
+
+const { state, allStates } = Astro.props;
+const dom5 = calculateStatutoryCost(state, { mode: 'domestic', years: 5 });
+const for5 = calculateStatutoryCost(state, { mode: 'foreign', years: 5 });
+const canonicalPath = `/${state.slug}-llc-cost-calculator/`;
+const canonicalUrl = `https://entityfeeindex.com${canonicalPath}`;
+
+const otherStates = allStates.filter((s) => s.slug !== state.slug).slice(0, 6);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `${state.name} LLC & Foreign Qualification Cost Calculator (2026)`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    url: canonicalUrl,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://entityfeeindex.com/' },
+      { '@type': 'ListItem', position: 2, name: `${state.name} LLC Cost Calculator`, item: canonicalUrl }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: state.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  }
+];
+---
+<BaseLayout
+  title={`${state.name} LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees`}
+  description={`Calculate exact 2026 ${state.name} LLC domestic formation (${formatUsd(state.domesticFormationFee)}), foreign qualification (${formatUsd(state.foreignQualificationFee)}), annual report, and 5-year statutory costs.`}
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">EntityFeeIndex</a> &rsaquo; <span>{state.name} ({state.code}) LLC Cost Calculator</span>
+      </nav>
+      <div class="badge-row">
+        <span class="pill pill-verified">Verified {state.lastVerifiedDate}</span>
+        <span class="pill pill-neutral">{state.region}</span>
+        <span class="pill pill-neutral">Official {state.code} SOS Schedule</span>
+      </div>
+      <h1>{state.name} LLC, Foreign Qualification &amp; Annual Compliance Cost Calculator</h1>
+      <p class="lead">
+        Exact 2026 statutory {state.name} filing fees: <strong>{formatUsd(state.domesticFormationFee)}</strong> domestic LLC formation, <strong>{formatUsd(state.foreignQualificationFee)}</strong> foreign qualification, and <strong>{formatUsd(dom5.statutoryTotal)}</strong> 5-year domestic statutory total.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Calculator -->
+  <section class="section">
+    <div class="container">
+      <div class="card-elevated">
+        <h2 style="margin:0 0 1rem; color:var(--navy); font-size:1.35rem;">Interactive {state.name} LLC Cost Calculator (1–5 Years)</h2>
+
+        <div class="grid-3" style="margin-bottom:1.25rem;">
+          <div class="control-group">
+            <label>Filing Type</label>
+            <div class="segmented" role="group" aria-label="Filing Type">
+              <button type="button" id="btn-domestic" class="active">Domestic LLC ({formatUsd(state.domesticFormationFee)})</button>
+              <button type="button" id="btn-foreign">Foreign Qual ({formatUsd(state.foreignQualificationFee)})</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="horizon-select">Projection Horizon</label>
+            <select id="horizon-select">
+              <option value="1">1 Year (Startup Year)</option>
+              <option value="2">2 Years</option>
+              <option value="3">3 Years</option>
+              <option value="4">4 Years</option>
+              <option value="5" selected>5 Years (Standard TCO)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="ra-select">Registered Agent Option</label>
+            <select id="ra-select">
+              <option value="0|0" selected>Self-Served / Statutory Only ($0/yr)</option>
+              <option value="125|1">Northwest Registered Agent ($125/yr; 1st yr free w/ formation)</option>
+              <option value="149|1">Bizee Registered Agent ($149/yr; 1st yr free w/ formation)</option>
+              <option value="199|0">Tailor Brands / ZenBusiness RA ($199/yr)</option>
+              <option value="299|0">Firstbase Registered Agent ($299/yr)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:1.25rem;">
+          <div class="kpi-box">
+            <div class="kpi-label">Year 1 Statutory</div>
+            <div class="kpi-value tabular" id="out-y1">{formatUsd(dom5.statutoryYear1)}</div>
+            <div class="kpi-sub">Filing + initial fees/tax</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="lbl-stat-n">5-Year Statutory</div>
+            <div class="kpi-value tabular" id="out-stat-n">{formatUsd(dom5.statutoryTotal)}</div>
+            <div class="kpi-sub">Paid directly to {state.code}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="lbl-ra-n">5-Year Reg. Agent</div>
+            <div class="kpi-value tabular" id="out-ra-n">$0</div>
+            <div class="kpi-sub">Optional commercial RA</div>
+          </div>
+          <div class="kpi-box" style="border-left:4px solid var(--emerald); background:var(--emerald-soft);">
+            <div class="kpi-label" id="lbl-grand-n">5-Year Total Cost</div>
+            <div class="kpi-value tabular" id="out-grand-n">{formatUsd(dom5.statutoryTotal)}</div>
+            <div class="kpi-sub">Statutory + RA combined</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cost Component</th>
+                <th>Statutory Rule ({state.code})</th>
+                <th class="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong id="row-filing-label">Domestic Articles / Certificate Filing</strong></td>
+                <td id="row-filing-note">{state.domesticNotes}</td>
+                <td class="num" id="row-filing-val">{formatUsd(dom5.filingFee)}</td>
+              </tr>
+              {state.initialReportFee > 0 && (
+                <tr>
+                  <td><strong>Initial Mandatory Filing / Publication Fee</strong></td>
+                  <td>{state.slug === 'new-york' ? 'Certificate of Publication DOS fee (excludes county newspaper ad fees)' : 'Mandatory initial statement / report fee'}</td>
+                  <td class="num" id="row-init-val">{formatUsd(state.initialReportFee)}</td>
+                </tr>
+              )}
+              <tr>
+                <td><strong>Recurring SOS Reports (<span id="row-rep-count">{dom5.recurringReportsCount}</span> filings)</strong></td>
+                <td>{state.reportFrequency === 'none' ? 'No annual or biennial SOS report required' : `${formatUsd(state.reportFee)} per ${state.reportFrequency === 'biennial' ? '2-year cycle' : 'year'} (Years 2–N)`}</td>
+                <td class="num" id="row-rep-val">{formatUsd(dom5.recurringReportsTotal)}</td>
+              </tr>
+              <tr>
+                <td><strong>Minimum Annual Franchise / Entity Tax</strong></td>
+                <td>{state.annualFranchiseOrMinTax > 0 ? `${formatUsd(state.annualFranchiseOrMinTax)}/year statutory minimum` : 'No flat minimum LLC franchise tax'}</td>
+                <td class="num" id="row-tax-val">{formatUsd(dom5.franchiseTaxTotal)}</td>
+              </tr>
+              <tr>
+                <td><strong>Commercial Registered Agent Service</strong></td>
+                <td id="row-ra-note">Self-served ($0)</td>
+                <td class="num" id="row-ra-val">$0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statutory Details & Compliance Calendar -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 0.75rem; color:var(--navy); font-size:1.2rem;">{state.name} Filing Deadlines, Penalties &amp; Franchise Tax</h2>
+          <ul style="margin:0; padding-left:1.15rem; color:var(--slate-700); display:flex; flex-direction:column; gap:0.55rem; font-size:0.93rem;">
+            <li><strong>Report Schedule:</strong> {state.reportDueSchedule}</li>
+            <li><strong>Late Penalty:</strong> {state.latePenalty}</li>
+            <li><strong>Franchise / Minimum Tax:</strong> {state.franchiseTaxNotes}</li>
+            <li><strong>Processing &amp; Portal:</strong> {state.processingNotes}</li>
+            <li><strong>Publication Rule:</strong> {state.publicationNotes}</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 0.75rem; color:var(--navy); font-size:1.2rem;">Domestic vs. Foreign Qualification in {state.name}</h2>
+          <p style="margin:0 0 0.7rem; font-size:0.93rem; color:var(--slate-700);">
+            <strong>Domestic 5-Year Statutory Cost:</strong> <span class="tabular">{formatUsd(dom5.statutoryTotal)}</span><br />
+            <strong>Foreign Qualification 5-Year Statutory Cost:</strong> <span class="tabular">{formatUsd(for5.statutoryTotal)}</span>
+          </p>
+          <p style="margin:0 0 0.85rem; font-size:0.92rem; color:var(--slate-700);">
+            {state.foreignNotes}
+          </p>
+          <div class="callout-warn" style="font-size:0.88rem;">
+            <strong>Primary-Source Citations (Verified {state.lastVerifiedDate}):</strong>
+            <ul style="margin:0.4rem 0 0; padding-left:1.1rem;">
+              {state.sources.map((src) => (
+                <li><a href={src.url} target="_blank" rel="noopener noreferrer" style="color:var(--navy);">{src.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Affiliate CTAs -->
+  <div class="container">
+    <AffiliateCtaGrid page="state_calculator" stateSlug={state.slug} stateName={state.name} />
+  </div>
+
+  <!-- FAQ Section -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="card">
+        <h2 style="margin:0 0 0.5rem; color:var(--navy); font-size:1.3rem;">{state.name} LLC Fee &amp; Compliance FAQs</h2>
+        {state.faqs.map((faq) => (
+          <div class="faq-item">
+            <h3>{faq.q}</h3>
+            <p>{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-links to other states -->
+  <section class="section-tight">
+    <div class="container">
+      <h2 style="margin:0 0 0.8rem; color:var(--navy); font-size:1.15rem;">Compare Other State LLC Fee Calculators</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+        {otherStates.map((s) => (
+          <a href={`/${s.slug}-llc-cost-calculator/`} class="btn btn-outline" style="font-size:0.85rem; padding:0.45rem 0.75rem;">
+            {s.name} ({formatUsd(s.domesticFormationFee)})
+          </a>
+        ))}
+        <a href="/#state-directory" class="btn btn-navy" style="font-size:0.85rem; padding:0.45rem 0.75rem;">
+          All 15 States &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ state }}>
+    (function () {
+      let mode = 'domestic';
+      const btnDom = document.getElementById('btn-domestic');
+      const btnFor = document.getElementById('btn-foreign');
+      const horizonSel = document.getElementById('horizon-select');
+      const raSel = document.getElementById('ra-select');
+
+      function fmt(n) {
+        const hasCents = Math.abs(n - Math.round(n)) > 0.001;
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          minimumFractionDigits: hasCents ? 2 : 0,
+          maximumFractionDigits: hasCents ? 2 : 0
+        }).format(n);
+      }
+
+      function render() {
+        const years = Number(horizonSel.value || 5);
+        const [raAnnualStr, firstFreeStr] = (raSel.value || '0|0').split('|');
+        const raAnnual = Number(raAnnualStr);
+        const firstFree = firstFreeStr === '1' && mode === 'domestic';
+
+        const filing = mode === 'foreign' ? state.foreignQualificationFee : state.domesticFormationFee;
+        let repCount = 0;
+        if (state.reportFrequency === 'annual') repCount = Math.max(0, years - 1);
+        else if (state.reportFrequency === 'biennial') repCount = Math.floor(years / 2);
+
+        const repTotal = repCount * state.reportFee;
+        const taxTotal = years * state.annualFranchiseOrMinTax;
+        const statY1 = filing + state.initialReportFee + state.annualFranchiseOrMinTax;
+        const statTotal = filing + state.initialReportFee + repTotal + taxTotal;
+        const raYears = firstFree ? Math.max(0, years - 1) : years;
+        const raTotal = raAnnual * raYears;
+        const grand = statTotal + raTotal;
+
+        const yrLabel = years === 1 ? '1-Year' : years + '-Year';
+        document.getElementById('lbl-stat-n').textContent = yrLabel + ' Statutory';
+        document.getElementById('lbl-ra-n').textContent = yrLabel + ' Reg. Agent';
+        document.getElementById('lbl-grand-n').textContent = yrLabel + ' Total Cost';
+
+        document.getElementById('out-y1').textContent = fmt(statY1);
+        document.getElementById('out-stat-n').textContent = fmt(statTotal);
+        document.getElementById('out-ra-n').textContent = fmt(raTotal);
+        document.getElementById('out-grand-n').textContent = fmt(grand);
+
+        document.getElementById('row-filing-label').textContent =
+          mode === 'foreign' ? 'Foreign LLC Qualification Fee' : 'Domestic Articles / Certificate Filing';
+        document.getElementById('row-filing-note').textContent =
+          mode === 'foreign' ? state.foreignNotes : state.domesticNotes;
+        document.getElementById('row-filing-val').textContent = fmt(filing);
+        document.getElementById('row-rep-count').textContent = String(repCount);
+        document.getElementById('row-rep-val').textContent = fmt(repTotal);
+        document.getElementById('row-tax-val').textContent = fmt(taxTotal);
+        document.getElementById('row-ra-val').textContent = fmt(raTotal);
+        document.getElementById('row-ra-note').textContent =
+          raAnnual === 0
+            ? 'Self-served ($0)'
+            : fmt(raAnnual) + '/yr × ' + raYears + ' billed year(s)' + (firstFree ? ' (Year 1 included with formation)' : '');
+      }
+
+      btnDom.addEventListener('click', () => {
+        mode = 'domestic';
+        btnDom.classList.add('active');
+        btnFor.classList.remove('active');
+        render();
+      });
+      btnFor.addEventListener('click', () => {
+        mode = 'foreign';
+        btnFor.classList.add('active');
+        btnDom.classList.remove('active');
+        render();
+      });
+      horizonSel.addEventListener('change', render);
+      raSel.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</BaseLayout>

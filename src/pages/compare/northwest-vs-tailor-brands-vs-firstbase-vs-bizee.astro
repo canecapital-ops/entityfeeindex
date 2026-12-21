@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadAffiliates, formatUsd } from '../../lib/data';
+import { buildOutboundUrl } from '../../lib/affiliate';
+
+const affiliates = loadAffiliates();
+const vendors = affiliates.vendors;
+
+function fiveYearServiceCost(v: (typeof vendors)[number]) {
+  const raYears = v.firstYearRaIncluded ? 4 : 5;
+  return v.formationFee + v.raRenewalAnnual * raYears;
+}
+
+const faqs = [
+  {
+    q: 'Which LLC formation service has the lowest 5-year total cost when you include a Registered Agent?',
+    a: 'Northwest Registered Agent ($39 formation + 1st year RA included + 4 renewal years at $125/yr = $539 over 5 years) is the lowest-cost 5-year option among major providers, followed by Bizee ($0 formation + 1st year RA included + 4 renewal years at $149/yr = $596 over 5 years). Providers advertising $0 formation with $199/yr RA from Year 1 cost $995 over 5 years.'
+  },
+  {
+    q: 'Does a $0 LLC formation package actually cost $0?',
+    a: 'No. You always pay mandatory Secretary of State filing fees (ranging from $50 in Colorado/Arizona to $425 in Nevada), and $0 base packages monetize through Registered Agent renewals ($149–$199/yr), EIN filing add-ons ($70–$99), Operating Agreements, and expedited processing.'
+  },
+  {
+    q: 'Why does Northwest Registered Agent highlight Privacy by Default?',
+    a: 'Unlike many competitors that list your home address on public Secretary of State formation filings unless you pay extra, Northwest Registered Agent uses its local office address on public filings wherever state law permits, reducing junk mail and public personal-address exposure.'
+  }
+];
+
+const canonicalPath = '/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/';
+const canonicalUrl = 'https://entityfeeindex.com' + canonicalPath;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://entityfeeindex.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Vendor Comparison Matrix', item: canonicalUrl }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  }
+];
+---
+<BaseLayout
+  title="Northwest vs. Tailor Brands vs. Firstbase vs. Bizee (2026 LLC & RA Cost Matrix)"
+  description="Verified 2026 comparison of Northwest Registered Agent, Tailor Brands, Firstbase, Bizee, and ZenBusiness: formation fees, Year 1 vs. renewal registered agent costs, 5-year service TCO, and privacy."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">EntityFeeIndex</a> &rsaquo; <span>Vendor Comparison Matrix</span>
+      </nav>
+      <div class="badge-row">
+        <span class="pill pill-verified">Pricing Verified: {affiliates.lastVerifiedDate}</span>
+        <span class="pill pill-neutral">5-Year Renewal TCO Audit</span>
+      </div>
+      <h1>Northwest vs. Tailor Brands vs. Firstbase vs. Bizee (2026 Matrix)</h1>
+      <p class="lead">
+        Most LLC comparison sites only show Day-1 promotional formation fees. Below is the verified 2026 side-by-side audit of Year-1 vs. Year-2–5 Registered Agent renewal costs, privacy defaults, and multi-state pricing (plus ZenBusiness as a benchmark).
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="table-wrap" style="margin-bottom:1.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Base Formation Fee</th>
+              <th>1st-Yr RA Included?</th>
+              <th class="num">RA Renewal / Yr</th>
+              <th class="num">5-Yr Service TCO*</th>
+              <th>Privacy by Default</th>
+              <th>Best For</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {vendors.map((v) => {
+              const link = buildOutboundUrl(v, { page: 'compare_matrix', placement: 'matrix_row' }, affiliates.subIdParam);
+              return (
+                <tr>
+                  <td><strong>{v.name}</strong></td>
+                  <td>{v.formationLabel}</td>
+                  <td>{v.firstYearRaIncluded ? <span class="pill pill-green">Yes (Free Yr 1)</span> : <span class="pill pill-light">No (Add-on)</span>}</td>
+                  <td class="num">{formatUsd(v.raRenewalAnnual)}/yr</td>
+                  <td class="num" style="font-weight:800; color:var(--navy);">{formatUsd(fiveYearServiceCost(v))}</td>
+                  <td>{v.privacyByDefault ? 'Yes' : 'Optional / Paid'}</td>
+                  <td style="font-size:0.86rem; color:var(--slate-700); max-width:240px;">{v.bestFor}</td>
+                  <td>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow sponsored"
+                      data-subid={link.subId}
+                      data-vendor={v.id}
+                      class={v.id === 'northwest' ? 'btn btn-primary' : 'btn btn-outline'}
+                      style="padding:0.42rem 0.72rem; font-size:0.8rem; white-space:nowrap;"
+                    >
+                      Visit &rarr;
+                    </a>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.83rem; color:var(--slate-600); margin-top:-0.75rem; margin-bottom:1.75rem;">
+        * 5-Year Service TCO = Base formation service fee + Registered Agent renewal fees across 5 years (4 billed renewal years if Year 1 RA is included; 5 billed years if RA is a separate Year-1 add-on). Statutory Secretary of State fees are identical regardless of provider and are excluded from this column.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin:0 0 0.65rem; color:var(--navy); font-size:1.2rem;">Key Conversion &amp; Renewal Takeaways</h2>
+          <ul style="margin:0; padding-left:1.15rem; color:var(--slate-700); display:flex; flex-direction:column; gap:0.55rem; font-size:0.93rem;">
+            <li><strong>Lowest 5-Year TCO (Privacy + RA):</strong> <strong>Northwest Registered Agent</strong> costs <strong>$539</strong> over 5 years ($39 formation + 1st year RA free + 4 renewals at $125/yr) and drops to <strong>$100/yr per state</strong> for 5+ states.</li>
+            <li><strong>Lowest Day-1 Cash Outlay with Yr-1 RA:</strong> <strong>Bizee</strong> charges $0 + state fees with Year-1 RA included, then renews at $149/yr ($596 over 5 years).</li>
+            <li><strong>$0 Formation + Branding Ecosystem:</strong> <strong>Tailor Brands</strong> starts at $0 + state fees (14-business-day turnaround), with RA priced at $199/yr and EIN filing at $99 on Basic.</li>
+            <li><strong>International / Non-US Founders (DE &amp; WY):</strong> <strong>Firstbase</strong> focuses specifically on Delaware and Wyoming startups ($399 Start one-time / $99 promo + state fee; $299/yr RA) with expedited EIN and US banking partner onboarding.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 0.65rem; color:var(--navy); font-size:1.2rem;">Multi-State Foreign Qualification Cost Rule</h2>
+          <p style="margin:0 0 0.75rem; font-size:0.93rem; color:var(--slate-700);">
+            Every state where you hold a domestic entity or foreign qualification requires a physical Registered Agent address in that state. On a 5-state footprint over 5 years:
+          </p>
+          <ul style="margin:0; padding-left:1.15rem; color:var(--slate-700); display:flex; flex-direction:column; gap:0.45rem; font-size:0.92rem;">
+            <li><strong>Northwest (5+ state tier @ $100/yr):</strong> <span class="tabular">$2,500</span> over 5 years</li>
+            <li><strong>Bizee ($149/yr):</strong> <span class="tabular">$3,725</span> over 5 years</li>
+            <li><strong>Tailor Brands / ZenBusiness ($199/yr):</strong> <span class="tabular">$4,975</span> over 5 years</li>
+            <li><strong>Firstbase ($299/yr):</strong> <span class="tabular">$7,475</span> over 5 years</li>
+          </ul>
+          <div style="margin-top:1rem;">
+            <a href="/#tco-comparator" class="btn btn-navy">Open 5-Year State TCO Calculator &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <h2 style="margin:0 0 0.5rem; color:var(--navy); font-size:1.25rem;">Provider Comparison FAQs</h2>
+        {faqs.map((faq) => (
+          <div class="faq-item">
+            <h3>{faq.q}</h3>
+            <p>{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
