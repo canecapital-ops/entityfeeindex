@@ -5,6 +5,8 @@ import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
 import type { StateRecord } from '../lib/data';
 import NextSteps from '../components/NextSteps.astro';
 import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
+import DbiOfferCard from '../components/DbiOfferCard.astro';
+import Form5472OfferCard from '../components/Form5472OfferCard.astro';
 
 export function getStaticPaths() {
   const states = loadAllStates();
@@ -277,6 +279,14 @@ const jsonLd = [
   <!-- Affiliate CTAs -->
   <div class="container">
     <AffiliateCtaGrid page="state_calculator" stateSlug={state.slug} stateName={state.name} />
+  </div>
+
+  <!-- Partner offers: Delaware Business Incorporators (all states) + 5472Direct (Delaware & Wyoming) -->
+  <div class="container">
+    <DbiOfferCard placement={"state_" + state.slug} stateSlug={state.slug} stateName={state.name} />
+    {(state.slug === 'delaware' || state.slug === 'wyoming') && (
+      <Form5472OfferCard placement={"state_" + state.slug} stateSlug={state.slug} />
+    )}
   </div>
 
   <!-- FAQ Section -->

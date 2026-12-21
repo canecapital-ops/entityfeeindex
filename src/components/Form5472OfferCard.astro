@@ -1,0 +1,59 @@
+---
+// 5472Direct partner callout card for foreign-owned single-member US LLCs that must file
+// IRS Form 5472 with a pro forma Form 1120. CTA links carry data-affiliate="5472direct" so the
+// UET listener in BaseLayout records "form5472_affiliate_click".
+import { FORM5472_AFFILIATE_URL, isForm5472Live } from "../config/affiliates";
+
+export interface Props {
+  placement?: string;
+  stateSlug?: string;
+}
+const { placement = "form5472-offer", stateSlug } = Astro.props;
+const live = isForm5472Live();
+const href = FORM5472_AFFILIATE_URL.trim();
+const hid = "f5472-h-" + placement.replace(/[^a-z0-9-]/gi, "");
+const where = stateSlug === "delaware" ? "Delaware" : stateSlug === "wyoming" ? "Wyoming" : "U.S.";
+---
+{live && (
+  <section class="section-tight f5472-offer-section" aria-labelledby={hid} data-partner-card="5472direct">
+    <div class="f5472-offer">
+      <div class="f5472-offer-copy">
+        <div class="f5472-offer-kicker">Foreign-Owned LLC &middot; IRS Form 5472</div>
+        <h2 id={hid} class="f5472-offer-title">Own a single-member {where} LLC from outside the U.S.?</h2>
+        <p class="f5472-offer-text">
+          Foreign owners of a single-member U.S. LLC generally must file IRS Form 5472 with a pro forma Form 1120 each year,
+          even with no revenue. 5472Direct prepares, reviews and signs Form 5472 and the pro forma 1120 from your answers and
+          faxes them to the IRS. Confirm current pricing and eligibility on their site. Not tax advice.
+        </p>
+      </div>
+      <div class="f5472-offer-action">
+        <a
+          class="btn f5472-affiliate-cta"
+          href={href}
+          target="_blank"
+          rel="sponsored noopener"
+          data-affiliate="5472direct"
+          data-cta-slot={placement}
+        >
+          Check 5472Direct eligibility &rarr;
+        </a>
+        <div class="f5472-offer-foot">
+          Affiliate link: Cane Capital LLC may earn a commission if you buy through this link, at no extra cost to you. <a href="/disclosure/">Affiliate disclosure</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+.f5472-offer-section{padding-top:8px;padding-bottom:8px}
+.f5472-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:22px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,#0b1220 0%,#16233a 100%);border:1px solid rgba(255,255,255,.08);border-left:5px solid var(--p-accent-bright,#34d399);box-shadow:var(--p-shadow-lg,0 2px 4px rgba(11,18,32,.06))}
+.f5472-offer-kicker{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p-accent-bright,#34d399)}
+.f5472-offer-title{margin:8px 0 8px;font-family:var(--p-display);font-size:clamp(1.1rem,2.1vw,1.4rem);font-weight:800;letter-spacing:-.015em;color:#fff;line-height:1.25}
+.f5472-offer-text{margin:0;font-size:.92rem;line-height:1.55;color:#cbd5e1}
+.f5472-offer-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.f5472-affiliate-cta{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:12px 18px;border-radius:10px;background:var(--p-accent-bright,#34d399);color:#06281c!important;font-weight:800;text-decoration:none!important;transition:filter .15s ease,transform .15s ease}
+.f5472-affiliate-cta:hover,.f5472-affiliate-cta:focus-visible{filter:brightness(1.07);transform:translateY(-1px)}
+.f5472-offer-foot{font-size:.76rem;line-height:1.45;color:#94a3b8}
+.f5472-offer-foot a{color:#e2e8f0;text-decoration:underline}
+@media (max-width:760px){.f5472-offer{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>

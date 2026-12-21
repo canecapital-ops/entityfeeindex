@@ -22,3 +22,34 @@ export function isDoolaLive(): boolean {
     return false;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Live bridge partners (approved for Cane Capital LLC, Dec 21, 2026).
+// Cards: src/components/DbiOfferCard.astro and src/components/Form5472OfferCard.astro.
+// Clicks fire Microsoft UET custom events via the listener in src/layouts/BaseLayout.astro:
+//   a[data-affiliate="dbi"]        -> "dbi_affiliate_click"
+//   a[data-affiliate="5472direct"] -> "form5472_affiliate_click"
+// Never publish commission rates on the site.
+// ---------------------------------------------------------------------------
+
+/** Delaware Business Incorporators: Delaware & all-50-state company formation + registered agent. */
+export const DBI_AFFILIATE_URL = "https://www.delawarebusinessincorporators.com/?rfsn=9467102.813df2";
+
+/** 5472Direct: IRS Form 5472 + pro forma 1120 filing for foreign-owned single-member US LLCs. */
+export const FORM5472_AFFILIATE_URL = "https://www.5472direct.com/?via=canecapital";
+
+function isHttps(u: string): boolean {
+  try {
+    return new URL(u.trim()).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+export function isDbiLive(): boolean {
+  return DBI_AFFILIATE_URL.trim() !== "" && isHttps(DBI_AFFILIATE_URL);
+}
+
+export function isForm5472Live(): boolean {
+  return FORM5472_AFFILIATE_URL.trim() !== "" && isHttps(FORM5472_AFFILIATE_URL);
+}

@@ -4,6 +4,8 @@ import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
 import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
 import NextSteps from '../components/NextSteps.astro';
 import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
+import DbiOfferCard from '../components/DbiOfferCard.astro';
+import Form5472OfferCard from '../components/Form5472OfferCard.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
 
 const states = loadAllStates();
@@ -221,6 +223,12 @@ const jsonLd = [
   <!-- Affiliate CTA Grid -->
   <div class="container">
     <AffiliateCtaGrid page="home" />
+  </div>
+
+  <!-- Partner offers: Delaware Business Incorporators + 5472Direct -->
+  <div class="container">
+    <DbiOfferCard placement="home" />
+    <Form5472OfferCard placement="home" />
   </div>
 
   <script is:inline define:vars={{ states }}>

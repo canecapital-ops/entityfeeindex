@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
 import NextSteps from '../components/NextSteps.astro';
 import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
+import DbiOfferCard from '../components/DbiOfferCard.astro';
+import Form5472OfferCard from '../components/Form5472OfferCard.astro';
 import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
 
 const states = loadAllStates().sort((a, b) => a.name.localeCompare(b.name));
@@ -296,6 +298,12 @@ const clientStates = JSON.stringify(states.map((s) => ({
 
   <div class="container">
     <AffiliateCtaGrid page="foreign_llc_qualification" vendorIds={['northwest', 'tailor-brands', 'zenbusiness']} />
+  </div>
+
+  <!-- Partner offers: Delaware Business Incorporators + 5472Direct -->
+  <div class="container">
+    <DbiOfferCard placement="foreign_llc_qualification" />
+    <Form5472OfferCard placement="foreign_llc_qualification" />
   </div>
 
   <section class="section-tight">
