@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
 import NextSteps from '../components/NextSteps.astro';
+import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
 import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
 
 const states = loadAllStates().sort((a, b) => a.name.localeCompare(b.name));
@@ -406,5 +407,9 @@ const clientStates = JSON.stringify(states.map((s) => ({
     document.addEventListener('change', function(){ setTimeout(draw,0); });
   });
   </script>
+  <div class="container">
+    <DoolaOfferBanner placement="foreign_llc_qualification" />
+  </div>
+
   <NextSteps />
 </BaseLayout>

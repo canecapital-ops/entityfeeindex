@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
 import NextSteps from '../components/NextSteps.astro';
+import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
 import { loadAllStates, formatUsd } from '../lib/data';
 
 const states = loadAllStates().sort((a, b) => a.name.localeCompare(b.name));
@@ -316,5 +317,9 @@ const clientData = JSON.stringify({
       render();
     })();
   </script>
+  <div class="container">
+    <DoolaOfferBanner placement="llc_vs_s_corp" />
+  </div>
+
   <NextSteps />
 </BaseLayout>

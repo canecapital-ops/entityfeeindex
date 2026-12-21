@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
 import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
 import NextSteps from '../components/NextSteps.astro';
+import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
 
 const states = loadAllStates();
@@ -358,5 +359,9 @@ const jsonLd = [
     document.addEventListener('click', function(){ setTimeout(draw,0); });
   });
   </script>
+  <div class="container">
+    <DoolaOfferBanner placement="home" />
+  </div>
+
   <NextSteps />
 </BaseLayout>

@@ -1,0 +1,64 @@
+---
+// doola partner offer banner. Renders nothing unless DOOLA_AFFILIATE_URL in src/config/affiliates.ts is set.
+// CTA links carry data-affiliate="doola" + class "doola-affiliate-cta" so the UET listener in BaseLayout
+// records the custom event "doola_affiliate_click" (category "affiliate").
+import { DOOLA_AFFILIATE_URL, DOOLA_COUPON_CODE, isDoolaLive } from "../config/affiliates";
+
+export interface Props {
+  placement?: string;
+}
+const { placement: ctaSlot = "doola-offer" } = Astro.props;
+const live = isDoolaLive();
+const href = DOOLA_AFFILIATE_URL.trim();
+const hid = "doola-h-" + ctaSlot.replace(/[^a-z0-9-]/gi, "");
+---
+{live && (
+  <section class="section-tight doola-offer-section" aria-labelledby={hid}>
+    <div class="doola-offer">
+      <div class="doola-offer-copy">
+        <div class="doola-offer-kicker">Formation Partner &middot; Offer</div>
+        <h2 id={hid} class="doola-offer-title">Form your U.S. LLC or C Corp with doola</h2>
+        <p class="doola-offer-text">
+          Already compared statutory filing fees above? doola helps founders, including those outside the U.S., form a U.S. company.
+          Use our partner code at checkout. Prices and eligibility are set by doola; confirm current terms on doola&rsquo;s site.
+        </p>
+        {DOOLA_COUPON_CODE && (
+          <div class="doola-offer-code">
+            <span>Partner code</span>
+            <code>{DOOLA_COUPON_CODE}</code>
+          </div>
+        )}
+      </div>
+      <div class="doola-offer-action">
+        <a
+          class="btn btn-primary doola-affiliate-cta"
+          href={href}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          data-affiliate="doola"
+          data-partner="doola"
+          data-cta-slot={ctaSlot}
+        >
+          See doola formation options &rarr;
+        </a>
+        <div class="doola-offer-foot">
+          Affiliate link: Cane Capital LLC may earn a commission if you sign up with doola, at no extra cost to you. <a href="/disclosure/">Affiliate disclosure</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+.doola-offer-section{padding-top:8px;padding-bottom:8px}
+.doola-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:24px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,var(--p-accent-soft,#eef2ff) 0%,#fff 55%);border:1px solid color-mix(in srgb,var(--p-accent,#4f46e5) 30%,var(--p-line,#e3e8ef));border-left:5px solid var(--p-accent,#4f46e5);box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.doola-offer-kicker{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p-accent-ink,#4f46e5)}
+.doola-offer-title{margin:8px 0 8px;font-family:var(--p-display);font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;letter-spacing:-.015em;color:var(--p-ink,#0b1220);line-height:1.25}
+.doola-offer-text{margin:0;font-size:.93rem;line-height:1.55;color:var(--p-muted,#56657a)}
+.doola-offer-code{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:7px 12px;border-radius:10px;border:1px dashed var(--p-accent,#4f46e5);background:#fff}
+.doola-offer-code span{font-size:.78rem;font-weight:700;color:var(--p-muted,#56657a);text-transform:uppercase;letter-spacing:.05em}
+.doola-offer-code code{font-size:1rem;font-weight:800;letter-spacing:.06em;color:var(--p-ink,#0b1220)}
+.doola-offer-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.doola-offer-action .btn{width:100%}
+.doola-offer-foot{font-size:.76rem;line-height:1.45;color:var(--p-muted,#56657a)}
+@media (max-width:760px){.doola-offer{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>

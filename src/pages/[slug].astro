@@ -4,6 +4,7 @@ import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
 import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
 import type { StateRecord } from '../lib/data';
 import NextSteps from '../components/NextSteps.astro';
+import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
 
 export function getStaticPaths() {
   const states = loadAllStates();
@@ -389,5 +390,9 @@ const jsonLd = [
       render();
     })();
   </script>
+  <div class="container">
+    <DoolaOfferBanner placement="state_calculator" />
+  </div>
+
   <NextSteps />
 </BaseLayout>
