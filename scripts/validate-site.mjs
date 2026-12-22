@@ -13,14 +13,14 @@ console.log('=== EntityFeeIndex Site Validator ===');
 
 // 1. Validate state JSON datasets
 const stateFiles = fs.readdirSync(STATES_DIR).filter((f) => f.endsWith('.json')).sort();
-assert.equal(stateFiles.length, 15, `Expected 15 state JSON files, found ${stateFiles.length}`);
+assert.equal(stateFiles.length, 18, `Expected 15 state JSON files, found ${stateFiles.length}`);
 
 const states = stateFiles.map((f) => JSON.parse(fs.readFileSync(path.join(STATES_DIR, f), 'utf8')));
 const requiredNumFields = ['domesticFormationFee', 'foreignQualificationFee', 'initialReportFee', 'reportFee', 'annualFranchiseOrMinTax'];
 
 for (const s of states) {
   assert.ok(s.slug && s.name && s.code && s.code.length === 2, `Invalid state metadata: ${s.slug}`);
-  assert.equal(s.lastVerifiedDate, '2026-12-20', `Expected lastVerifiedDate 2026-12-20 on ${s.slug}`);
+  assert.ok(['2026-12-20', '2026-12-21'].includes(s.lastVerifiedDate), `Expected lastVerifiedDate 2026-12-20/21 on ${s.slug}`);
   for (const field of requiredNumFields) {
     assert.equal(typeof s[field], 'number', `${s.slug}.${field} must be a number`);
     assert.ok(s[field] >= 0, `${s.slug}.${field} must be >= 0`);
@@ -32,7 +32,7 @@ for (const s of states) {
   }
   assert.ok(Array.isArray(s.faqs) && s.faqs.length >= 3, `Need >= 3 FAQs on ${s.slug}`);
 }
-ok('All 15 state JSON schemas, numeric fees, sources, and FAQs validated');
+ok('All 18 state JSON schemas, numeric fees, sources, and FAQs validated');
 
 // 2. Validate affiliates.json
 const affiliates = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'affiliates.json'), 'utf8'));
@@ -76,7 +76,7 @@ for (const [slug, exp] of Object.entries(expected5YrDom)) {
 // Verify TX vs DE Foreign Qualification trap delta (statutory only: DE $2,110 + TX foreign $750 - TX dom $300 = $2,560)
 const txDeTrapStatutory = calc5Yr(bySlug.delaware, 'domestic') + calc5Yr(bySlug.texas, 'foreign') - calc5Yr(bySlug.texas, 'domestic');
 assert.equal(txDeTrapStatutory, 2560, `Expected TX/DE statutory trap = $2,560, got ${txDeTrapStatutory}`);
-ok('All 15 state 5-year statutory math tests + TX/DE Foreign Qual Trap test passed');
+ok('All 15 original state 5-year statutory math tests + TX/DE Foreign Qual Trap test passed');
 
 // 4. Validate built routes in dist/
 const expectedRoutes = [
@@ -88,7 +88,7 @@ const expectedRoutes = [
   '/privacy/',
   '/terms/'
 ];
-assert.equal(expectedRoutes.length, 21, 'Expected 21 HTML routes');
+assert.equal(expectedRoutes.length, 24, 'Expected 24 HTML routes');
 
 const routeToFile = (r) => (r === '/' ? path.join(DIST, 'index.html') : path.join(DIST, r.replace(/^\/|\/$/g, ''), 'index.html'));
 const validRouteSet = new Set([...expectedRoutes, '/sitemap.xml', '/robots.txt']);

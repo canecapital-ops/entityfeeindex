@@ -2,10 +2,10 @@
   "dataset": "EntityFeeIndex State LLC Fee Dataset",
   "publisher": "Cane Capital LLC",
   "site": "https://entityfeeindex.com/",
-  "description": "Statutory LLC formation, foreign qualification, periodic report and minimum franchise/entity tax fees for 15 US states, with computed first-year and 5-year domestic statutory cost, official source URLs and last-verified dates.",
-  "dateModified": "2026-12-20",
+  "description": "Statutory LLC formation, foreign qualification, periodic report and minimum franchise/entity tax fees for 18 US states, with computed first-year and 5-year domestic statutory cost, official source URLs and last-verified dates.",
+  "dateModified": "2026-12-21",
   "methodology": "Fees are statutory Secretary of State / revenue agency fees as recorded in the EntityFeeIndex calculator data files. statutoryYear1DomesticUsd = domestic formation fee + initial report fee + annual franchise/minimum tax. statutory5YearDomesticUsd adds periodic report fees over years 2-5 (annual or biennial per state) and franchise/minimum tax for 5 years, using the same formula as the site calculator. Registered agent service fees, expedite fees and card convenience fees are excluded. Where a franchise/minimum tax depends on revenue, the value reflects the rule described in franchiseTaxNotes in the JSON.",
-  "recordCount": 15,
+  "recordCount": 18,
   "license": "Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.",
   "records": [
     {
@@ -222,6 +222,41 @@
       "calculatorUrl": "https://entityfeeindex.com/illinois-llc-cost-calculator/"
     },
     {
+      "state": "Michigan",
+      "stateCode": "MI",
+      "region": "Midwest",
+      "domesticFormationFeeUsd": 50,
+      "foreignQualificationFeeUsd": 50,
+      "initialReportFeeUsd": 0,
+      "reportFrequency": "annual",
+      "periodicReportFeeUsd": 25,
+      "annualFranchiseOrMinTaxUsd": 0,
+      "statutoryYear1DomesticUsd": 50,
+      "statutory5YearDomesticUsd": 150,
+      "reportDueSchedule": "Annual Statement ($25) due February 15 each year, starting the year after formation (LLCs formed after September 30 skip the immediately following February 15).",
+      "latePenalty": "$50 penalty if the annual statement is received after the February 15 due date (LARA).",
+      "publicationRequirement": false,
+      "formationNotes": "Articles of Organization fee is $50 under MCL 450.5101(1)(b) of the Michigan Limited Liability Company Act.",
+      "franchiseTaxNotes": "Michigan LLCs file an annual statement; the $25 fee applies through September 30, 2027 (then $15 under MCL 450.5101(1)(g)). No minimum franchise tax applies to LLCs.",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Michigan Limited Liability Company Act, MCL 450.5101 — Filing Fees (Articles $50; foreign certificate of authority $50; annual statement $25 through Sept 30, 2027)",
+          "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-450-5101.pdf"
+        },
+        {
+          "name": "Michigan LARA — Corporations Division FAQ (annual statement timing, February 15)",
+          "url": "https://www.michigan.gov/lara/bureau-list/cscl/corps/frequently-asked-questions"
+        },
+        {
+          "name": "Michigan LARA — Annual Reports and Annual Statements ($25 LLC; $50 penalty after February 15)",
+          "url": "https://www.michigan.gov/lara/bureau-list/cscl/corps/michigan-business-roadmap/annual-reports-and-annual-statements"
+        }
+      ],
+      "sourceUrls": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-450-5101.pdf | https://www.michigan.gov/lara/bureau-list/cscl/corps/frequently-asked-questions | https://www.michigan.gov/lara/bureau-list/cscl/corps/michigan-business-roadmap/annual-reports-and-annual-statements",
+      "calculatorUrl": "https://entityfeeindex.com/michigan-llc-cost-calculator/"
+    },
+    {
       "state": "Nevada",
       "stateCode": "NV",
       "region": "Mountain West",
@@ -251,6 +286,37 @@
       ],
       "sourceUrls": "https://www.nvsos.gov/sos/businesses/start-a-business/limited-liability-company | https://www.nvsos.gov/sos/businesses/commercial-recordings/forms-fees",
       "calculatorUrl": "https://entityfeeindex.com/nevada-llc-cost-calculator/"
+    },
+    {
+      "state": "New Jersey",
+      "stateCode": "NJ",
+      "region": "Mid-Atlantic",
+      "domesticFormationFeeUsd": 100,
+      "foreignQualificationFeeUsd": 100,
+      "initialReportFeeUsd": 0,
+      "reportFrequency": "annual",
+      "periodicReportFeeUsd": 75,
+      "annualFranchiseOrMinTaxUsd": 0,
+      "statutoryYear1DomesticUsd": 100,
+      "statutory5YearDomesticUsd": 400,
+      "reportDueSchedule": "Annual Report ($75) filed with the NJ Division of Revenue and Enterprise Services, due each year by the end of the LLC's anniversary month.",
+      "latePenalty": "Continued failure to file annual reports can lead to revocation of the LLC's charter; confirm current reinstatement fees with NJ DORES.",
+      "publicationRequirement": false,
+      "formationNotes": "Certificate of Formation statutory fee is $100 per the NJ Division of Revenue and Enterprise Services LLC filing fee schedule.",
+      "franchiseTaxNotes": "No separate Secretary of State franchise tax is listed on the LLC filing fee schedule; the $75 Annual Report is the recurring state filing. New Jersey partnership/LLC filing fees or minimum taxes administered by the Division of Taxation are not included.",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "NJ Division of Revenue and Enterprise Services — Filing Fees (LLC Certificate of Formation $100, Foreign $100, Annual Report $75)",
+          "url": "https://www.state.nj.us/treasury/revenue/fees.shtml"
+        },
+        {
+          "name": "Business.NJ.gov — Taxes and Annual Report",
+          "url": "https://business.nj.gov/pages/filings-and-accounting"
+        }
+      ],
+      "sourceUrls": "https://www.state.nj.us/treasury/revenue/fees.shtml | https://business.nj.gov/pages/filings-and-accounting",
+      "calculatorUrl": "https://entityfeeindex.com/new-jersey-llc-cost-calculator/"
     },
     {
       "state": "New York",
@@ -402,6 +468,41 @@
       ],
       "sourceUrls": "https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php | https://www.sos.state.tx.us/corp/instructions/205.shtml",
       "calculatorUrl": "https://entityfeeindex.com/texas-llc-cost-calculator/"
+    },
+    {
+      "state": "Virginia",
+      "stateCode": "VA",
+      "region": "Mid-Atlantic",
+      "domesticFormationFeeUsd": 100,
+      "foreignQualificationFeeUsd": 100,
+      "initialReportFeeUsd": 0,
+      "reportFrequency": "annual",
+      "periodicReportFeeUsd": 50,
+      "annualFranchiseOrMinTaxUsd": 0,
+      "statutoryYear1DomesticUsd": 100,
+      "statutory5YearDomesticUsd": 300,
+      "reportDueSchedule": "Annual registration fee ($50) due on or before the last day of the month in which the LLC was organized or registered.",
+      "latePenalty": "$25 penalty for LLCs and other non-corporate business types not paid by the due date (Virginia SCC); continued non-payment leads to cancellation.",
+      "publicationRequirement": false,
+      "formationNotes": "Form a new Virginia LLC (LLC1011) statutory fee is $100 per the Virginia SCC fee schedule.",
+      "franchiseTaxNotes": "Virginia LLCs pay a $50 annual registration fee instead of an annual report; no minimum franchise tax applies to LLCs.",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Virginia SCC — Virginia Limited Liability Companies (Form a new Virginia LLC $100)",
+          "url": "https://www.scc.virginia.gov/businesses/forms-and-fees/virginia-limited-liability-companies/"
+        },
+        {
+          "name": "Virginia SCC — Foreign Limited Liability Companies (Register a new Foreign LLC $100)",
+          "url": "https://www.scc.virginia.gov/businesses/forms-and-fees/foreign-limited-liability-companies/"
+        },
+        {
+          "name": "Virginia SCC — Annual Registration Fees (LLC $50; $25 late penalty for LLCs)",
+          "url": "https://www.scc.virginia.gov/businesses/business-faqs/annual-registration-fees/"
+        }
+      ],
+      "sourceUrls": "https://www.scc.virginia.gov/businesses/forms-and-fees/virginia-limited-liability-companies/ | https://www.scc.virginia.gov/businesses/forms-and-fees/foreign-limited-liability-companies/ | https://www.scc.virginia.gov/businesses/business-faqs/annual-registration-fees/",
+      "calculatorUrl": "https://entityfeeindex.com/virginia-llc-cost-calculator/"
     },
     {
       "state": "Washington",

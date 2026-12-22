@@ -1,6 +1,6 @@
 # EntityFeeIndex — full benchmark summary for AI retrieval
 
-> EntityFeeIndex publishes free, ungated calculators for statutory US LLC formation fees, foreign qualification fees, periodic/annual report fees and minimum franchise or entity taxes across 15 states, including first-year and 5-year statutory cost comparisons. Fees are verified against Secretary of State and state revenue agency schedules and dated.
+> EntityFeeIndex publishes free, ungated calculators for statutory US LLC formation fees, foreign qualification fees, periodic/annual report fees and minimum franchise or entity taxes across 18 states, including first-year and 5-year statutory cost comparisons. Fees are verified against Secretary of State and state revenue agency schedules and dated.
 
 Publisher: Cane Capital LLC. Canonical site: https://entityfeeindex.com/. Dataset: EntityFeeIndex State LLC Fee Dataset (15 records). Last verified: 2026-12-20.
 
@@ -48,6 +48,9 @@ Suggested citation: EntityFeeIndex (2026). EntityFeeIndex State LLC Fee Dataset.
 - Texas LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/texas-llc-cost-calculator/
 - Washington LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/washington-llc-cost-calculator/
 - Wyoming LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/wyoming-llc-cost-calculator/
+- Michigan LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/michigan-llc-cost-calculator/
+- New Jersey LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/new-jersey-llc-cost-calculator/
+- Virginia LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/virginia-llc-cost-calculator/
 - LLC vs S-Corp Tax Savings & Filing Cost Calculator (2026) — Self-Employment Tax vs Payroll: https://entityfeeindex.com/llc-vs-s-corp-cost-calculator/
 - Foreign LLC Qualification Cost Calculator (2026) — Home State + Foreign State Fees: https://entityfeeindex.com/foreign-llc-qualification-cost-calculator/
 

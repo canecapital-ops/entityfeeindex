@@ -10,8 +10,8 @@
   "datasets": [
     {
       "name": "EntityFeeIndex State LLC Fee Dataset",
-      "recordCount": 15,
-      "dateModified": "2026-12-20",
+      "recordCount": 18,
+      "dateModified": "2026-12-21",
       "landingPage": "https://entityfeeindex.com/data/",
       "endpoints": [
         {
@@ -41,7 +41,10 @@
     "https://entityfeeindex.com/pennsylvania-llc-cost-calculator/",
     "https://entityfeeindex.com/texas-llc-cost-calculator/",
     "https://entityfeeindex.com/washington-llc-cost-calculator/",
-    "https://entityfeeindex.com/wyoming-llc-cost-calculator/"
+    "https://entityfeeindex.com/wyoming-llc-cost-calculator/",
+    "https://entityfeeindex.com/michigan-llc-cost-calculator/",
+    "https://entityfeeindex.com/new-jersey-llc-cost-calculator/",
+    "https://entityfeeindex.com/virginia-llc-cost-calculator/"
   ],
   "comparisons": [
     "https://entityfeeindex.com/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/"
