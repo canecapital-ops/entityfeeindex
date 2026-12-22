@@ -7,6 +7,7 @@ import NextSteps from '../components/NextSteps.astro';
 import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
 import DbiOfferCard from '../components/DbiOfferCard.astro';
 import Form5472OfferCard from '../components/Form5472OfferCard.astro';
+import StartFleetOfferCard from '../components/StartFleetOfferCard.astro';
 
 export function getStaticPaths() {
   const states = loadAllStates();
@@ -287,6 +288,7 @@ const jsonLd = [
     {(state.slug === 'delaware' || state.slug === 'wyoming') && (
       <Form5472OfferCard placement={"state_" + state.slug} stateSlug={state.slug} />
     )}
+    <StartFleetOfferCard placement={"state_" + state.slug} />
   </div>
 
   <!-- FAQ Section -->

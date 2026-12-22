@@ -5,6 +5,7 @@ import NextSteps from '../components/NextSteps.astro';
 import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
 import DbiOfferCard from '../components/DbiOfferCard.astro';
 import Form5472OfferCard from '../components/Form5472OfferCard.astro';
+import StartFleetOfferCard from '../components/StartFleetOfferCard.astro';
 import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
 
 const states = loadAllStates().sort((a, b) => a.name.localeCompare(b.name));
@@ -304,6 +305,7 @@ const clientStates = JSON.stringify(states.map((s) => ({
   <div class="container">
     <DbiOfferCard placement="foreign_llc_qualification" />
     <Form5472OfferCard placement="foreign_llc_qualification" />
+    <StartFleetOfferCard placement="foreign_llc_qualification" />
   </div>
 
   <section class="section-tight">

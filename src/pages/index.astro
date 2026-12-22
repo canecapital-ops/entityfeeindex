@@ -6,6 +6,7 @@ import NextSteps from '../components/NextSteps.astro';
 import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
 import DbiOfferCard from '../components/DbiOfferCard.astro';
 import Form5472OfferCard from '../components/Form5472OfferCard.astro';
+import StartFleetOfferCard from '../components/StartFleetOfferCard.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
 
 const states = loadAllStates();
@@ -229,6 +230,7 @@ const jsonLd = [
   <div class="container">
     <DbiOfferCard placement="home" />
     <Form5472OfferCard placement="home" />
+    <StartFleetOfferCard placement="home" />
   </div>
 
   <script is:inline define:vars={{ states }}>

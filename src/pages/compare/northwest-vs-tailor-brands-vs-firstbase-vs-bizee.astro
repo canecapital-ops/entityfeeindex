@@ -4,6 +4,7 @@ import { loadAffiliates, formatUsd } from '../../lib/data';
 import { buildOutboundUrl } from '../../lib/affiliate';
 import NextSteps from '../../components/NextSteps.astro';
 import DoolaOfferBanner from '../../components/DoolaOfferBanner.astro';
+import StartFleetOfferCard from '../../components/StartFleetOfferCard.astro';
 
 const affiliates = loadAffiliates();
 const vendors = affiliates.vendors;
@@ -168,6 +169,7 @@ const jsonLd = [
   </section>
   <div class="container">
     <DoolaOfferBanner placement="compare_matrix" />
+    <StartFleetOfferCard placement="compare_matrix" />
   </div>
 
   <NextSteps />

@@ -1,13 +1,15 @@
 ---
 // CRO strip (Dec 21, 2026): above-the-fold trust badges + live partner CTAs.
 // DBI links -> UET "dbi_affiliate_click"; 5472Direct links -> UET "form5472_affiliate_click".
-import { DBI_AFFILIATE_URL, FORM5472_AFFILIATE_URL, isDbiLive, isForm5472Live } from "../config/affiliates";
+import { DBI_AFFILIATE_URL, FORM5472_AFFILIATE_URL, STARTFLEET_AFFILIATE_URL, isDbiLive, isForm5472Live, isStartFleetLive } from "../config/affiliates";
+// StartFleet links -> UET "startfleet_affiliate_click" (no data-partner, keeps tracking URL verbatim).
 const path = Astro.url.pathname;
 const hide = ['/terms/', '/privacy/', '/disclosure/', '/embed/'].some((p) => path.startsWith(p));
 const dbi = isDbiLive();
 const f5472 = isForm5472Live();
+const sf = isStartFleetLive();
 ---
-{!hide && (dbi || f5472) && (
+{!hide && (dbi || f5472 || sf) && (
 <aside class="cro-strip" aria-label="Partner offers and trust badges" data-cro-strip="entity">
   <div class="cro-strip-inner">
     <ul class="cro-badges">
@@ -19,6 +21,7 @@ const f5472 = isForm5472Live();
       <span class="cro-offer-text">Form a US LLC or file Form 5472<small>Partner links &middot; <a href="/disclosure/">disclosure</a></small></span>
       {dbi && <a class="cro-btn" href={DBI_AFFILIATE_URL} target="_blank" rel="sponsored noopener" data-affiliate="dbi" data-partner="dbi" data-cta-slot="cro-strip">Delaware LLC with DBI &rarr;</a>}
       {f5472 && <a class="cro-btn alt" href={FORM5472_AFFILIATE_URL} target="_blank" rel="sponsored noopener" data-affiliate="5472direct" data-partner="5472direct" data-cta-slot="cro-strip">Form 5472 filing &rarr;</a>}
+      {sf && <a class="cro-btn alt" href={STARTFLEET_AFFILIATE_URL} target="_blank" rel="sponsored noopener noreferrer" data-affiliate="startfleet" data-cta-slot="cro-strip">Non-U.S. founder? StartFleet &rarr;</a>}
     </div>
   </div>
 </aside>

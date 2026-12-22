@@ -1,0 +1,64 @@
+---
+// StartFleet partner CTA card (Dec 21, 2026): US LLC formation for founders outside the U.S.
+// CTA links carry data-affiliate="startfleet" so the UET listener in BaseLayout records "startfleet_affiliate_click".
+// Offer facts per startfleet.io/partners (checked Dec 21, 2026): LLC filing, registered agent, EIN, bank setup
+// guidance; 100% remote formation, no SSN or US visit required. Never publish commission rates on the site.
+import { STARTFLEET_AFFILIATE_URL, isStartFleetLive } from "../config/affiliates";
+
+export interface Props {
+  placement?: string;
+}
+const { placement = "startfleet-offer" } = Astro.props;
+const live = isStartFleetLive();
+const href = STARTFLEET_AFFILIATE_URL.trim();
+const hid = "sf-h-" + placement.replace(/[^a-z0-9-]/gi, "");
+---
+{live && (
+  <section class="section-tight partner-offer-section" aria-labelledby={hid} data-partner-card="startfleet">
+    <div class="partner-offer startfleet-offer">
+      <div class="partner-offer-copy">
+        <div class="partner-offer-kicker">Non-U.S. Founders &middot; Formation Partner</div>
+        <h2 id={hid} class="partner-offer-title">Forming a U.S. LLC from outside the United States?</h2>
+        <p class="partner-offer-text">
+          StartFleet forms U.S. LLCs for founders who live outside the U.S., fully remotely, with no SSN and no trip to the U.S.
+          required. Its plans bundle the LLC filing, registered agent, EIN (tax ID) and guided U.S. bank account setup.
+          StartFleet service fees are separate from the statutory state fees shown above. Confirm current plans and pricing on their site.
+        </p>
+        <ul class="partner-offer-points">
+          <li>U.S. LLC filing &amp; registered agent</li>
+          <li>EIN (tax ID) for non-U.S. founders</li>
+          <li>Guided U.S. bank account setup</li>
+        </ul>
+      </div>
+      <div class="partner-offer-action">
+        <a
+          class="btn btn-primary startfleet-affiliate-cta"
+          href={href}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          data-affiliate="startfleet"
+          data-cta-slot={placement}
+        >
+          See StartFleet LLC options &rarr;
+        </a>
+        <div class="partner-offer-foot">
+          Affiliate link: Cane Capital LLC may earn a commission if you buy through this link, at no extra cost to you. <a href="/disclosure/">Affiliate disclosure</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+.partner-offer-section{padding-top:8px;padding-bottom:8px}
+.startfleet-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:24px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,#eef4ff 0%,#fff 58%);border:1px solid #c9d8f5;border-left:5px solid #2456c4;box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.startfleet-offer .partner-offer-kicker{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1e46a3}
+.startfleet-offer .partner-offer-title{margin:8px 0 8px;font-family:var(--p-display);font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;letter-spacing:-.015em;color:var(--p-ink,#0b1220);line-height:1.25}
+.startfleet-offer .partner-offer-text{margin:0;font-size:.93rem;line-height:1.55;color:var(--p-muted,#56657a)}
+.startfleet-offer .partner-offer-points{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.startfleet-offer .partner-offer-points li{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--p-line,#e3e8ef);font-size:.8rem;font-weight:600;color:var(--p-ink2,#1e293b)}
+.startfleet-offer .partner-offer-points li::before{content:"";width:7px;height:7px;border-radius:50%;background:#2456c4;flex:none}
+.startfleet-offer .partner-offer-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.startfleet-offer .partner-offer-action .btn{width:100%}
+.startfleet-offer .partner-offer-foot{font-size:.76rem;line-height:1.45;color:var(--p-muted,#56657a)}
+@media (max-width:760px){.startfleet-offer{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>

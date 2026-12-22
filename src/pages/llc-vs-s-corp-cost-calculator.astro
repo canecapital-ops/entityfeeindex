@@ -4,6 +4,7 @@ import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
 import NextSteps from '../components/NextSteps.astro';
 import DoolaOfferBanner from '../components/DoolaOfferBanner.astro';
 import DbiOfferCard from '../components/DbiOfferCard.astro';
+import StartFleetOfferCard from '../components/StartFleetOfferCard.astro';
 import { loadAllStates, formatUsd } from '../lib/data';
 
 const states = loadAllStates().sort((a, b) => a.name.localeCompare(b.name));
@@ -240,6 +241,7 @@ const clientData = JSON.stringify({
   <!-- Partner offer: Delaware Business Incorporators -->
   <div class="container">
     <DbiOfferCard placement="llc_vs_s_corp" />
+    <StartFleetOfferCard placement="llc_vs_s_corp" />
   </div>
 
   <section class="section-tight">

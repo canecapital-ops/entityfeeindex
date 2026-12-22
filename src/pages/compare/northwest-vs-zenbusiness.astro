@@ -4,6 +4,7 @@ import { loadAffiliates, loadAllStates } from '../../lib/data';
 import { buildOutboundUrl } from '../../lib/affiliate';
 import NextSteps from '../../components/NextSteps.astro';
 import DoolaOfferBanner from '../../components/DoolaOfferBanner.astro';
+import StartFleetOfferCard from '../../components/StartFleetOfferCard.astro';
 const affiliates = loadAffiliates();
 const v: Record<string, any> = Object.fromEntries(affiliates.vendors.map((x: any) => [x.id, x]));
 const nw = buildOutboundUrl(v.northwest, { page: 'northwest_vs_zenbusiness', placement: 'compare_table' }, affiliates.subIdParam);
@@ -63,6 +64,7 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEnti
   </section>
   <div class="container">
     <DoolaOfferBanner placement="compare_northwest_zenbusiness" />
+    <StartFleetOfferCard placement="compare_northwest_zenbusiness" />
   </div>
 
   <NextSteps />

@@ -53,3 +53,17 @@ export function isDbiLive(): boolean {
 export function isForm5472Live(): boolean {
   return FORM5472_AFFILIATE_URL.trim() !== "" && isHttps(FORM5472_AFFILIATE_URL);
 }
+
+// ---------------------------------------------------------------------------
+// StartFleet (approved for Cane Capital LLC, Dec 21, 2026): US LLC formation, registered agent,
+// EIN and bank-setup guidance for founders living outside the U.S.
+// Card: src/components/StartFleetOfferCard.astro; also in the CRO strip.
+// Clicks fire Microsoft UET custom event "startfleet_affiliate_click" (listener in BaseLayout).
+// The URL must stay verbatim: StartFleet links intentionally carry no data-partner attribute so the
+// portfolio attribution script never appends cc_ref to the tracking URL.
+// ---------------------------------------------------------------------------
+export const STARTFLEET_AFFILIATE_URL = "https://startfleet.io?affp=fy5LsxySRuKD";
+
+export function isStartFleetLive(): boolean {
+  return STARTFLEET_AFFILIATE_URL.trim() !== "" && isHttps(STARTFLEET_AFFILIATE_URL);
+}
