@@ -67,3 +67,15 @@ export const STARTFLEET_AFFILIATE_URL = "https://startfleet.io?affp=fy5LsxySRuKD
 export function isStartFleetLive(): boolean {
   return STARTFLEET_AFFILIATE_URL.trim() !== "" && isHttps(STARTFLEET_AFFILIATE_URL);
 }
+
+// ---------------------------------------------------------------------------
+// Harbor Compliance (Awin, approved Dec 22, 2026, publisher 3195345): registered agent service.
+// Card: src/components/HarborOfferCard.astro. Clicks fire Microsoft UET custom event
+// "harbor_affiliate_click" (listener in BaseLayout). No data-partner attribute (keeps the Awin URL verbatim).
+// Commission rate not confirmed; never publish commission rates on the site.
+// ---------------------------------------------------------------------------
+export const HARBOR_AFFILIATE_URL = "https://www.awin1.com/cread.php?awinmid=99103&awinaffid=3195345";
+
+export function isHarborLive(): boolean {
+  return HARBOR_AFFILIATE_URL.trim() !== "" && isHttps(HARBOR_AFFILIATE_URL);
+}

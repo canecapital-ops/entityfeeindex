@@ -209,14 +209,16 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
       a[data-affiliate="doola"] / a.doola-affiliate-cta -> "doola_affiliate_click"
       a[data-affiliate="dbi"]                          -> "dbi_affiliate_click"
       a[data-affiliate="5472direct"]                   -> "form5472_affiliate_click"
-      a[data-affiliate="startfleet"]                   -> "startfleet_affiliate_click" */}
+      a[data-affiliate="startfleet"]                   -> "startfleet_affiliate_click" 
+      a[data-affiliate="harbor"]                       -> "harbor_affiliate_click" */}
   <script is:inline>
     (function () {
       var RULES = [
         { sel: 'a[data-affiliate="doola"], a.doola-affiliate-cta', ev: 'doola_affiliate_click' },
         { sel: 'a[data-affiliate="dbi"]', ev: 'dbi_affiliate_click' },
         { sel: 'a[data-affiliate="5472direct"]', ev: 'form5472_affiliate_click' },
-        { sel: 'a[data-affiliate="startfleet"]', ev: 'startfleet_affiliate_click' }
+        { sel: 'a[data-affiliate="startfleet"]', ev: 'startfleet_affiliate_click' },
+        { sel: 'a[data-affiliate="harbor"]', ev: 'harbor_affiliate_click' }
       ];
       var lastA = null, lastT = 0;
       function fire(e) {

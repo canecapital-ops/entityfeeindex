@@ -1,0 +1,67 @@
+---
+// Harbor Compliance partner CTA card (Dec 22, 2026): registered agent service. Approved via Awin (publisher 3195345).
+// CTA links carry data-affiliate="harbor" so the UET listener in BaseLayout records "harbor_affiliate_click".
+// Offer facts per harborcompliance.com/registered-agent-service and harborcompliance.com (checked Dec 22, 2026):
+// registered agent service with same-day document delivery and annual report reminders; services offered in all 50 states
+// plus Washington D.C. and Puerto Rico. No Harbor prices are quoted here. Never publish commission rates on the site.
+// No data-partner attribute, so the portfolio attribution script never appends cc_ref to the Awin tracking URL.
+import { HARBOR_AFFILIATE_URL, isHarborLive } from "../config/affiliates";
+
+export interface Props {
+  placement?: string;
+}
+const { placement = "harbor-offer" } = Astro.props;
+const live = isHarborLive();
+const href = HARBOR_AFFILIATE_URL.trim();
+const hid = "hc-h-" + placement.replace(/[^a-z0-9-]/gi, "");
+---
+{live && (
+  <section class="section-tight partner-offer-section" aria-labelledby={hid} data-partner-card="harbor">
+    <div class="partner-offer harbor-offer">
+      <div class="partner-offer-copy">
+        <div class="partner-offer-kicker">Registered Agent Service &middot; Partner</div>
+        <h2 id={hid} class="partner-offer-title">Need a registered agent for your LLC?</h2>
+        <p class="partner-offer-text">
+          Harbor Compliance provides registered agent service, including same-day electronic delivery of legal documents
+          and annual report reminders. Harbor Compliance states that it offers services in all 50 states plus Washington D.C.
+          and Puerto Rico. Registered agent fees are separate from the statutory state fees shown above. Confirm current
+          pricing and terms on their site.
+        </p>
+        <ul class="partner-offer-points">
+          <li>Registered agent service</li>
+          <li>Same-day document delivery</li>
+          <li>Annual report reminders</li>
+        </ul>
+      </div>
+      <div class="partner-offer-action">
+        <a
+          class="btn btn-primary harbor-affiliate-cta"
+          href={href}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          data-affiliate="harbor"
+          data-cta-slot={placement}
+        >
+          See Harbor Compliance registered agent service &rarr;
+        </a>
+        <div class="partner-offer-foot">
+          Affiliate link: Cane Capital LLC may earn a commission if you buy through this link, at no extra cost to you. <a href="/disclosure/">Affiliate disclosure</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+.partner-offer-section{padding-top:8px;padding-bottom:8px}
+.harbor-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:24px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,#eefaf5 0%,#fff 58%);border:1px solid #c4e6d6;border-left:5px solid #0f766e;box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.harbor-offer .partner-offer-kicker{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f766e}
+.harbor-offer .partner-offer-title{margin:8px 0 8px;font-family:var(--p-display);font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;letter-spacing:-.015em;color:var(--p-ink,#0b1220);line-height:1.25}
+.harbor-offer .partner-offer-text{margin:0;font-size:.93rem;line-height:1.55;color:var(--p-muted,#56657a)}
+.harbor-offer .partner-offer-points{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.harbor-offer .partner-offer-points li{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--p-line,#e3e8ef);font-size:.8rem;font-weight:600;color:var(--p-ink2,#1e293b)}
+.harbor-offer .partner-offer-points li::before{content:"";width:7px;height:7px;border-radius:50%;background:#0f766e;flex:none}
+.harbor-offer .partner-offer-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.harbor-offer .partner-offer-action .btn{width:100%}
+.harbor-offer .partner-offer-foot{font-size:.76rem;line-height:1.45;color:var(--p-muted,#56657a)}
+@media (max-width:760px){.harbor-offer{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>
