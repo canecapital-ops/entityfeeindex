@@ -38,6 +38,7 @@ EntityFeeIndex is operated by Cane Capital LLC. All figures are informational es
 
 ## Updates & comparisons (freshness layer)
 - [Updates: primary-source regulatory & pricing briefs](https://entityfeeindex.com/updates/): 2026–2027 State LLC Filing & Annual Report Fee Benchmarks (2026-12-20)
+- [Northwest vs. Bizee (2026) head-to-head comparison](https://entityfeeindex.com/compare/northwest-vs-bizee/) (2026-12-23)
 - [Northwest vs. ZenBusiness (2026) head-to-head comparison](https://entityfeeindex.com/compare/northwest-vs-zenbusiness/)
 - [RSS 2.0 feed](https://entityfeeindex.com/feed.xml)
 

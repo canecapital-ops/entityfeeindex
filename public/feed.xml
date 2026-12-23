@@ -6,8 +6,15 @@
     <atom:link href="https://entityfeeindex.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Primary-source regulatory and pricing updates, comparisons and open data from EntityFeeIndex, published by Cane Capital LLC.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 22:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 02:00:00 -0600</lastBuildDate>
     <copyright>Copyright 2026 Cane Capital LLC. All rights reserved.</copyright>
+    <item>
+      <title>Northwest vs. Bizee (2026) comparison</title>
+      <link>https://entityfeeindex.com/compare/northwest-vs-bizee/</link>
+      <guid isPermaLink="true">https://entityfeeindex.com/compare/northwest-vs-bizee/</guid>
+      <pubDate>Wed, 23 Dec 2026 02:00:00 -0600</pubDate>
+      <description>Primary-source head-to-head comparison of Northwest Registered Agent and Bizee: LLC formation fees ($39 vs. $0 Basic, plus state fees), first-year registered agent included by both, renewals at $125/yr vs. $149/yr, add-ons, and 5-year service cost ($539 vs. $596).</description>
+    </item>
     <item>
       <title>2026–2027 State LLC Filing and Annual Report Fee Benchmarks: 18-State Index</title>
       <link>https://entityfeeindex.com/updates/#2026-2027-state-llc-filing-annual-report-fee-benchmarks</link>

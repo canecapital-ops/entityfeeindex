@@ -83,17 +83,19 @@ const expectedRoutes = [
   '/',
   ...states.map((s) => `/${s.slug}-llc-cost-calculator/`),
   '/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/',
+  '/compare/northwest-vs-zenbusiness/',
+  '/compare/northwest-vs-bizee/',
   '/about/',
   '/disclosure/',
   '/privacy/',
   '/terms/'
 ];
-assert.equal(expectedRoutes.length, 24, 'Expected 24 HTML routes');
+assert.equal(expectedRoutes.length, 26, 'Expected 26 HTML routes');
 
 const routeToFile = (r) => (r === '/' ? path.join(DIST, 'index.html') : path.join(DIST, r.replace(/^\/|\/$/g, ''), 'index.html'));
 const validRouteSet = new Set([...expectedRoutes, '/sitemap.xml', '/robots.txt']);
 for (const extra of ['/manifest.webmanifest', '/icons/apple-touch-icon.png', '/favicon.png', '/og-image.png', '/data/index.json', '/data/', '/embed/', '/data/llc-fee-dataset.json', '/data/llc-fee-dataset.csv', '/data/stack-cost-dataset.json', '/data/stack-cost-dataset.csv', '/data/fleet-cost-dataset.json', '/data/fleet-cost-dataset.csv', '/llms.txt', '/llms-full.txt']) validRouteSet.add(extra); // growth-stack routes
-for (const fresh of ['/feed.xml', '/updates/', '/compare/northwest-vs-zenbusiness/']) validRouteSet.add(fresh); // freshness layer routes
+for (const fresh of ['/feed.xml', '/updates/', '/compare/northwest-vs-zenbusiness/', '/compare/northwest-vs-bizee/']) validRouteSet.add(fresh); // freshness layer routes
 
 const foundSchemas = new Set();
 let totalLinksChecked = 0;
