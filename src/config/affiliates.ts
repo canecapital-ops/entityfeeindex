@@ -7,7 +7,7 @@
 //   cd /workspace/cane-capital/properties && ./deploy-gh-pages.sh entity-compliance
 // and commit + push this file to main.
 
-export const DOOLA_AFFILIATE_URL = "";
+export const DOOLA_AFFILIATE_URL = "https://partnersps.doola.com/ENTITYFEE";
 
 // Partner coupon code to show with the doola offer.
 export const DOOLA_COUPON_CODE = "ENTITYFEE10";
@@ -78,4 +78,18 @@ export const HARBOR_AFFILIATE_URL = "https://www.awin1.com/cread.php?awinmid=991
 
 export function isHarborLive(): boolean {
   return HARBOR_AFFILIATE_URL.trim() !== "" && isHttps(HARBOR_AFFILIATE_URL);
+}
+
+// ---------------------------------------------------------------------------
+// LegalZoom (Impact, approved by Alan Dec 23, 2026: "Verify tracking link, add to EntityFeeIndex only once verified").
+// Cane Capital LLC Impact account 8492587; "Business Compliance" text link, ad 2842469. Link verified Dec 23, 2026:
+// redirects via ojrq.net to legalzoom.com/business/business-operations/compliance-overview.html with irpid=8492587.
+// Card: src/components/LegalZoomOfferCard.astro (homepage, 18 state LLC calculators, foreign LLC qualification).
+// Clicks fire Microsoft UET custom event "legalzoom_affiliate_click" (listener in BaseLayout).
+// Keep the URL verbatim; no data-partner attribute (keeps cc_ref from being appended). Never publish commission rates.
+// ---------------------------------------------------------------------------
+export const LEGALZOOM_AFFILIATE_URL = "https://impact.legalzoom.com/c/8492587/2842469/26746";
+
+export function isLegalZoomLive(): boolean {
+  return LEGALZOOM_AFFILIATE_URL.trim() !== "" && isHttps(LEGALZOOM_AFFILIATE_URL);
 }

@@ -7,6 +7,7 @@ import DbiOfferCard from '../components/DbiOfferCard.astro';
 import Form5472OfferCard from '../components/Form5472OfferCard.astro';
 import StartFleetOfferCard from '../components/StartFleetOfferCard.astro';
 import HarborOfferCard from '../components/HarborOfferCard.astro';
+import LegalZoomOfferCard from '../components/LegalZoomOfferCard.astro';
 import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
 
 const states = loadAllStates().sort((a, b) => a.name.localeCompare(b.name));
@@ -308,6 +309,7 @@ const clientStates = JSON.stringify(states.map((s) => ({
     <Form5472OfferCard placement="foreign_llc_qualification" />
     <StartFleetOfferCard placement="foreign_llc_qualification" />
     <HarborOfferCard placement="foreign_llc_qualification" />
+    <LegalZoomOfferCard placement="foreign_llc_qualification" />
   </div>
 
   <section class="section-tight">

@@ -9,6 +9,7 @@ import DbiOfferCard from '../components/DbiOfferCard.astro';
 import Form5472OfferCard from '../components/Form5472OfferCard.astro';
 import StartFleetOfferCard from '../components/StartFleetOfferCard.astro';
 import HarborOfferCard from '../components/HarborOfferCard.astro';
+import LegalZoomOfferCard from '../components/LegalZoomOfferCard.astro';
 
 export function getStaticPaths() {
   const states = loadAllStates();
@@ -291,6 +292,7 @@ const jsonLd = [
     )}
     <StartFleetOfferCard placement={"state_" + state.slug} />
     <HarborOfferCard placement={"state_" + state.slug} />
+    <LegalZoomOfferCard placement={"state_" + state.slug} />
   </div>
 
   <!-- FAQ Section -->

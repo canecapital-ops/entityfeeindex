@@ -1,0 +1,66 @@
+---
+// LegalZoom partner CTA card (Dec 23, 2026): business compliance. Approved via Impact (account 8492587, ad 2842469).
+// CTA links carry data-affiliate="legalzoom" so the UET listener in BaseLayout records "legalzoom_affiliate_click".
+// The tracking URL is used verbatim. No data-partner attribute, so the portfolio attribution script never appends
+// cc_ref to it. Destination (checked Dec 23, 2026): legalzoom.com business compliance overview, which LegalZoom
+// describes as covering annual reports to license management. No LegalZoom prices, discounts or commission rates
+// are quoted here.
+import { LEGALZOOM_AFFILIATE_URL, isLegalZoomLive } from "../config/affiliates";
+
+export interface Props {
+  placement?: string;
+}
+const { placement = "legalzoom-offer" } = Astro.props;
+const live = isLegalZoomLive();
+const href = LEGALZOOM_AFFILIATE_URL.trim();
+const hid = "lz-h-" + placement.replace(/[^a-z0-9-]/gi, "");
+---
+{live && (
+  <section class="section-tight partner-offer-section" aria-labelledby={hid} data-partner-card="legalzoom">
+    <div class="partner-offer legalzoom-offer">
+      <div class="partner-offer-copy">
+        <div class="partner-offer-kicker">Business Compliance &middot; Partner</div>
+        <h2 id={hid} class="partner-offer-title">Looking for help staying on top of annual reports?</h2>
+        <p class="partner-offer-text">
+          LegalZoom offers business compliance services. Its compliance page describes plans covering items from
+          annual reports to license management. Any LegalZoom service fees are separate from the statutory state fees
+          shown on this site. Confirm current pricing and terms on LegalZoom's site.
+        </p>
+        <ul class="partner-offer-points">
+          <li>Business compliance services</li>
+          <li>Annual report support</li>
+          <li>License management</li>
+        </ul>
+      </div>
+      <div class="partner-offer-action">
+        <a
+          class="btn btn-primary legalzoom-affiliate-cta"
+          href={href}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          data-affiliate="legalzoom"
+          data-cta-slot={placement}
+        >
+          See LegalZoom business compliance &rarr;
+        </a>
+        <div class="partner-offer-foot">
+          Affiliate link: Cane Capital LLC may earn a commission if you buy through this link, at no extra cost to you. <a href="/disclosure/">Affiliate disclosure</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+.partner-offer-section{padding-top:8px;padding-bottom:8px}
+.legalzoom-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:24px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,#f3f1fb 0%,#fff 58%);border:1px solid #d6d0ee;border-left:5px solid #4c3f91;box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.legalzoom-offer .partner-offer-kicker{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4c3f91}
+.legalzoom-offer .partner-offer-title{margin:8px 0 8px;font-family:var(--p-display);font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;letter-spacing:-.015em;color:var(--p-ink,#0b1220);line-height:1.25}
+.legalzoom-offer .partner-offer-text{margin:0;font-size:.93rem;line-height:1.55;color:var(--p-muted,#56657a)}
+.legalzoom-offer .partner-offer-points{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.legalzoom-offer .partner-offer-points li{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--p-line,#e3e8ef);font-size:.8rem;font-weight:600;color:var(--p-ink2,#1e293b)}
+.legalzoom-offer .partner-offer-points li::before{content:"";width:7px;height:7px;border-radius:50%;background:#4c3f91;flex:none}
+.legalzoom-offer .partner-offer-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.legalzoom-offer .partner-offer-action .btn{width:100%}
+.legalzoom-offer .partner-offer-foot{font-size:.76rem;line-height:1.45;color:var(--p-muted,#56657a)}
+@media (max-width:760px){.legalzoom-offer{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>
