@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadAffiliates, formatUsd } from '../../lib/data';
-import { buildOutboundUrl } from '../../lib/affiliate';
+import { buildOutboundUrl, TAILOR_BRANDS_FTC_LINE } from '../../lib/affiliate';
 import NextSteps from '../../components/NextSteps.astro';
 import DoolaOfferBanner from '../../components/DoolaOfferBanner.astro';
 import StartFleetOfferCard from '../../components/StartFleetOfferCard.astro';
@@ -94,6 +94,7 @@ const jsonLd = [
           <tbody>
             {vendors.map((v) => {
               const link = buildOutboundUrl(v, { page: 'compare_matrix', placement: 'matrix_row' }, affiliates.subIdParam);
+              const tb = v.id === 'tailor-brands' && link.isTracked;
               return (
                 <tr>
                   <td><strong>{v.name}</strong></td>
@@ -104,6 +105,26 @@ const jsonLd = [
                   <td>{v.privacyByDefault ? 'Yes' : 'Optional / Paid'}</td>
                   <td style="font-size:0.86rem; color:var(--slate-700); max-width:240px;">{v.bestFor}</td>
                   <td>
+                    {tb ? (
+                    <>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      data-affiliate="tailor_brands"
+                      data-cta-slot="matrix-row"
+                      data-page="compare"
+                      data-vendor={v.id}
+                      class="btn btn-outline tailor-brands-affiliate-cta"
+                      style="padding:0.42rem 0.72rem; font-size:0.8rem; white-space:nowrap;"
+                    >
+                      Visit &rarr;
+                    </a>
+                    <div class="tailor-brands-affiliate-disclosure" style="font-size:0.72rem; line-height:1.4; color:var(--slate-600); margin-top:0.35rem; max-width:170px; white-space:normal;">
+                      Affiliate link. {TAILOR_BRANDS_FTC_LINE}
+                    </div>
+                    </>
+                    ) : (
                     <a
                       href={link.href}
                       target="_blank"
@@ -118,6 +139,7 @@ const jsonLd = [
                     >
                       Visit &rarr;
                     </a>
+                    )}
                   </td>
                 </tr>
               );

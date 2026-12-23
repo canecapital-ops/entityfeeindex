@@ -1,6 +1,9 @@
 ---
 import { loadAffiliates, formatUsd } from '../lib/data';
-import { buildOutboundUrl } from '../lib/affiliate';
+import { buildOutboundUrl, TAILOR_BRANDS_FTC_LINE } from '../lib/affiliate';
+// Tailor Brands affiliate CTAs (HasOffers aff_id 10313, approved Dec 23, 2026): rel=sponsored noopener noreferrer,
+// data-affiliate="tailor_brands" -> UET "tailor_brands_affiliate_click" (BaseLayout). No data-partner/data-subid so the
+// attribution script never rewrites the tracking URL. Required FTC sentence rendered directly under the link.
 
 interface Props {
   page: string;
@@ -31,6 +34,7 @@ const selected = vendorIds
   <div class="grid-3">
     {selected.map((vendor) => {
       const link = buildOutboundUrl(vendor, { page, placement: 'cta_card', state: stateSlug }, affiliates.subIdParam);
+      const tb = vendor.id === 'tailor-brands' && link.isTracked;
       return (
         <article class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.9rem;">
           <div>
@@ -54,6 +58,21 @@ const selected = vendorIds
             </div>
             <p style="margin:0; font-size:0.87rem; color:var(--slate-700);">{vendor.highlight}</p>
           </div>
+          <div style="display:flex; flex-direction:column; gap:0.4rem;">
+          {tb ? (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            data-affiliate="tailor_brands"
+            data-vendor={vendor.id}
+            data-cta-slot="cta-card"
+            data-page={page}
+            class="btn btn-navy tailor-brands-affiliate-cta"
+          >
+            {vendor.ctaLabel} &rarr;
+          </a>
+          ) : (
           <a
             href={link.href}
             target="_blank"
@@ -67,6 +86,13 @@ const selected = vendorIds
           >
             {vendor.ctaLabel} &rarr;
           </a>
+          )}
+          {tb && (
+            <div class="tailor-brands-affiliate-disclosure" style="font-size:0.76rem; line-height:1.45; color:var(--slate-600); text-align:center;">
+              Affiliate link. {TAILOR_BRANDS_FTC_LINE} <a href="/disclosure/" style="color:var(--slate-600);">Affiliate disclosure</a>
+            </div>
+          )}
+          </div>
         </article>
       );
     })}
