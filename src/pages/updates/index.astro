@@ -16,7 +16,39 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
   </section>
 
   <div class="container">
+    <div id="cc-confirmed-banner" class="cc-pdf-banner" hidden role="status" aria-live="polite">
+    <div class="cc-pdf-banner-copy">
+      <span class="cc-pdf-badge">Subscription confirmed</span>
+      <h2>Your Free 2027 Cheat Sheet PDF Is Ready</h2>
+      <p>Thanks for confirming your email. Download the 1-page <strong>2027 US LLC Annual Report Deadlines & 5-Year Fee Cheat Sheet (1-Page PDF)</strong> below—zero gating, bookmark anytime.</p>
+    </div>
+    <a class="cc-pdf-btn" href="/downloads/entityfeeindex-2027-llc-annual-report-deadlines.pdf" download data-download="lead-magnet-2027">Download Free 1-Page PDF</a>
+  </div>
   <div class="cc-upd-list">
+    <article class="cc-upd-card cc-pdf-callout" id="free-2027-cheatsheet-pdf">
+      <div class="cc-upd-meta"><span class="cc-tag">Free 2027 Reference PDF</span><time datetime="2026-12-25">December 25, 2026</time><span>1-page print-ready cheat sheet</span></div>
+      <h2>2027 US LLC Annual Report Deadlines & 5-Year Fee Cheat Sheet (1-Page PDF)</h2>
+      <p>18-state statutory LLC formation fees, annual/biennial report due dates, late penalties, and 5-year cost totals verified from official Secretary of State schedules.</p>
+      <div class="cc-cta-row">
+        <a class="cc-pdf-btn" href="/downloads/entityfeeindex-2027-llc-annual-report-deadlines.pdf" download data-download="lead-magnet-2027">Download Free 1-Page PDF</a>
+      </div>
+    </article>
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">2027 Comparison</span><time datetime="2026-12-25">December 25, 2026</time><span>Verified repo dataset</span></div>
+      <h3><a href="/compare/legalzoom-vs-harbor-compliance-vs-tailor-brands/">LegalZoom vs. Harbor Compliance vs. Tailor Brands (2027)</a></h3>
+      <p>Side-by-side comparison of live LLC formation, registered agent, and ongoing compliance partners alongside state statutory schedules. <a href="/compare/legalzoom-vs-harbor-compliance-vs-tailor-brands/">Read the comparison &rarr;</a></p>
+    </article>
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">2027 Comparison</span><time datetime="2026-12-25">December 25, 2026</time><span>Verified repo dataset</span></div>
+      <h3><a href="/compare/wyoming-vs-delaware-vs-nevada-llc-cost/">Wyoming vs. Delaware vs. Nevada LLC 5-Year Cost (2027)</a></h3>
+      <p>Verified 5-year statutory LLC cost comparison ($340 WY vs. $1,825 NV vs. $2,110 DE) plus the California ($4,130) foreign-qualification trap. <a href="/compare/wyoming-vs-delaware-vs-nevada-llc-cost/">Read the comparison &rarr;</a></p>
+    </article>
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">2027 Comparison</span><time datetime="2026-12-25">December 25, 2026</time><span>Verified repo dataset</span></div>
+      <h3><a href="/compare/doola-vs-startfleet-non-us-llc/">doola vs. StartFleet for Non-US Founders (2027)</a></h3>
+      <p>Non-US resident US LLC formation and IRS Form 5472 compliance partner comparison for Wyoming and Delaware LLCs. <a href="/compare/doola-vs-startfleet-non-us-llc/">Read the comparison &rarr;</a></p>
+    </article>
+
     <article class="cc-upd-card" id="2026-2027-state-llc-filing-annual-report-fee-benchmarks">
       <div class="cc-upd-meta"><span class="cc-tag">Primary-source brief</span><time datetime="2026-12-20">December 20, 2026</time><span>Verified against official sources</span></div>
       <h2 id="efi-brief">2026–2027 State LLC Filing and Annual Report Fee Benchmarks: 18-State Index</h2>
@@ -114,4 +146,27 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
 .cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}.cc-upd-card{padding:16px}}
 .cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
+<script is:inline>
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('confirmed') === '1') {
+        var b = document.getElementById('cc-confirmed-banner');
+        if (b) b.hidden = false;
+      }
+    } catch (e) {}
+  })();
+</script>
+<style is:global>
+.cc-pdf-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin:18px 0 8px;padding:18px 20px;border-radius:14px;background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #059669;color:#0f172a;box-sizing:border-box;max-width:100%}
+.cc-pdf-banner[hidden]{display:none}
+.cc-pdf-banner-copy{flex:1 1 240px;min-width:0}
+.cc-pdf-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#059669;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.cc-pdf-banner h2{margin:0 0 6px;font-size:1.15rem;color:#0f172a}
+.cc-pdf-banner p{margin:0;font-size:.92rem;line-height:1.5;color:#334155}
+.cc-pdf-callout{border-left:4px solid #059669}
+.cc-pdf-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:9px;background:#059669;color:#fff!important;font-weight:700;font-size:.92rem;text-decoration:none!important;white-space:nowrap;box-sizing:border-box;max-width:100%}
+.cc-pdf-btn:hover,.cc-pdf-btn:focus-visible{background:#047857;outline:none}
+@media (max-width:520px){.cc-pdf-btn{width:100%;white-space:normal;text-align:center}}
 </style>

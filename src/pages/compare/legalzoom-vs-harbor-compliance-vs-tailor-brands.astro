@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadAffiliates, loadAllStates } from '../../lib/data';
+import { buildOutboundUrl } from '../../lib/affiliate';
+import { LEGALZOOM_AFFILIATE_URL, HARBOR_AFFILIATE_URL } from '../../config/affiliates';
+import LegalZoomOfferCard from '../../components/LegalZoomOfferCard.astro';
+import HarborOfferCard from '../../components/HarborOfferCard.astro';
+import KitNewsletter from '../../components/KitNewsletter.astro';
+import NextSteps from '../../components/NextSteps.astro';
+
+const affiliates = loadAffiliates();
+const v: Record<string, any> = Object.fromEntries(affiliates.vendors.map((x: any) => [x.id, x]));
+const tbUrl = buildOutboundUrl(v['tailor-brands'], { page: 'lz_harbor_tb', placement: 'compare_table' }, affiliates.subIdParam);
+const states = loadAllStates();
+const featuredStates = states.filter((s: any) => ['wyoming', 'delaware', 'nevada', 'texas', 'california', 'florida'].includes(s.slug));
+const canonicalPath = '/compare/legalzoom-vs-harbor-compliance-vs-tailor-brands/';
+
+const faqs = [
+  {
+    q: 'Do state LLC filing fees change depending on whether I use LegalZoom, Harbor Compliance, or Tailor Brands?',
+    a: 'No. Statutory state formation fees, annual report fees, and state franchise taxes are set by each Secretary of State or tax agency and are identical regardless of which formation or registered agent provider you choose.'
+  },
+  {
+    q: 'How does Tailor Brands price LLC formation and registered agent service?',
+    a: 'Per Tailor Brands published pricing (verified Dec 2026), Tailor Brands offers $0 Basic, $199 Essential, and $249 Elite formation tiers plus state fees, with Registered Agent service as a $199/year add-on and EIN filing at $99 on the Basic tier.'
+  },
+  {
+    q: 'When does Harbor Compliance or LegalZoom make more sense than a $0-base formation bundle?',
+    a: 'Harbor Compliance focuses on multi-state registered agent and ongoing statutory compliance administration, while LegalZoom offers broad business compliance management covering annual reports through license management. Compare current service packages directly on each provider site alongside your state statutory schedule.'
+  }
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://entityfeeindex.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://entityfeeindex.com/updates/" },
+      { "@type": "ListItem", "position": 3, "name": "LegalZoom vs. Harbor Compliance vs. Tailor Brands", "item": "https://entityfeeindex.com/compare/legalzoom-vs-harbor-compliance-vs-tailor-brands/" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "LegalZoom vs. Harbor Compliance vs. Tailor Brands (2027 LLC Cost & Compliance Comparison)",
+    "url": "https://entityfeeindex.com/compare/legalzoom-vs-harbor-compliance-vs-tailor-brands/",
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "publisher": { "@type": "Organization", "name": "Cane Capital LLC" }
+  }
+];
+---
+<BaseLayout
+  title="LegalZoom vs. Harbor Compliance vs. Tailor Brands (2027 LLC Cost Comparison)"
+  description="Side-by-side comparison of LegalZoom, Harbor Compliance, and Tailor Brands for 2027 US LLC formation, registered agent, and ongoing state compliance—paired with verified statutory state fees."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>LegalZoom vs. Harbor Compliance vs. Tailor Brands</span></div>
+      <div class="hero-badge verified-pill">Verified December 2026 &middot; Live Partner Comparison</div>
+      <h1>LegalZoom vs. Harbor Compliance vs. Tailor Brands (2027)</h1>
+      <p class="lead">Every formation service passes through the exact same state statutory filing fees. Compare how <strong>LegalZoom</strong>, <strong>Harbor Compliance</strong>, and <strong>Tailor Brands</strong> differ on formation tiers, registered agent service, and ongoing compliance management. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+  <div class="container" style="padding: 28px 0 40px;">
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>Side-by-Side Service &amp; Compliance Comparison</h2>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>Dimension</th><th>LegalZoom</th><th>Harbor Compliance</th><th>Tailor Brands</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Primary Focus</strong></td><td>Business formation &amp; ongoing compliance management (annual reports to business licenses)</td><td>Dedicated registered agent &amp; multi-state entity compliance administration</td><td>Solo-founder LLC formation paired with branding &amp; compliance add-ons</td></tr>
+            <tr><td><strong>Published Pricing (Verified Repo Data)</strong></td><td>Packages &amp; compliance tiers quoted on LegalZoom&rsquo;s compliance portal (+ state fees)</td><td>Registered agent &amp; compliance packages quoted on Harbor Compliance&rsquo;s site (+ state fees)</td><td>{v['tailor-brands'].formationLabel}; Registered Agent add-on ${v['tailor-brands'].raRenewalAnnual}/yr</td></tr>
+            <tr><td><strong>Best Fit</strong></td><td>Founders wanting a single compliance hub for annual reports, amendments, and business licenses</td><td>Multi-state LLCs, foreign qualifications, and operators prioritizing registered agent compliance</td><td>{v['tailor-brands'].bestFor}</td></tr>
+            <tr><td><strong>Statutory State Fees</strong></td><td>Pass-through (identical by state)</td><td>Pass-through (identical by state)</td><td>Pass-through (identical by state)</td></tr>
+            <tr><td><strong>Check Current Packages</strong></td><td><a href={LEGALZOOM_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="legalzoom">View LegalZoom Compliance &rarr;</a></td><td><a href={HARBOR_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="harbor">View Harbor Compliance &rarr;</a></td><td><a href={tbUrl} target="_blank" rel="noopener sponsored" data-affiliate="tailor-brands">{v['tailor-brands'].ctaLabel} &rarr;</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;color:var(--slate-600,#475569);margin-top:12px;">Note: LegalZoom and Harbor Compliance do not have hardcoded flat prices in our repo dataset, so confirm current service packages directly on their official sites. Tailor Brands tier pricing is verified from official published pricing (Dec 2026).</p>
+    </section>
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>Statutory State Fees You Pay Regardless of Provider (2027)</h2>
+      <p>Before comparing service upsells, lock in your state&rsquo;s mandatory statutory 5-year cost from our verified Secretary of State dataset:</p>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>State</th><th>Domestic Formation</th><th>Foreign Qualification</th><th>Periodic Report</th><th>Annual Min. Tax</th><th>Calculator</th></tr></thead>
+          <tbody>
+            {featuredStates.map((s: any) => (
+              <tr>
+                <td><strong>{s.stateName}</strong></td>
+                <td>${s.domesticFormationFee}</td>
+                <td>${s.foreignQualificationFee}</td>
+                <td>${s.reportFee} ({s.reportFrequency})</td>
+                <td>${s.annualFranchiseOrMinTax}/yr</td>
+                <td><a href={`/${s.slug}-llc-cost-calculator/`}>{s.stateCode} Calculator &rarr;</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <LegalZoomOfferCard placement="compare-lz-harbor-tb" />
+    <HarborOfferCard placement="compare-lz-harbor-tb" />
+    <section class="card" style="margin: 24px 0;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;color:var(--slate-600,#475569);">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={canonicalPath} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadAllStates } from '../../lib/data';
+import { DOOLA_AFFILIATE_URL, DOOLA_COUPON_CODE, STARTFLEET_AFFILIATE_URL, FORM5472_AFFILIATE_URL } from '../../config/affiliates';
+import DoolaOfferBanner from '../../components/DoolaOfferBanner.astro';
+import StartFleetOfferCard from '../../components/StartFleetOfferCard.astro';
+import Form5472OfferCard from '../../components/Form5472OfferCard.astro';
+import KitNewsletter from '../../components/KitNewsletter.astro';
+import NextSteps from '../../components/NextSteps.astro';
+
+const allStates = loadAllStates();
+const bySlug: Record<string, any> = Object.fromEntries(allStates.map((s: any) => [s.slug, s]));
+const wy = bySlug.wyoming;
+const de = bySlug.delaware;
+const canonicalPath = '/compare/doola-vs-startfleet-non-us-llc/';
+const faqs = [
+  { q: 'Why do non-US founders usually choose Wyoming or Delaware for a US LLC?', a: 'Neither state requires US residency for LLC members. Wyoming carries the lower 5-year statutory state cost ($340 total: $100 formation + $60/year annual report), while Delaware ($2,110 over 5 years: $110 formation + $400/year annual LLC tax) is commonly chosen by startups planning US venture investment or C-Corp conversion.' },
+  { q: 'What is IRS Form 5472 for a foreign-owned single-member US LLC?', a: 'A foreign-owned single-member US LLC (disregarded entity) is generally required to file IRS Form 5472 together with a pro forma Form 1120 each year to report reportable transactions with its foreign owner, even if the LLC had zero US-source taxable income. Consult a qualified US CPA or tax attorney for your specific filing obligations.' },
+  { q: 'Do doola and StartFleet cover both formation and registered agent setup?', a: 'Both doola and StartFleet serve international founders forming US LLCs with registered agent and EIN setup workflows. For standalone IRS Form 5472 + pro forma 1120 filing, 5472Direct provides a dedicated filing option.' }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://entityfeeindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://entityfeeindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "doola vs. StartFleet for Non-US LLCs", "item": "https://entityfeeindex.com/compare/doola-vs-startfleet-non-us-llc/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "doola vs. StartFleet for Non-US Founders (2027 US LLC & Form 5472 Guide)", "url": "https://entityfeeindex.com/compare/doola-vs-startfleet-non-us-llc/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<BaseLayout
+  title="doola vs. StartFleet for Non-US Founders (2027 US LLC & Form 5472)"
+  description="Compare doola, StartFleet, and 5472Direct for non-US residents forming a Wyoming ($340 5-yr statutory) or Delaware ($2,110 5-yr statutory) US LLC with Form 5472 compliance."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>doola vs. StartFleet (Non-US LLC)</span></div>
+      <div class="hero-badge verified-pill">Verified December 2026 &middot; Non-US Founder Stack</div>
+      <h1>doola vs. StartFleet for Non-US Founders (2027)</h1>
+      <p class="lead">International founders forming a US LLC face three recurring cost layers: state statutory fees (<strong>Wyoming $340</strong> vs. <strong>Delaware $2,110</strong> over 5 years), registered agent &amp; EIN setup, and annual <strong>IRS Form 5472 + pro forma 1120</strong> compliance. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+  <div class="container" style="padding: 28px 0 40px;">
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>Non-US Founder Formation &amp; Form 5472 Partner Comparison</h2>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>Dimension</th><th>doola</th><th>StartFleet</th><th>5472Direct</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Core Role</strong></td><td>US LLC formation, EIN, registered agent, bookkeeping &amp; tax compliance bundles</td><td>US LLC formation, registered agent, EIN &amp; bank-setup guidance for founders outside the US</td><td>Dedicated IRS Form 5472 + pro forma Form 1120 filing for foreign-owned single-member LLCs</td></tr>
+            <tr><td><strong>Partner Offer / Code</strong></td><td>Partner code <strong>{DOOLA_COUPON_CODE}</strong> (verify current package pricing on doola)</td><td>Direct international-founder onboarding (verify current package pricing on StartFleet)</td><td>Standalone annual Form 5472 filing service (verify current fee on 5472Direct)</td></tr>
+            <tr><td><strong>Best Fit</strong></td><td>Non-US founders wanting bundled formation + ongoing US bookkeeping/tax workflow</td><td>Non-US founders wanting streamlined Wyoming/Delaware LLC formation + banking setup</td><td>Existing foreign-owned single-member LLCs needing clean standalone Form 5472 compliance</td></tr>
+            <tr><td><strong>Official Partner Link</strong></td><td><a href={DOOLA_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="doola">Check doola (Code {DOOLA_COUPON_CODE}) &rarr;</a></td><td><a href={STARTFLEET_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="startfleet">Explore StartFleet &rarr;</a></td><td><a href={FORM5472_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="5472direct">Visit 5472Direct &rarr;</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>Statutory State Fee Baseline: Wyoming vs. Delaware (2027)</h2>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>State</th><th>Domestic Formation</th><th>Annual Report / Tax</th><th>5-Yr Statutory Total</th><th>Due Date</th></tr></thead>
+          <tbody>
+            <tr><td><strong><a href="/wyoming-llc-cost-calculator/">Wyoming</a></strong></td><td>${wy.domesticFormationFee}</td><td>${wy.reportFee}/yr annual report</td><td><strong>$340</strong></td><td>{wy.reportDueSchedule}</td></tr>
+            <tr><td><strong><a href="/delaware-llc-cost-calculator/">Delaware</a></strong></td><td>${de.domesticFormationFee}</td><td>${de.annualFranchiseOrMinTax}/yr annual LLC tax</td><td><strong>$2,110</strong></td><td>{de.reportDueSchedule}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;color:var(--slate-600,#475569);margin-top:12px;">Informational comparison only, not legal or tax advice. Confirm current service tiers directly with each provider and consult a licensed US tax advisor on IRS Form 5472 obligations.</p>
+    </section>
+    <DoolaOfferBanner />
+    <StartFleetOfferCard placement="compare-doola-startfleet" />
+    <Form5472OfferCard placement="compare-doola-startfleet" />
+    <section class="card" style="margin: 24px 0;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;color:var(--slate-600,#475569);">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={canonicalPath} />
+  </div>
+</BaseLayout>

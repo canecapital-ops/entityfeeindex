@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadAllStates } from '../../lib/data';
+import DbiOfferCard from '../../components/DbiOfferCard.astro';
+import HarborOfferCard from '../../components/HarborOfferCard.astro';
+import LegalZoomOfferCard from '../../components/LegalZoomOfferCard.astro';
+import StartFleetOfferCard from '../../components/StartFleetOfferCard.astro';
+import KitNewsletter from '../../components/KitNewsletter.astro';
+import NextSteps from '../../components/NextSteps.astro';
+
+const allStates = loadAllStates();
+const bySlug: Record<string, any> = Object.fromEntries(allStates.map((s: any) => [s.slug, s]));
+const wy = bySlug.wyoming;
+const de = bySlug.delaware;
+const nv = bySlug.nevada;
+const ca = bySlug.california;
+function calc5Yr(s: any): number {
+  const repCount = s.reportFrequency === 'annual' ? 4 : s.reportFrequency === 'biennial' ? 2 : 0;
+  return (s.domesticFormationFee || 0) + (s.initialReportFee || 0) + repCount * (s.reportFee || 0) + 5 * (s.annualFranchiseOrMinTax || 0);
+}
+const rows = [
+  { s: wy, yr5: calc5Yr(wy) },
+  { s: de, yr5: calc5Yr(de) },
+  { s: nv, yr5: calc5Yr(nv) },
+  { s: ca, yr5: calc5Yr(ca) },
+];
+const canonicalPath = '/compare/wyoming-vs-delaware-vs-nevada-llc-cost/';
+const faqs = [
+  { q: 'Which is cheapest over 5 years: a Wyoming, Delaware, or Nevada LLC?', a: 'Based strictly on statutory state fees verified in December 2026, Wyoming is the lowest at $340 over 5 years ($100 formation + 4 annual reports at $60), followed by Nevada at $1,825 ($425 formation + 4 annual renewals at $350) and Delaware at $2,110 ($110 formation + 5 years of the $400 annual LLC tax).' },
+  { q: 'What is the California foreign-qualification trap?', a: 'If you form in Wyoming, Delaware, or Nevada but actually live or run the business from California, California still requires foreign LLC qualification ($70 filing, $20 biennial Statement of Information) plus the $800/year FTB annual LLC tax—meaning you pay both states instead of saving money.' },
+  { q: 'What are the statutory late penalties in Wyoming, Delaware, and Nevada?', a: 'Delaware charges a $200 flat statutory penalty plus 1.5% monthly interest after June 1. Nevada assesses a $175 combined late penalty ($75 Annual List + $100 State Business License). Wyoming has no immediate dollar late fee, but moves to administrative dissolution 60 days after the anniversary due date.' }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://entityfeeindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://entityfeeindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "Wyoming vs. Delaware vs. Nevada LLC Cost", "item": "https://entityfeeindex.com/compare/wyoming-vs-delaware-vs-nevada-llc-cost/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "Wyoming vs. Delaware vs. Nevada LLC 5-Year Cost (2027 Statutory Comparison)", "url": "https://entityfeeindex.com/compare/wyoming-vs-delaware-vs-nevada-llc-cost/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<BaseLayout
+  title="Wyoming vs. Delaware vs. Nevada LLC 5-Year Cost (2027 Statutory Fees)"
+  description="Compare exact 2027 statutory 5-year LLC costs in Wyoming ($340), Nevada ($1,825), and Delaware ($2,110), plus the California ($4,130) foreign-qualification trap."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>Wyoming vs. Delaware vs. Nevada LLC Cost</span></div>
+      <div class="hero-badge verified-pill">Verified December 2026 &middot; Official SOS Fee Schedules</div>
+      <h1>Wyoming vs. Delaware vs. Nevada LLC 5-Year Cost (2027)</h1>
+      <p class="lead">Head-to-head statutory cost breakdown of the three most popular US LLC formation states—<strong>Wyoming ($340)</strong>, <strong>Nevada ($1,825)</strong>, and <strong>Delaware ($2,110)</strong>—plus why forming out-of-state can backfire if you operate in a high-fee home state like California ($4,130). <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+  <div class="container" style="padding: 28px 0 40px;">
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>5-Year Statutory LLC Cost Matrix (Domestic Formation)</h2>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>State</th><th>Domestic Formation</th><th>Foreign Qual.</th><th>Periodic Report</th><th>Annual Tax</th><th>5-Yr Statutory Total</th><th>Late Penalty</th></tr></thead>
+          <tbody>
+            {rows.map(({ s, yr5 }) => (
+              <tr>
+                <td><strong><a href={`/${s.slug}-llc-cost-calculator/`}>{s.stateName}</a></strong></td>
+                <td>${s.domesticFormationFee}</td>
+                <td>${s.foreignQualificationFee}</td>
+                <td>${s.reportFee} ({s.reportFrequency})</td>
+                <td>${s.annualFranchiseOrMinTax}/yr</td>
+                <td><strong>${yr5.toLocaleString('en-US')}</strong></td>
+                <td>{s.latePenalty}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;color:var(--slate-600,#475569);margin-top:12px;">5-year totals include domestic formation + initial report (if any) + 4 annual reports (or 2 biennial reports) + 5 years of annual statutory LLC tax. Registered agent service fees are separate and vary by provider.</p>
+    </section>
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>The Foreign-Qualification Trap (Why Home-State Nexus Matters)</h2>
+      <p>Forming in Wyoming ($340 over 5 years) only saves money if your LLC does not have physical business nexus in a higher-fee state. For example, a California-based operator who forms a Wyoming LLC must still register as a foreign LLC in California (${ca.foreignQualificationFee} filing + ${ca.reportFee} biennial report + ${ca.annualFranchiseOrMinTax}/year FTB tax = <strong>${calc5Yr(ca).toLocaleString('en-US')}</strong> over 5 years) on top of Wyoming&rsquo;s $340 statutory fees and two registered agents.</p>
+      <p style="margin-top:10px;"><a href="/foreign-llc-qualification-cost-calculator/">Model dual-state fees in our Foreign LLC Qualification Calculator &rarr;</a></p>
+    </section>
+    <DbiOfferCard placement="compare-wy-de-nv" stateSlug="delaware" stateName="Delaware" />
+    <HarborOfferCard placement="compare-wy-de-nv" />
+    <LegalZoomOfferCard placement="compare-wy-de-nv" />
+    <StartFleetOfferCard placement="compare-wy-de-nv" />
+    <section class="card" style="margin: 24px 0;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;color:var(--slate-600,#475569);">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={canonicalPath} />
+  </div>
+</BaseLayout>

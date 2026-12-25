@@ -120,8 +120,44 @@ const payload = loadAllStates().map((s) => ({ slug: s.slug, name: s.name, domest
     <h2 id="embed-code-h">Copy embed code</h2>
     <p>Free for informational use on blogs, SBDC, library, association and business sites. Keep the "Powered by" attribution visible. Data is provided as is; see our <a href="/terms/">Terms of Use</a>. Raw data: <a href="/data/">/data/</a>.</p>
     <pre id="embed-snippet">&lt;iframe src="https://entityfeeindex.com/embed/?utm_source=embed&amp;utm_medium=widget&amp;subid=embed_host" title="EntityFeeIndex calculator" width="100%" height="600" style="border:0;border-radius:16px;max-width:760px" loading="lazy"&gt;&lt;/iframe&gt;
-&lt;p style="font-size:13px"&gt;Powered by &lt;a href="https://entityfeeindex.com/"&gt;EntityFeeIndex&lt;/a&gt;&lt;/p&gt;</pre>
+&lt;p style="font-size:13px"&gt;Powered by &lt;a href="https://entityfeeindex.com/" target="_blank" rel="noopener"&gt;EntityFeeIndex&lt;/a&gt;&lt;/p&gt;</pre>
     <button class="cc-embed-copy" type="button" data-copy="embed-snippet">Copy embed code</button>
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:24px 0" />
+    <h2 id="static-table-h">Copy Static HTML Rate Table (No iframe required)</h2>
+    <p>Publishing on Substack, Medium, WordPress.com, or a newsletter that strips <code>&lt;iframe&gt;</code> tags? Copy this lightweight inline-styled HTML benchmark table with verified EntityFeeIndex 2027 data:</p>
+    <pre id="static-table-snippet">&lt;table style=&quot;width:100%;border-collapse:collapse;font-family:system-ui,-apple-system,sans-serif;font-size:14px;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr style=&quot;background:#0f172a;color:#ffffff;text-align:left;&quot;&gt;
+      &lt;th style=&quot;padding:8px 10px;&quot;&gt;State&lt;/th&gt;
+      &lt;th style=&quot;padding:8px 10px;&quot;&gt;Formation&lt;/th&gt;
+      &lt;th style=&quot;padding:8px 10px;&quot;&gt;Periodic Report&lt;/th&gt;
+      &lt;th style=&quot;padding:8px 10px;&quot;&gt;Annual Tax&lt;/th&gt;
+      &lt;th style=&quot;padding:8px 10px;&quot;&gt;5-Yr Statutory Total&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;Arizona&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$50&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$0 (none)&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$0&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;$50&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;background:#f8fafc;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;Texas&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$300&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$0 (annual)&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$0 (&amp;lt;$2.65M)&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;$300&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;Wyoming&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$100&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$60/yr&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$0&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;$340&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;background:#f8fafc;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;Nevada&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$425&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$350/yr&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$0&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;$1,825&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;Delaware&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$110&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$0 (none)&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$400/yr&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;$2,110&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr style=&quot;border-bottom:1px solid #e2e8f0;background:#f8fafc;&quot;&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;California&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$70&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$20/2 yrs&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;$800/yr&lt;/td&gt;&lt;td style=&quot;padding:8px 10px;&quot;&gt;&lt;strong&gt;$4,130&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p style=&quot;font-size:12px;color:#475569;margin-top:6px;&quot;&gt;
+  Source: &lt;a href=&quot;https://entityfeeindex.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;EntityFeeIndex 2027 LLC Fee Dataset&lt;/a&gt; (verified official public schedules).
+&lt;/p&gt;</pre>
+    <button class="cc-embed-copy" type="button" data-copy="static-table-snippet">Copy static HTML table</button>
+
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:24px 0" />
+    <h2 id="cite-data-h">Cite This Data</h2>
+    <p>Journalists, CPAs, SBDCs, and researchers may cite the 2027 US LLC Statutory Fee Dataset freely with attribution:</p>
+    <pre id="cite-html-snippet">Source: &lt;a href=&quot;https://entityfeeindex.com/data/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;EntityFeeIndex (Cane Capital LLC), 2027 US LLC Statutory Fee Dataset&lt;/a&gt; (verified Dec 2026).</pre>
+    <pre id="cite-plain-snippet">Source: EntityFeeIndex (Cane Capital LLC), 2027 US LLC Statutory Fee Dataset, verified Dec 2026 — https://entityfeeindex.com/data/</pre>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+      <button class="cc-embed-copy" type="button" data-copy="cite-html-snippet">Copy HTML Citation</button>
+      <button class="cc-embed-copy" type="button" data-copy="cite-plain-snippet">Copy Plain-Text Citation</button>
+    </div>
     <p class="legal">© 2026 Cane Capital LLC. All rights reserved. · <a href="/">EntityFeeIndex.com</a> · <a href="/privacy/">Privacy</a> · <a href="/disclosure/">Disclosure</a></p>
   </section>
 
@@ -160,11 +196,15 @@ const payload = loadAllStates().map((s) => ({ slug: s.slug, name: s.name, domest
     st.addEventListener('change', render); yr.addEventListener('change', render);
     render();
 
-    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
-      const t = document.getElementById(b.getAttribute('data-copy')).textContent;
-      try { await navigator.clipboard.writeText(t); b.textContent = 'Copied!'; } catch (e) { b.textContent = 'Select the code and copy'; }
-      setTimeout(() => { b.textContent = 'Copy embed code'; }, 2000);
-    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => {
+      const orig = b.textContent;
+      b.addEventListener('click', async () => {
+        const el = document.getElementById(b.getAttribute('data-copy'));
+        const t = el ? el.textContent : '';
+        try { await navigator.clipboard.writeText(t); b.textContent = 'Copied!'; } catch (e) { b.textContent = 'Select the code and copy'; }
+        setTimeout(() => { b.textContent = orig; }, 2000);
+      });
+    });
   </script>
   <!-- Google Ads: outbound affiliate/partner link clicks -> gtag event "partner_affiliate_click" {partner_name, site}; also "conversion" once GOOGLE_ADS_PARTNER_CLICK_SEND_TO carries a label. Runs alongside the Microsoft UET click hooks and does not modify them. -->
   <script is:inline>
