@@ -1,4 +1,5 @@
 ---
+import KitNewsletter from '../components/KitNewsletter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AffiliateCtaGrid from '../components/AffiliateCtaGrid.astro';
 import NextSteps from '../components/NextSteps.astro';
@@ -329,5 +330,6 @@ const clientData = JSON.stringify({
     <DoolaOfferBanner placement="llc_vs_s_corp" />
   </div>
 
+  <KitNewsletter contained />
   <NextSteps />
 </BaseLayout>
