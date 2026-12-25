@@ -11,6 +11,7 @@ import Form5472OfferCard from '../components/Form5472OfferCard.astro';
 import StartFleetOfferCard from '../components/StartFleetOfferCard.astro';
 import HarborOfferCard from '../components/HarborOfferCard.astro';
 import LegalZoomOfferCard from '../components/LegalZoomOfferCard.astro';
+import KitResultCapture from '../components/KitResultCapture.astro';
 
 export function getStaticPaths() {
   const states = loadAllStates();
@@ -191,6 +192,7 @@ const jsonLd = [
         <div class="cb-stack" aria-hidden="true"></div>
         <div class="cb-legend"></div>
         <div class="cb-note">Share of the total shown in the table above for the selected filing type, horizon and registered agent option.</div>
+        <KitResultCapture uid="state" />
       </div>
 
   <script is:inline define:vars={{ cbCfg: {"id": "efi-state", "type": "stack", "money": true, "items": [{"label": "Formation / qualification filing", "sel": "#row-filing-val", "color": "#0b1f33"}, {"label": "Initial mandatory filing", "sel": "#row-init-val", "color": "#4338ca"}, {"label": "Recurring SOS reports", "sel": "#row-rep-val", "color": "#6366f1"}, {"label": "Franchise / entity tax", "sel": "#row-tax-val", "color": "#a5b4fc"}, {"label": "Registered agent service", "sel": "#row-ra-val", "color": "#94a3b8"}]} }}>

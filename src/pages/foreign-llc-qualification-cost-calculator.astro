@@ -10,6 +10,7 @@ import StartFleetOfferCard from '../components/StartFleetOfferCard.astro';
 import HarborOfferCard from '../components/HarborOfferCard.astro';
 import LegalZoomOfferCard from '../components/LegalZoomOfferCard.astro';
 import { loadAllStates, calculateStatutoryCost, formatUsd } from '../lib/data';
+import KitResultCapture from '../components/KitResultCapture.astro';
 
 const states = loadAllStates().sort((a, b) => a.name.localeCompare(b.name));
 const canonicalPath = '/foreign-llc-qualification-cost-calculator/';
@@ -245,6 +246,7 @@ const clientStates = JSON.stringify(states.map((s) => ({
             </tbody>
           </table>
         </div>
+        <KitResultCapture uid="foreign" />
       </div>
     </div>
   </section>

@@ -17,7 +17,7 @@ export const GET: APIRoute = () => {
     '/disclosure/',
     '/privacy/',
     '/terms/',
-    '/data/', '/compare/northwest-vs-zenbusiness/', '/compare/northwest-vs-bizee/', '/updates/',
+    '/data/', '/compare/northwest-vs-zenbusiness/', '/compare/northwest-vs-bizee/', '/updates/', '/advertise/',
     '/embed/',
     '/llc-vs-s-corp-cost-calculator/',
     '/foreign-llc-qualification-cost-calculator/'

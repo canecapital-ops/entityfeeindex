@@ -8,8 +8,10 @@ import DbiOfferCard from '../components/DbiOfferCard.astro';
 import Form5472OfferCard from '../components/Form5472OfferCard.astro';
 import StartFleetOfferCard from '../components/StartFleetOfferCard.astro';
 import LegalZoomOfferCard from '../components/LegalZoomOfferCard.astro';
+import KitNewsletter from '../components/KitNewsletter.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
 import TalkingShort from '../components/TalkingShort.astro';
+import KitResultCapture from '../components/KitResultCapture.astro';
 
 const states = loadAllStates();
 const stateRows = states.map((s) => {
@@ -60,6 +62,8 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  <KitNewsletter contained featured />
 
   <LatestUpdates />
 
@@ -131,6 +135,7 @@ const jsonLd = [
         <div id="tco-verdict" class="callout-warn" style="font-size:0.93rem;">
           <strong>Foreign Qualification Trap Cost:</strong> Forming in Delaware while operating in Texas costs <strong class="tabular" id="trap-delta">$3,185 more</strong> over 5 years in statutory fees and dual registered agent costs.
         </div>
+      <KitResultCapture uid="home" />
       </div>
     </div>
   </section>
