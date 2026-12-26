@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadAffiliates, loadAllStates } from '../../lib/data';
-import { buildOutboundUrl } from '../../lib/affiliate';
+import { buildOutboundUrl, TAILOR_BRANDS_FTC_LINE } from '../../lib/affiliate';
 import { LEGALZOOM_AFFILIATE_URL, HARBOR_AFFILIATE_URL } from '../../config/affiliates';
 import LegalZoomOfferCard from '../../components/LegalZoomOfferCard.astro';
 import HarborOfferCard from '../../components/HarborOfferCard.astro';
@@ -10,7 +10,10 @@ import NextSteps from '../../components/NextSteps.astro';
 
 const affiliates = loadAffiliates();
 const v: Record<string, any> = Object.fromEntries(affiliates.vendors.map((x: any) => [x.id, x]));
-const tbUrl = buildOutboundUrl(v['tailor-brands'], { page: 'lz_harbor_tb', placement: 'compare_table' }, affiliates.subIdParam);
+const tbLink = buildOutboundUrl(v['tailor-brands'], { page: 'lz_harbor_tb', placement: 'compare_table' }, affiliates.subIdParam);
+// buildOutboundUrl returns { href, subId, isTracked }; use the verified Tailor Brands HasOffers URL string.
+const TB_TRACKING_URL = 'https://tailorbrands.go2cloud.org/aff_c?offer_id=25&aff_id=10313';
+const tbUrl = tbLink.href && tbLink.href.startsWith('https://tailorbrands.go2cloud.org/') ? tbLink.href : TB_TRACKING_URL;
 const states = loadAllStates();
 const featuredStates = states.filter((s: any) => ['wyoming', 'delaware', 'nevada', 'texas', 'california', 'florida'].includes(s.slug));
 const canonicalPath = '/compare/legalzoom-vs-harbor-compliance-vs-tailor-brands/';
@@ -81,7 +84,7 @@ const jsonLd = [
             <tr><td><strong>Published Pricing (Verified Repo Data)</strong></td><td>Packages &amp; compliance tiers quoted on LegalZoom&rsquo;s compliance portal (+ state fees)</td><td>Registered agent &amp; compliance packages quoted on Harbor Compliance&rsquo;s site (+ state fees)</td><td>{v['tailor-brands'].formationLabel}; Registered Agent add-on ${v['tailor-brands'].raRenewalAnnual}/yr</td></tr>
             <tr><td><strong>Best Fit</strong></td><td>Founders wanting a single compliance hub for annual reports, amendments, and business licenses</td><td>Multi-state LLCs, foreign qualifications, and operators prioritizing registered agent compliance</td><td>{v['tailor-brands'].bestFor}</td></tr>
             <tr><td><strong>Statutory State Fees</strong></td><td>Pass-through (identical by state)</td><td>Pass-through (identical by state)</td><td>Pass-through (identical by state)</td></tr>
-            <tr><td><strong>Check Current Packages</strong></td><td><a href={LEGALZOOM_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="legalzoom">View LegalZoom Compliance &rarr;</a></td><td><a href={HARBOR_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="harbor">View Harbor Compliance &rarr;</a></td><td><a href={tbUrl} target="_blank" rel="noopener sponsored" data-affiliate="tailor-brands">{v['tailor-brands'].ctaLabel} &rarr;</a></td></tr>
+            <tr><td><strong>Check Current Packages</strong></td><td><a href={LEGALZOOM_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="legalzoom">View LegalZoom Compliance &rarr;</a></td><td><a href={HARBOR_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="harbor">View Harbor Compliance &rarr;</a></td><td><a href={tbUrl} target="_blank" rel="sponsored noopener noreferrer" data-affiliate="tailor_brands" data-cta-slot="compare-table">{v['tailor-brands'].ctaLabel} &rarr;</a><div class="tailor-brands-affiliate-disclosure" style="font-size:0.76rem;line-height:1.45;color:var(--slate-600,#475569);margin-top:6px;">Affiliate link. {TAILOR_BRANDS_FTC_LINE} <a href="/disclosure/">Affiliate disclosure</a></div></td></tr>
           </tbody>
         </table>
       </div>
@@ -96,12 +99,12 @@ const jsonLd = [
           <tbody>
             {featuredStates.map((s: any) => (
               <tr>
-                <td><strong>{s.stateName}</strong></td>
+                <td><strong>{s.name}</strong></td>
                 <td>${s.domesticFormationFee}</td>
                 <td>${s.foreignQualificationFee}</td>
                 <td>${s.reportFee} ({s.reportFrequency})</td>
                 <td>${s.annualFranchiseOrMinTax}/yr</td>
-                <td><a href={`/${s.slug}-llc-cost-calculator/`}>{s.stateCode} Calculator &rarr;</a></td>
+                <td><a href={`/${s.slug}-llc-cost-calculator/`}>{s.code} Calculator &rarr;</a></td>
               </tr>
             ))}
           </tbody>

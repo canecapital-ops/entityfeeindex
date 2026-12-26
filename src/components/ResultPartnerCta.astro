@@ -1,0 +1,97 @@
+---
+// In-result partner CTA card (Dec 25, 2026): rendered INSIDE the state LLC calculator results box.
+// Primary = Tailor Brands LLC formation (ready-to-buy formation checkout). Secondary/additive =
+// StartFleet, doola, LegalZoom (LLC formation deep link) and Harbor Compliance. Never gates the calculator.
+import { loadAffiliates } from '../lib/data';
+import { buildOutboundUrl, TAILOR_BRANDS_FTC_LINE } from '../lib/affiliate';
+import {
+  STARTFLEET_AFFILIATE_URL, isStartFleetLive,
+  DOOLA_AFFILIATE_URL, isDoolaLive,
+  LEGALZOOM_AFFILIATE_URL, isLegalZoomLive,
+  HARBOR_AFFILIATE_URL, isHarborLive
+} from '../config/affiliates';
+
+interface Props { stateSlug: string; stateName: string; stateCode: string }
+const { stateSlug, stateName, stateCode } = Astro.props;
+const affiliates = loadAffiliates();
+const tb = affiliates.vendors.find((v: any) => v.id === 'tailor-brands') as any;
+const tbLink = tb ? buildOutboundUrl(tb, { page: 'state_calculator', placement: 'result_primary', state: stateSlug }, affiliates.subIdParam) : null;
+const tbHref = tbLink && tbLink.href.startsWith('https://tailorbrands.go2cloud.org/')
+  ? tbLink.href
+  : 'https://tailorbrands.go2cloud.org/aff_c?offer_id=25&aff_id=10313';
+const secondary = [
+  isStartFleetLive() && { id: 'startfleet', name: 'StartFleet', note: 'Founders outside the U.S.', href: STARTFLEET_AFFILIATE_URL.trim() },
+  isDoolaLive() && { id: 'doola', name: 'doola', note: 'Formation + compliance', href: DOOLA_AFFILIATE_URL.trim() },
+  isLegalZoomLive() && { id: 'legalzoom', name: 'LegalZoom', note: 'LLC formation', href: LEGALZOOM_AFFILIATE_URL.trim() },
+  isHarborLive() && { id: 'harbor', name: 'Harbor Compliance', note: 'Registered agent', href: HARBOR_AFFILIATE_URL.trim() }
+].filter(Boolean) as { id: string; name: string; note: string; href: string }[];
+---
+{tb && (
+<div class="rpc" data-result-partner-cta="entity">
+  <div class="rpc-primary">
+    <div class="rpc-kicker">Next step &middot; LLC formation partner</div>
+    <p class="rpc-title">Form your {stateName} LLC with Tailor Brands</p>
+    <p class="rpc-text">
+      Your estimated <span data-rpc-horizon>5-Year</span>{" "}{stateName} total is <strong data-rpc-total></strong>, including <strong>{stateCode}</strong> statutory fees paid to the state.
+      Tailor Brands formation starts at {tb.formationLabel || '$0 + state fee'}; state fees are the same whichever provider you use.
+    </p>
+    <a
+      class="btn rpc-btn tailor-brands-affiliate-cta"
+      href={tbHref}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      data-affiliate="tailor_brands"
+      data-cta-slot="result-primary"
+      data-page="state_calculator"
+    >{tb.ctaLabel || 'Check Tailor Brands'} &rarr;</a>
+    <p class="rpc-disc tailor-brands-affiliate-disclosure">Affiliate link. {TAILOR_BRANDS_FTC_LINE} <a href="/disclosure/">Affiliate disclosure</a></p>
+  </div>
+  {secondary.length > 0 && (
+    <div class="rpc-secondary">
+      <p class="rpc-secondary-label">Other formation &amp; compliance partners</p>
+      <ul class="rpc-list">
+        {secondary.map((p) => (
+          <li>
+            <a href={p.href} target="_blank" rel="sponsored noopener noreferrer" data-affiliate={p.id} data-cta-slot="result-secondary">
+              {p.name} <span>{p.note}</span> &rarr;
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="rpc-disc">Affiliate links: Cane Capital LLC may earn a commission if you buy through these links, at no extra cost to you.</p>
+    </div>
+  )}
+</div>
+)}
+<style>
+.rpc{margin:16px 0 4px;border:1px solid #c7d2fe;border-radius:12px;overflow:hidden;background:#fff}
+.rpc-primary{padding:16px 18px;background:linear-gradient(135deg,#eef2ff 0%,#fff 70%);border-left:5px solid #4338ca}
+.rpc-kicker{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#3730a3}
+.rpc-title{margin:6px 0 6px;font-size:1.08rem;font-weight:800;color:#0b1220;line-height:1.3}
+.rpc-text{margin:0 0 12px;font-size:.9rem;line-height:1.5;color:#334155}
+.rpc-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:420px;padding:12px 18px;border-radius:10px;background:#4338ca;color:#fff!important;font-weight:800;font-size:.98rem;text-decoration:none!important;border:0}
+.rpc-btn:hover{background:#3730a3}
+.rpc-disc{margin:8px 0 0;font-size:.76rem;line-height:1.45;color:#475569}
+.rpc-disc a{color:#475569;text-decoration:underline}
+.rpc-secondary{padding:12px 18px 14px;border-top:1px solid #e2e8f0;background:#f8fafc}
+.rpc-secondary-label{margin:0 0 8px;font-size:.78rem;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.05em}
+.rpc-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rpc-list a{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;font-weight:700;font-size:.86rem;text-decoration:none;min-height:40px}
+.rpc-list a span{font-weight:500;color:#475569;font-size:.78rem}
+</style>
+<script is:inline>
+(function(){
+  function sync(){
+    var box=document.querySelector('[data-result-partner-cta="entity"]'); if(!box) return;
+    var t=document.getElementById('out-grand-n'); var h=document.getElementById('lbl-grand-n');
+    var out=box.querySelector('[data-rpc-total]'); var ho=box.querySelector('[data-rpc-horizon]');
+    if(out && t) out.textContent=(t.textContent||'').trim();
+    if(ho && h){ var m=(h.textContent||'').match(/^\s*(\d+-Year)/); if(m) ho.textContent=m[1]; }
+  }
+  function start(){
+    sync();
+    ['out-grand-n','lbl-grand-n'].forEach(function(id){ var el=document.getElementById(id); if(el && window.MutationObserver){ new MutationObserver(sync).observe(el,{childList:true,characterData:true,subtree:true}); } });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>

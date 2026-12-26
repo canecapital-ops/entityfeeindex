@@ -12,6 +12,7 @@ import StartFleetOfferCard from '../components/StartFleetOfferCard.astro';
 import HarborOfferCard from '../components/HarborOfferCard.astro';
 import LegalZoomOfferCard from '../components/LegalZoomOfferCard.astro';
 import KitResultCapture from '../components/KitResultCapture.astro';
+import ResultPartnerCta from '../components/ResultPartnerCta.astro';
 
 export function getStaticPaths() {
   const states = loadAllStates();
@@ -192,6 +193,7 @@ const jsonLd = [
         <div class="cb-stack" aria-hidden="true"></div>
         <div class="cb-legend"></div>
         <div class="cb-note">Share of the total shown in the table above for the selected filing type, horizon and registered agent option.</div>
+        <ResultPartnerCta stateSlug={state.slug} stateName={state.name} stateCode={state.code} />
         <KitResultCapture uid="state" />
       </div>
 

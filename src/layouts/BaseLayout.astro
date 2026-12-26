@@ -398,6 +398,8 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
           for (var i = 0; i < EXCLUDE_HOSTS.length; i++) { if (endsWith(h, EXCLUDE_HOSTS[i])) return null; }
           if (endsWith(h, 'go2cloud.org')) return 'aff_sub';
           if (endsWith(h, 'trackdesk.com') || (endsWith(h, 'handoff.ai') && u.searchParams.has('linkId'))) return 'external_cid';
+          // LegalZoom's Impact link forwards "sharedid" (not "subId1") to the landing URL (verified Dec 25, 2026).
+          if (h === 'impact.legalzoom.com') return 'sharedid';
           if (endsWith(h, 'pxf.io') || endsWith(h, 'sjv.io') || endsWith(h, 'impact.com') || h.indexOf('impact.') === 0 || h.indexOf('.impact.') !== -1) return 'subId1';
           if (endsWith(h, 'awin1.com')) return 'clickref';
           var cj = ['anrdoezrs.net', 'dpbolvw.net', 'tkqlhce.com', 'jdoqocy.com', 'kqzyfj.com'];

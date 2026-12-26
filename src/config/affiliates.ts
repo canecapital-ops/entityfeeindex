@@ -88,7 +88,11 @@ export function isHarborLive(): boolean {
 // Clicks fire Microsoft UET custom event "legalzoom_affiliate_click" (listener in BaseLayout).
 // Keep the URL verbatim; no data-partner attribute (keeps cc_ref from being appended). Never publish commission rates.
 // ---------------------------------------------------------------------------
-export const LEGALZOOM_AFFILIATE_URL = "https://impact.legalzoom.com/c/8492587/2842469/26746";
+// Dec 25, 2026 (MOG-110): deep-link the same approved Impact ad to LegalZoom's LLC formation page via Impact's
+// "u=" destination override. Verified with browser-UA curl: HTTP 200 on
+// legalzoom.com/business/business-formation/llc-overview.html with irclickid, irpid=8492587, ir_adid=2842469 kept.
+// Impact forwards "sharedid" (not "subId1") to the landing URL, so the click-ID script sets sharedid for this host.
+export const LEGALZOOM_AFFILIATE_URL = "https://impact.legalzoom.com/c/8492587/2842469/26746?u=https%3A%2F%2Fwww.legalzoom.com%2Fbusiness%2Fbusiness-formation%2Fllc-overview.html";
 
 export function isLegalZoomLive(): boolean {
   return LEGALZOOM_AFFILIATE_URL.trim() !== "" && isHttps(LEGALZOOM_AFFILIATE_URL);
