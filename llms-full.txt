@@ -1,0 +1,103 @@
+# EntityFeeIndex — full benchmark summary for AI retrieval
+
+> EntityFeeIndex publishes free, ungated calculators for statutory US LLC formation fees, foreign qualification fees, periodic/annual report fees and minimum franchise or entity taxes across 18 states, including first-year and 5-year statutory cost comparisons. Fees are verified against Secretary of State and state revenue agency schedules and dated.
+
+Publisher: Cane Capital LLC. Canonical site: https://entityfeeindex.com/. Dataset: EntityFeeIndex State LLC Fee Dataset (15 records). Last verified: 2026-12-20.
+
+## Methodology
+Fees are statutory Secretary of State / revenue agency fees as recorded in the EntityFeeIndex calculator data files. statutoryYear1DomesticUsd = domestic formation fee + initial report fee + annual franchise/minimum tax. statutory5YearDomesticUsd adds periodic report fees over years 2-5 (annual or biennial per state) and franchise/minimum tax for 5 years, using the same formula as the site calculator. Registered agent service fees, expedite fees and card convenience fees are excluded. Where a franchise/minimum tax depends on revenue, the value reflects the rule described in franchiseTaxNotes in the JSON.
+
+Primary sources only: figures are compiled from official government, agency or vendor pricing pages listed under Sources. Every record carries lastVerifiedDate. Rates change; confirm with the cited source.
+
+## License & citation
+Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.
+Suggested citation: EntityFeeIndex (2026). EntityFeeIndex State LLC Fee Dataset. Cane Capital LLC. https://entityfeeindex.com/data/
+
+## Benchmark data
+| State | Domestic formation | Foreign qualification | Report frequency | Periodic report fee | Annual franchise/min tax | Year-1 statutory | 5-year statutory | Last verified |
+|---|---|---|---|---|---|---|---|---|
+| Arizona | $50 | $150 | none | $0 | $0 | $50 | $50 | 2026-12-20 |
+| California | $70 | $70 | biennial | $20 | $800 | $890 | $4,130 | 2026-12-20 |
+| Colorado | $50 | $100 | annual | $25 | $0 | $50 | $150 | 2026-12-20 |
+| Delaware | $110 | $200 | none | $0 | $400 | $510 | $2,110 | 2026-12-20 |
+| Florida | $125 | $125 | annual | $138.75 | $0 | $125 | $680 | 2026-12-20 |
+| Georgia | $100 | $225 | annual | $50 | $0 | $100 | $300 | 2026-12-20 |
+| Illinois | $150 | $150 | annual | $75 | $0 | $150 | $450 | 2026-12-20 |
+| Nevada | $425 | $425 | annual | $350 | $0 | $425 | $1,825 | 2026-12-20 |
+| New York | $200 | $250 | biennial | $9 | $25 | $275 | $393 | 2026-12-20 |
+| North Carolina | $125 | $250 | annual | $200 | $0 | $125 | $925 | 2026-12-20 |
+| Ohio | $99 | $99 | none | $0 | $0 | $99 | $99 | 2026-12-20 |
+| Pennsylvania | $125 | $250 | annual | $7 | $0 | $125 | $153 | 2026-12-20 |
+| Texas | $300 | $750 | annual | $0 | $0 | $300 | $300 | 2026-12-20 |
+| Washington | $200 | $200 | annual | $70 | $0 | $210 | $490 | 2026-12-20 |
+| Wyoming | $100 | $150 | annual | $60 | $0 | $100 | $340 | 2026-12-20 |
+
+## Calculators
+- Arizona LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/arizona-llc-cost-calculator/
+- California LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/california-llc-cost-calculator/
+- Colorado LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/colorado-llc-cost-calculator/
+- Delaware LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/delaware-llc-cost-calculator/
+- Florida LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/florida-llc-cost-calculator/
+- Georgia LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/georgia-llc-cost-calculator/
+- Illinois LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/illinois-llc-cost-calculator/
+- Nevada LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/nevada-llc-cost-calculator/
+- New York LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/new-york-llc-cost-calculator/
+- North Carolina LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/north-carolina-llc-cost-calculator/
+- Ohio LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/ohio-llc-cost-calculator/
+- Pennsylvania LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/pennsylvania-llc-cost-calculator/
+- Texas LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/texas-llc-cost-calculator/
+- Washington LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/washington-llc-cost-calculator/
+- Wyoming LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/wyoming-llc-cost-calculator/
+- Michigan LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/michigan-llc-cost-calculator/
+- New Jersey LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/new-jersey-llc-cost-calculator/
+- Virginia LLC Cost Calculator (2026) — Domestic, Foreign Qual & 5-Year SOS Fees: https://entityfeeindex.com/virginia-llc-cost-calculator/
+- LLC vs S-Corp Tax Savings & Filing Cost Calculator (2026) — Self-Employment Tax vs Payroll: https://entityfeeindex.com/llc-vs-s-corp-cost-calculator/
+- Foreign LLC Qualification Cost Calculator (2026) — Home State + Foreign State Fees: https://entityfeeindex.com/foreign-llc-qualification-cost-calculator/
+
+## Comparisons
+- Northwest vs. Tailor Brands vs. Firstbase vs. Bizee (2026 LLC & RA Cost Matrix): https://entityfeeindex.com/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/
+
+## Downloads & tools
+- Dataset page: https://entityfeeindex.com/data/
+- JSON: https://entityfeeindex.com/data/llc-fee-dataset.json
+- CSV: https://entityfeeindex.com/data/llc-fee-dataset.csv
+- Embeddable calculator: https://entityfeeindex.com/embed/
+- Short index: https://entityfeeindex.com/llms.txt
+
+## Sources
+- Arizona Corporation Commission — LLC Fee Schedule & Formation Portal: https://azcc.gov/corporations
+- Arizona Revised Statutes § 29-3201 — LLC Formation: https://www.azleg.gov/ars/29/03201.htm
+- California Franchise Tax Board — LLC $800 Annual Tax & Gross Receipts Fee: https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html
+- California Secretary of State — Domestic & Foreign LLC Forms: https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-foreign-out-state-or-out-country
+- Colorado Secretary of State — Business Organizations Fee Schedule ($50 / $100 / $25): https://www.sos.state.co.us/pubs/info_center/fees/business.html
+- Delaware Division of Corporations — How to Form a New Business Entity: https://corp.delaware.gov/howtoform/
+- Delaware Division of Corporations — LLC/LP/GP Annual Tax Instructions ($400): https://corp.delaware.gov/alt-entitytaxinstructions/
+- Florida Division of Corporations (Sunbiz) — LLC Annual Report ($138.75) & $400 Late Fee: https://efile.sunbiz.org/llc_ar_help.html
+- Florida Division of Corporations (Sunbiz) — LLC Articles of Organization Fees: https://efile.sunbiz.org/llc_filing_help.html
+- Georgia Secretary of State — Corporations Division eCorp Portal: https://ecorp.sos.ga.gov/
+- Georgia.gov — Renew an LLC (April 1 Deadline & $25 Late Fee): https://georgia.gov/renew-llc
+- Illinois Compiled Statutes — 805 ILCS 180/50-10 LLC Statutory Fee Schedule: https://law.justia.com/codes/illinois/chapter-805/act-805-ilcs-180/article-50/
+- Illinois Secretary of State — LLC Online Formation & Annual Report Portal: https://www.ilsos.gov/departments/business_services/annual_reports/llc_instructions.html
+- Nevada Secretary of State — Business Entity Fee Schedule: https://www.nvsos.gov/sos/businesses/commercial-recordings/forms-fees
+- Nevada Secretary of State — Limited Liability Company Filing & Fee Portal: https://www.nvsos.gov/sos/businesses/start-a-business/limited-liability-company
+- New York Department of State — Foreign LLC Application for Authority: https://dos.ny.gov/application-authority-foreign-limited-liability-company
+- New York Department of State — Official LLC Fee Schedule: https://dos.ny.gov/fee-schedules
+- North Carolina Secretary of State — Annual Report Due Dates: https://www.sosnc.gov/divisions/Business_Registration/annual_report_due_dates
+- North Carolina Secretary of State — LLC Statutory Fee Schedule ($125 / $250 / $200): https://www.sosnc.gov/fees/by_title/_Business_Registration_Limited_liability_companies
+- Ohio Secretary of State — Business Filing Forms & Fee Schedule ($99 Domestic & Foreign): https://www.ohiosos.gov/business/business-filing-forms
+- Pennsylvania Department of State — Annual Reports ($7 Fee & Sept 30 LLC Deadline): https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports.html
+- Pennsylvania Department of State — Business Fees & Payments: https://www.pa.gov/agencies/dos/resources/business-resources/fees-and-payments.html
+- Texas Comptroller — 2026 Franchise Tax Report Forms & $2.65M Threshold: https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php
+- Texas Secretary of State — Form 205 LLC Certificate of Formation Instructions: https://www.sos.state.tx.us/corp/instructions/205.shtml
+- Washington Secretary of State — Official Fee Schedule ($180/$200 Formation, $70 Annual Report): https://www.sos.wa.gov/corporations-charities/frequently-asked-questions-faqs/fee-scheduleexpedited-service
+- Washington Secretary of State — Online Annual Report Filing: https://www.sos.wa.gov/corporations-charities/business-entities
+- Wyoming Secretary of State — Business Division Portal: https://sos.wyo.gov/Business/Default.aspx
+- Wyoming Secretary of State — Business Filing Fee Schedule: https://sos.wyo.gov/Business/docs/BusinessFees-Effective-07.01.2021.pdf
+
+© 2026 Cane Capital LLC. All rights reserved. Informational estimates only; not legal, tax, financial, insurance or regulatory advice.
+
+## Updates & comparisons
+- Updates index and latest primary-source brief (2026–2027 State LLC Filing & Annual Report Fee Benchmarks, 2026-12-20): https://entityfeeindex.com/updates/
+- Northwest vs. Bizee (2026) comparison (2026-12-23): https://entityfeeindex.com/compare/northwest-vs-bizee/
+- Northwest vs. ZenBusiness (2026) comparison: https://entityfeeindex.com/compare/northwest-vs-zenbusiness/
+- RSS feed: https://entityfeeindex.com/feed.xml

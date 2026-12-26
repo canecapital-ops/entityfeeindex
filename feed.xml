@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>EntityFeeIndex Updates</title>
+    <link>https://entityfeeindex.com/updates/</link>
+    <atom:link href="https://entityfeeindex.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Primary-source regulatory and pricing updates, comparisons and open data from EntityFeeIndex, published by Cane Capital LLC.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 23 Dec 2026 02:00:00 -0600</lastBuildDate>
+    <copyright>Copyright 2026 Cane Capital LLC. All rights reserved.</copyright>
+    <item>
+      <title>Northwest vs. Bizee (2026) comparison</title>
+      <link>https://entityfeeindex.com/compare/northwest-vs-bizee/</link>
+      <guid isPermaLink="true">https://entityfeeindex.com/compare/northwest-vs-bizee/</guid>
+      <pubDate>Wed, 23 Dec 2026 02:00:00 -0600</pubDate>
+      <description>Primary-source head-to-head comparison of Northwest Registered Agent and Bizee: LLC formation fees ($39 vs. $0 Basic, plus state fees), first-year registered agent included by both, renewals at $125/yr vs. $149/yr, add-ons, and 5-year service cost ($539 vs. $596).</description>
+    </item>
+    <item>
+      <title>2026–2027 State LLC Filing and Annual Report Fee Benchmarks: 18-State Index</title>
+      <link>https://entityfeeindex.com/updates/#2026-2027-state-llc-filing-annual-report-fee-benchmarks</link>
+      <guid isPermaLink="true">https://entityfeeindex.com/updates/#2026-2027-state-llc-filing-annual-report-fee-benchmarks</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Primary-source benchmark of domestic LLC formation fees, annual report and franchise tax amounts, due dates and late penalties across 18 US states, verified December 2026, with 2027 compliance notes.</description>
+    </item>
+    <item>
+      <title>Northwest vs. ZenBusiness (2026) comparison</title>
+      <link>https://entityfeeindex.com/compare/northwest-vs-zenbusiness/</link>
+      <guid isPermaLink="true">https://entityfeeindex.com/compare/northwest-vs-zenbusiness/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Head-to-head comparison with verified pricing and best-fit guidance from EntityFeeIndex.</description>
+    </item>
+    <item>
+      <title>EntityFeeIndex State LLC Fee Dataset</title>
+      <link>https://entityfeeindex.com/data/</link>
+      <guid isPermaLink="true">https://entityfeeindex.com/data/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Open, machine-readable primary-source dataset from EntityFeeIndex (JSON and CSV).</description>
+    </item>
+  </channel>
+</rss>
