@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { loadAllStates } from '../lib/data';
 
+// /embed/ is intentionally excluded: it is noindex,follow (iframe embed widget), and listing it
+// in sitemap.xml triggers Search Console "Submitted URL marked 'noindex'" errors.
 export const GET: APIRoute = () => {
   const baseUrl = 'https://entityfeeindex.com';
   const states = loadAllStates();
@@ -18,7 +20,6 @@ export const GET: APIRoute = () => {
     '/privacy/',
     '/terms/',
     '/data/', '/compare/northwest-vs-zenbusiness/', '/compare/northwest-vs-bizee/', '/updates/', '/advertise/',
-    '/embed/',
     '/llc-vs-s-corp-cost-calculator/',
     '/foreign-llc-qualification-cost-calculator/'
   ];
