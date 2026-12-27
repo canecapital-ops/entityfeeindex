@@ -52,6 +52,32 @@
   <noscript>
   <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=10661076&fmt=gif" />
   </noscript>
+  <!-- Microsoft Clarity zzpmoxasr6 (session insights; project masking mode Strict). Official Microsoft Clarity snippet, loaded only when the browser does not send Global Privacy Control, matching the Google tag consent default and the LinkedIn Insight Tag. All form inputs are additionally marked data-clarity-mask="True". -->
+  <script>
+  (function(){
+    var gpc = false;
+    try { gpc = navigator.globalPrivacyControl === true; } catch (e) {}
+    if (gpc) return;
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zzpmoxasr6");
+    var SEL = "input, textarea, select, [contenteditable]";
+    function maskAll(root) {
+      try {
+        if (root.nodeType === 1 && root.matches(SEL)) root.setAttribute("data-clarity-mask", "True");
+        var els = root.querySelectorAll ? root.querySelectorAll(SEL) : [];
+        for (var i = 0; i < els.length; i++) els[i].setAttribute("data-clarity-mask", "True");
+      } catch (e) {}
+    }
+    function start() {
+      maskAll(document);
+      try { new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var a = ms[i].addedNodes; for (var j = 0; j < a.length; j++) maskAll(a[j]); } }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  })();
+  </script>
 </head> <body> <header class="site-header"> <div class="container header-inner"> <a href="/" class="brand"> <span class="brand-mark">EF</span> <span>EntityFeeIndex</span> </a> <nav class="nav-links" aria-label="Primary"> <a href="/#tco-comparator">5-Year TCO Tool</a> <a href="/#state-directory">State Fee Index</a> <a href="/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/">Vendor Matrix</a> <a href="/about/">Methodology</a> </nav> </div> </header>  <main>  <section class="hero"> <div class="container"> <h1>Support</h1> <p class="lead">Operated by Cane Capital LLC</p> </div> </section> <section class="section"> <div class="container"> <div class="card legal-doc"> <nav class="legal-nav" aria-label="Legal pages"><a href="/support/">Support</a><a href="/terms/">Terms of Use</a><a href="/privacy/">Privacy Policy</a><a href="/disclosure/">Legal &amp; Affiliate Disclosure</a></nav>
  <h2>Contact</h2>
  <p>EntityFeeIndex is published by <strong>Cane Capital LLC</strong>, a Nevada limited liability company. For help, email <a href="mailto:ops@hirecostindex.com">ops@hirecostindex.com</a>. Please include the page or tool you used, the inputs you entered, and what you expected to see. We aim to reply as promptly as we can.</p>
