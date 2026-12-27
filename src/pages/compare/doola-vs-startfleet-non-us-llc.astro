@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadAllStates } from '../../lib/data';
-import { DOOLA_AFFILIATE_URL, DOOLA_COUPON_CODE, STARTFLEET_AFFILIATE_URL, FORM5472_AFFILIATE_URL } from '../../config/affiliates';
+import { DOOLA_AFFILIATE_URL, DOOLA_COUPON_CODE, STARTFLEET_AFFILIATE_URL, FORM5472_AFFILIATE_URL, FORM5472_COUPON_CODE } from '../../config/affiliates';
 import DoolaOfferBanner from '../../components/DoolaOfferBanner.astro';
 import StartFleetOfferCard from '../../components/StartFleetOfferCard.astro';
 import Form5472OfferCard from '../../components/Form5472OfferCard.astro';
@@ -46,9 +46,9 @@ const jsonLd = [
           <thead><tr><th>Dimension</th><th>doola</th><th>StartFleet</th><th>5472Direct</th></tr></thead>
           <tbody>
             <tr><td><strong>Core Role</strong></td><td>US LLC formation, EIN, registered agent, bookkeeping &amp; tax compliance bundles</td><td>US LLC formation, registered agent, EIN &amp; bank-setup guidance for founders outside the US</td><td>Dedicated IRS Form 5472 + pro forma Form 1120 filing for foreign-owned single-member LLCs</td></tr>
-            <tr><td><strong>Partner Offer / Code</strong></td><td>Partner code <strong>{DOOLA_COUPON_CODE}</strong> (verify current package pricing on doola)</td><td>Direct international-founder onboarding (verify current package pricing on StartFleet)</td><td>Standalone annual Form 5472 filing service (verify current fee on 5472Direct)</td></tr>
+            <tr><td><strong>Partner Offer / Code</strong></td><td>Partner code <strong>{DOOLA_COUPON_CODE}</strong> (verify current package pricing on doola)</td><td>Direct international-founder onboarding (verify current package pricing on StartFleet)</td><td>5472Direct code <strong>{FORM5472_COUPON_CODE}</strong>: 10% off a new customer&rsquo;s first Form 5472 filing (verify current fee on 5472Direct)</td></tr>
             <tr><td><strong>Best Fit</strong></td><td>Non-US founders wanting bundled formation + ongoing US bookkeeping/tax workflow</td><td>Non-US founders wanting streamlined Wyoming/Delaware LLC formation + banking setup</td><td>Existing foreign-owned single-member LLCs needing clean standalone Form 5472 compliance</td></tr>
-            <tr><td><strong>Official Partner Link</strong></td><td><a href={DOOLA_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="doola">Check doola (Code {DOOLA_COUPON_CODE}) &rarr;</a></td><td><a href={STARTFLEET_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="startfleet">Explore StartFleet &rarr;</a></td><td><a href={FORM5472_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="5472direct">Visit 5472Direct &rarr;</a></td></tr>
+            <tr><td><strong>Official Partner Link</strong></td><td><a href={DOOLA_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="doola">Check doola (Code {DOOLA_COUPON_CODE}) &rarr;</a></td><td><a href={STARTFLEET_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="startfleet">Explore StartFleet &rarr;</a></td><td><a href={FORM5472_AFFILIATE_URL} target="_blank" rel="noopener sponsored" data-affiliate="5472direct">Visit 5472Direct (Code {FORM5472_COUPON_CODE}) &rarr;</a></td></tr>
           </tbody>
         </table>
       </div>

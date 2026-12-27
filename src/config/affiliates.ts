@@ -38,6 +38,10 @@ export const DBI_AFFILIATE_URL = "https://www.delawarebusinessincorporators.com/
 /** 5472Direct: IRS Form 5472 + pro forma 1120 filing for foreign-owned single-member US LLCs. */
 export const FORM5472_AFFILIATE_URL = "https://www.5472direct.com/?via=canecapital";
 
+// 5472Direct partner code (confirmed live by 5472Direct, Dec 27, 2026): new customers get 10% off their
+// first Form 5472 filing. Same string as the doola code, but a separate 5472Direct offer: always label it "5472Direct".
+export const FORM5472_COUPON_CODE = "ENTITYFEE10";
+
 function isHttps(u: string): boolean {
   try {
     return new URL(u.trim()).protocol === "https:";
