@@ -72,21 +72,7 @@ const selected = vendorIds
           >
             {vendor.ctaLabel} &rarr;
           </a>
-          ) : (
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer nofollow sponsored"
-            data-subid={link.subId}
-            data-vendor={vendor.id}
-            data-partner={vendor.id}
-            data-cta-slot="cta-card"
-            data-page={page}
-            class={vendor.id === 'northwest' ? 'btn btn-primary' : 'btn btn-navy'}
-          >
-            {vendor.ctaLabel} &rarr;
-          </a>
-          )}
+          ) : null}
           {tb && (
             <div class="tailor-brands-affiliate-disclosure" style="font-size:0.76rem; line-height:1.45; color:var(--slate-600); text-align:center;">
               Affiliate link. {TAILOR_BRANDS_FTC_LINE} <a href="/disclosure/" style="color:var(--slate-600);">Affiliate disclosure</a>

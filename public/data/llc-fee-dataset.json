@@ -432,10 +432,10 @@
         },
         {
           "name": "Pennsylvania Department of State — Business Fees & Payments",
-          "url": "https://www.pa.gov/agencies/dos/resources/business-resources/fees-and-payments.html"
+          "url": "https://www.pa.gov/agencies/dos/programs/business/fees-and-payments"
         }
       ],
-      "sourceUrls": "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports.html | https://www.pa.gov/agencies/dos/resources/business-resources/fees-and-payments.html",
+      "sourceUrls": "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports.html | https://www.pa.gov/agencies/dos/programs/business/fees-and-payments",
       "calculatorUrl": "https://entityfeeindex.com/pennsylvania-llc-cost-calculator/"
     },
     {
