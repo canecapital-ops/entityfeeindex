@@ -98,6 +98,7 @@ Suggested citation: EntityFeeIndex (2026). EntityFeeIndex State LLC Fee Dataset.
 
 ## Updates & comparisons
 - Updates index and latest primary-source brief (2026–2027 State LLC Filing & Annual Report Fee Benchmarks, 2026-12-20): https://entityfeeindex.com/updates/
+- doola vs. LegalZoom (2026) comparison (2026-12-28): https://entityfeeindex.com/compare/doola-vs-legalzoom/
 - Northwest vs. Bizee (2026) comparison (2026-12-23): https://entityfeeindex.com/compare/northwest-vs-bizee/
 - Northwest vs. ZenBusiness (2026) comparison: https://entityfeeindex.com/compare/northwest-vs-zenbusiness/
 - RSS feed: https://entityfeeindex.com/feed.xml

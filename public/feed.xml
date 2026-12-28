@@ -6,8 +6,15 @@
     <atom:link href="https://entityfeeindex.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Primary-source regulatory and pricing updates, comparisons and open data from EntityFeeIndex, published by Cane Capital LLC.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 02:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 02:00:00 -0600</lastBuildDate>
     <copyright>Copyright 2026 Cane Capital LLC. All rights reserved.</copyright>
+    <item>
+      <title>doola vs. LegalZoom (2026) comparison</title>
+      <link>https://entityfeeindex.com/compare/doola-vs-legalzoom/</link>
+      <guid isPermaLink="true">https://entityfeeindex.com/compare/doola-vs-legalzoom/</guid>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 -0600</pubDate>
+      <description>Primary-source head-to-head comparison of doola and LegalZoom: LLC formation plans (doola Starter $297/yr; LegalZoom Basic $0, Managed Service $249, Expert Service $299, plus state fees), registered agent pricing ($297/yr vs. $249/yr), EIN and operating agreement inclusions, and 5-year service cost ($1,485 vs. $1,245 excluding state fees).</description>
+    </item>
     <item>
       <title>Northwest vs. Bizee (2026) comparison</title>
       <link>https://entityfeeindex.com/compare/northwest-vs-bizee/</link>

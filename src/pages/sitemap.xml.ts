@@ -19,16 +19,17 @@ export const GET: APIRoute = () => {
     '/disclosure/',
     '/privacy/',
     '/terms/',
-    '/data/', '/compare/northwest-vs-zenbusiness/', '/compare/northwest-vs-bizee/', '/updates/', '/advertise/',
+    '/data/', '/compare/northwest-vs-zenbusiness/', '/compare/northwest-vs-bizee/', '/compare/doola-vs-legalzoom/', '/updates/', '/advertise/',
     '/llc-vs-s-corp-cost-calculator/',
     '/foreign-llc-qualification-cost-calculator/'
   ];
   const changed = ['/llc-vs-s-corp-cost-calculator/', '/foreign-llc-qualification-cost-calculator/'];
+  const changed28 = ['/', '/updates/', '/compare/doola-vs-legalzoom/'];
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map((u) => `  <url><loc>${baseUrl}${u}</loc><lastmod>${changed.includes(u) ? '2026-12-21' : lastmod}</lastmod></url>`),
+    ...urls.map((u) => `  <url><loc>${baseUrl}${u}</loc><lastmod>${changed28.includes(u) ? '2026-12-28' : changed.includes(u) ? '2026-12-21' : lastmod}</lastmod></url>`),
     '</urlset>'
   ].join('\n') + '\n';
 

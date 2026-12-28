@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadAllStates } from '../../lib/data';
+import { DOOLA_AFFILIATE_URL, DOOLA_COUPON_CODE, LEGALZOOM_AFFILIATE_URL } from '../../config/affiliates';
+import DoolaOfferBanner from '../../components/DoolaOfferBanner.astro';
+import NextSteps from '../../components/NextSteps.astro';
+const states = loadAllStates();
+const canonicalPath = '/compare/doola-vs-legalzoom/';
+const faqs = [
+  { q: "Is doola or LegalZoom cheaper to form an LLC?", a: "On day one, LegalZoom's Basic package is $0 + state filing fees, while doola Starter is $297/yr + state fees. The gap narrows once a registered agent is added: LegalZoom lists registered agent service at $249/year, while doola lists registered agent service as free with doola's formation service, and doola Starter includes the EIN and an operating agreement." },
+  { q: "Does doola or LegalZoom include a registered agent?", a: "doola lists Registered Agent Service as included in Starter and states that a registered agent is free with doola's Formation Service; doola's registered agent page lists $297 per year. LegalZoom's LLC packages list formation essentials, and LegalZoom lists registered agent services separately at $249/year, auto-renewing." },
+  { q: "What is the 5-year service cost excluding state fees?", a: "doola Starter: 5 × $297 = $1,485, counting the annual Starter plan price for each of five years. LegalZoom Basic plus LegalZoom registered agent: $0 + 5 × $249 = $1,245. That is a $240 difference in LegalZoom's favor over five years on service fees, before state fees and optional add-ons. doola Starter bundles the EIN, operating agreement, US mailing address and registered agent; LegalZoom Basic lists only the articles of organization filing, name check and a tax consult." }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://entityfeeindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://entityfeeindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "doola vs. LegalZoom (2026)", "item": "https://entityfeeindex.com/compare/doola-vs-legalzoom/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "doola vs. LegalZoom (2026)", "url": "https://entityfeeindex.com/compare/doola-vs-legalzoom/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" }, "citation": ["https://www.doola.com/pricing/", "https://www.doola.com/products/registered-agent/", "https://www.legalzoom.com/business/business-formation/llc-overview.html", "https://www.legalzoom.com/business/business-operations/registered-agent-overview.html"] }
+];
+---
+<BaseLayout title={"doola vs. LegalZoom (2026): LLC Formation, Registered Agent & 5-Year Cost | EntityFeeIndex"} description={"Primary-source head-to-head comparison of doola and LegalZoom: LLC formation plans (doola Starter $297/yr; LegalZoom Basic $0, Managed Service $249, Expert Service $299, plus state fees), registered agent pricing ($297/yr vs. $249/yr), EIN and operating agreement inclusions, and 5-year service cost. Verified December 28, 2026."} canonicalPath={canonicalPath} jsonLd={jsonLd}>
+
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>doola vs. LegalZoom</span></div>
+      <div class="badge-row"><span class="pill pill-verified">&#10003; Verified December 28, 2026 &middot; Official Pricing Pages</span></div>
+      <h1>doola vs. LegalZoom: LLC Formation &amp; Registered Agent Cost Compared</h1>
+      <p class="lead">Bundled annual formation plan vs. tiered formation packages plus a separate registered agent: published plan prices, what each entry plan includes, registered agent cost, and 5-year service cost, using prices published on each provider's official website. State fees are extra. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card table-wrap" style="padding:0;margin-bottom:24px;overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Feature</th><th>doola</th><th>LegalZoom</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Entry LLC formation plan</strong></td><td>Starter: $297/yr + state fees</td><td>Basic: $0 + state filing fees</td></tr>
+            <tr><td><strong>Higher formation tiers</strong></td><td>Tax and Compliance: $1,999/yr + state fees; Business-in-a-Box&trade;: $2,999/yr ($329/mo) + state fees</td><td>Managed Service: $249 + state filing fees; Expert Service: $299 + state filing fees</td></tr>
+            <tr><td><strong>Billing</strong></td><td>All plans billed annually</td><td>Formation packages priced per filing; Managed Service includes 30 days of business advisor service (auto-renews at $49/mo, cancel anytime); Expert Service includes 30 days of its professional team (auto-renews at $99/mo, cancel anytime)</td></tr>
+            <tr><td><strong>Included in entry plan</strong></td><td>EIN, LLC filed in 1&ndash;2 business days, guidance to apply for a U.S. bank account (via Mercury), U.S. mailing address, Registered Agent Service; operating agreement listed in doola's plan comparison</td><td>Company name check service, state filing (Articles of Organization), tax consult from 1-800Accountant</td></tr>
+            <tr><td><strong>EIN &amp; operating agreement</strong></td><td>Included in Starter</td><td>Included in Managed Service ($249) and Expert Service ($299); not listed for Basic</td></tr>
+            <tr><td><strong>Registered agent</strong></td><td>Included in Starter; doola states a registered agent is free with doola's Formation Service. Registered agent page lists $297 per year</td><td>$249/year, auto renews, cancel anytime; not listed among Basic package inclusions</td></tr>
+            <tr><td><strong>5-year service cost (excl. state fees)</strong></td><td class="num">$1,485 (5 &times; $297 Starter)</td><td class="num">$1,245 (Basic $0 + 5 &times; $249 registered agent)</td></tr>
+            <tr><td><strong>Partner link</strong></td>
+              <td><a class="btn btn-primary doola-affiliate-cta" style="padding:7px 12px;font-size:0.82rem;white-space:nowrap;" href={DOOLA_AFFILIATE_URL} data-affiliate="doola" target="_blank" rel="sponsored noopener noreferrer">See doola plans &rarr;</a><br /><span style="font-size:0.78rem;">Partner code {DOOLA_COUPON_CODE}</span></td>
+              <td><a class="btn btn-primary legalzoom-affiliate-cta" style="padding:7px 12px;font-size:0.82rem;white-space:nowrap;" href={LEGALZOOM_AFFILIATE_URL} data-affiliate="legalzoom" target="_blank" rel="sponsored noopener noreferrer">See LegalZoom LLC plans &rarr;</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.86rem;">Sources: <a href="https://www.doola.com/pricing/" target="_blank" rel="noopener">doola pricing</a>, <a href="https://www.doola.com/products/registered-agent/" target="_blank" rel="noopener">doola registered agent</a>, <a href="https://www.legalzoom.com/business/business-formation/llc-overview.html" target="_blank" rel="noopener">LegalZoom LLC formation</a> and <a href="https://www.legalzoom.com/business/business-operations/registered-agent-overview.html" target="_blank" rel="noopener">LegalZoom registered agent</a>, read December 28, 2026. Partner links are affiliate links. See also <a href="/compare/doola-vs-startfleet-non-us-llc/">doola vs. StartFleet for non-US founders</a> and <a href="/compare/legalzoom-vs-harbor-compliance-vs-tailor-brands/">LegalZoom vs. Harbor Compliance vs. Tailor Brands</a>.</p>
+
+      <h2>How the 5-year service cost is calculated</h2>
+      <p>doola prices Starter as an annual plan ($297/yr, billed annually) that includes registered agent service, so five years of Starter is 5 &times; $297 = <strong>$1,485</strong>. LegalZoom prices Basic formation at $0 and lists registered agent service separately at $249/year, so Basic plus five years of registered agent service is $0 + (5 &times; $249) = <strong>$1,245</strong>. That is a $240 difference in LegalZoom's favor over five years, before state fees and optional add-ons. The bundles differ: doola Starter includes the EIN, an operating agreement, a U.S. mailing address and registered agent service, while LegalZoom Basic lists the articles of organization filing, a name check and a tax consult. LegalZoom Managed Service ($249) adds the EIN and operating agreement; adding LegalZoom registered agent at $249/year for five years gives $249 + (5 &times; $249) = <strong>$1,494</strong>, close to doola Starter's $1,485. LegalZoom's optional advisor subscriptions after the included 30 days are excluded.</p>
+
+      <h2>Best-fit matrix</h2>
+      <div class="cc-bestfit grid-2">
+        <div class="card"><h3 style="margin-top:0">doola may fit if&hellip;</h3><ul><li>You want formation, EIN, operating agreement, U.S. mailing address and registered agent in one annual plan ($297/yr Starter).</li><li>You are a non-U.S. founder: doola describes its plans as forming and running a U.S. business from anywhere, and Starter includes guidance to apply for a U.S. bank account.</li><li>You expect to add tax filing or bookkeeping later (Tax and Compliance $1,999/yr; Business-in-a-Box&trade; $2,999/yr).</li></ul></div>
+        <div class="card"><h3 style="margin-top:0">LegalZoom may fit if&hellip;</h3><ul><li>You want the lowest day-one formation price: Basic is $0 + state filing fees.</li><li>You want the lower published 5-year service cost with registered agent service ($1,245 vs. $1,485), and you are comfortable arranging an EIN and operating agreement yourself or upgrading to Managed Service ($249).</li><li>You want optional attorney or tax professional access through Expert Service ($299).</li></ul></div>
+      </div>
+
+      <h2>Add your state's statutory fees</h2>
+      <p>Provider fees are on top of state filing and annual report fees. Open your state calculator:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        {states.map((s: any) => <a class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;" href={"/" + s.slug + "-llc-cost-calculator/"}>{s.name}</a>)}
+      </div>
+      <p style="margin-top:12px;">Comparing entity types instead? Use the <a href="/llc-vs-s-corp-cost-calculator/">LLC vs. S-Corp cost calculator</a>.</p>
+      <p style="margin-top:18px;"><a href="/updates/">Latest regulatory &amp; pricing updates &rarr;</a></p>
+
+      <h2>doola vs. LegalZoom FAQs</h2>
+      {faqs.map((f) => (<div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>))}
+
+      <h2>Primary sources</h2>
+      <ul class="cc-src-list">
+        <li><a href="https://www.doola.com/pricing/" target="_blank" rel="noopener">doola &mdash; Pricing (Starter, Tax and Compliance, Business-in-a-Box&trade; plans and inclusions)</a> &mdash; verified December 28, 2026</li>
+        <li><a href="https://www.doola.com/products/registered-agent/" target="_blank" rel="noopener">doola &mdash; Registered Agent ($297 per year; free with doola's Formation Service)</a> &mdash; verified December 28, 2026</li>
+        <li><a href="https://www.legalzoom.com/business/business-formation/llc-overview.html" target="_blank" rel="noopener">LegalZoom &mdash; LLC formation packages (Basic, Managed Service, Expert Service)</a> &mdash; verified December 28, 2026</li>
+        <li><a href="https://www.legalzoom.com/business/business-operations/registered-agent-overview.html" target="_blank" rel="noopener">LegalZoom &mdash; Registered Agent Services ($249/year)</a> &mdash; verified December 28, 2026</li>
+      </ul>
+    </div>
+  </section>
+  <div class="container">
+    <DoolaOfferBanner placement="compare_doola_legalzoom" />
+  </div>
+
+  <NextSteps />
+
+  <div class="container" style="margin-bottom:8px"><p class="small">Prices and terms verified December 28, 2026 from official vendor pages. Informational only; confirm current terms with each vendor.</p></div>
+</BaseLayout>
+<style is:global>
+.cc-src-list{font-size:.9rem;line-height:1.6;padding-left:20px}
+.cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}}
+</style>

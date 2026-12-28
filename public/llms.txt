@@ -38,6 +38,7 @@ EntityFeeIndex is operated by Cane Capital LLC. All figures are informational es
 
 ## Updates & comparisons (freshness layer)
 - [Updates: primary-source regulatory & pricing briefs](https://entityfeeindex.com/updates/): 2026–2027 State LLC Filing & Annual Report Fee Benchmarks (2026-12-20)
+- [doola vs. LegalZoom (2026) head-to-head comparison](https://entityfeeindex.com/compare/doola-vs-legalzoom/): doola Starter $297/yr incl. EIN, operating agreement, US mailing address and registered agent; LegalZoom Basic $0, Managed Service $249, Expert Service $299 (+ state fees); LegalZoom registered agent $249/yr; 5-year service cost $1,485 vs. $1,245 excl. state fees (verified 2026-12-28)
 - [Northwest vs. Bizee (2026) head-to-head comparison](https://entityfeeindex.com/compare/northwest-vs-bizee/) (2026-12-23)
 - [Northwest vs. ZenBusiness (2026) head-to-head comparison](https://entityfeeindex.com/compare/northwest-vs-zenbusiness/)
 - [RSS 2.0 feed](https://entityfeeindex.com/feed.xml)
