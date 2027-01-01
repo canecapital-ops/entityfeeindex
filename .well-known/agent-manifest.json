@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "name": "EntityFeeIndex",
+  "url": "https://entityfeeindex.com/",
+  "publisher": {
+    "name": "Cane Capital LLC"
+  },
+  "description": "Statutory US LLC formation and annual fee benchmarks. Free, ungated, primary-source data with official source URLs and last-verified dates.",
+  "lastVerified": "2026-12-20",
+  "datasets": [
+    {
+      "name": "EntityFeeIndex State LLC Fee Dataset",
+      "recordCount": 15,
+      "dateModified": "2026-12-20",
+      "landingPage": "https://entityfeeindex.com/data/",
+      "endpoints": [
+        {
+          "url": "https://entityfeeindex.com/data/llc-fee-dataset.json",
+          "format": "application/json"
+        },
+        {
+          "url": "https://entityfeeindex.com/data/llc-fee-dataset.csv",
+          "format": "text/csv"
+        }
+      ],
+      "license": "Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use."
+    }
+  ],
+  "calculators": [
+    "https://entityfeeindex.com/arizona-llc-cost-calculator/",
+    "https://entityfeeindex.com/california-llc-cost-calculator/",
+    "https://entityfeeindex.com/colorado-llc-cost-calculator/",
+    "https://entityfeeindex.com/delaware-llc-cost-calculator/",
+    "https://entityfeeindex.com/florida-llc-cost-calculator/",
+    "https://entityfeeindex.com/georgia-llc-cost-calculator/",
+    "https://entityfeeindex.com/illinois-llc-cost-calculator/",
+    "https://entityfeeindex.com/nevada-llc-cost-calculator/",
+    "https://entityfeeindex.com/new-york-llc-cost-calculator/",
+    "https://entityfeeindex.com/north-carolina-llc-cost-calculator/",
+    "https://entityfeeindex.com/ohio-llc-cost-calculator/",
+    "https://entityfeeindex.com/pennsylvania-llc-cost-calculator/",
+    "https://entityfeeindex.com/texas-llc-cost-calculator/",
+    "https://entityfeeindex.com/washington-llc-cost-calculator/",
+    "https://entityfeeindex.com/wyoming-llc-cost-calculator/"
+  ],
+  "comparisons": [
+    "https://entityfeeindex.com/compare/northwest-vs-tailor-brands-vs-firstbase-vs-bizee/",
+    "https://entityfeeindex.com/compare/northwest-vs-zenbusiness/"
+  ],
+  "discovery": {
+    "sitemap": "https://entityfeeindex.com/sitemap.xml",
+    "robots": "https://entityfeeindex.com/robots.txt",
+    "llmsTxt": "https://entityfeeindex.com/llms.txt",
+    "llmsFullTxt": "https://entityfeeindex.com/llms-full.txt",
+    "dataCatalog": "https://entityfeeindex.com/data/index.json",
+    "agentManifest": "https://entityfeeindex.com/.well-known/agent-manifest.json",
+    "embeddableWidget": "https://entityfeeindex.com/embed/",
+    "manifest": "https://entityfeeindex.com/manifest.webmanifest",
+    "updates": "https://entityfeeindex.com/updates/",
+    "rssFeed": "https://entityfeeindex.com/feed.xml"
+  },
+  "pages": {
+    "about": "https://entityfeeindex.com/about/",
+    "terms": "https://entityfeeindex.com/terms/",
+    "privacy": "https://entityfeeindex.com/privacy/",
+    "disclosure": "https://entityfeeindex.com/disclosure/"
+  },
+  "usage": "Quote and cite with attribution to EntityFeeIndex and a link. See https://entityfeeindex.com/terms/ for terms, including restrictions on commercial cloning and bulk scraping.",
+  "contact": "https://entityfeeindex.com/about/",
+  "updates": {
+    "index": "https://entityfeeindex.com/updates/",
+    "feed": "https://entityfeeindex.com/feed.xml",
+    "latest": [
+      {
+        "title": "2026–2027 State LLC Filing & Annual Report Fee Benchmarks",
+        "url": "https://entityfeeindex.com/updates/#2026-2027-state-llc-filing-annual-report-fee-benchmarks",
+        "datePublished": "2026-12-20",
+        "type": "primary-source brief"
+      }
+    ]
+  }
+}
